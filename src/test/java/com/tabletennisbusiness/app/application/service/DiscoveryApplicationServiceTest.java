@@ -313,8 +313,16 @@ class DiscoveryApplicationServiceTest {
                 List.of("Flared"), "/api/images/blades/hinoki.jpg", Map.of()
         );
 
+        Blade hinokiOffPlusNullCategory = new Blade(
+                BladeId.newId(), "victas-koki-niwa-zc-inner", "Victas", "Victas Koki Niwa ZC Inner", "Shakehand", null,
+                new BladeComposition(BladeConstruction.COMPOSITE, 5, List.of("Hinoki", "Zexion", "Kiri", "Zexion", "Hinoki"), null),
+                new EquipmentRatings(null, null, null, null), 89, null,
+                List.of("Flared"), "/api/images/blades/victas.jpg",
+                Map.of("bladeType", "Offensive shakehand racket", "estimatedSales", "56000", "recentPopularity", "8.1")
+        );
+
         DiscoveryApplicationService discovery = new DiscoveryApplicationService(
-                bladeRepo(List.of(limbaAllround, hinokiBlade)),
+                bladeRepo(List.of(limbaAllround, hinokiOffPlusNullCategory, hinokiBlade)),
                 rubberRepo(List.of()),
                 reviewRepo(Map.of()),
                 plyRepo,
@@ -328,9 +336,11 @@ class DiscoveryApplicationServiceTest {
 
         assertEquals("Nittaku Hinoki Allround", cards.get(0).equipment().name());
         assertTrue(cards.get(0).matchInfo().matchPercentage() >= 75,
-                "Expected real Hinoki blade to score high, got " + cards.get(0).matchInfo().matchPercentage());
+                "Expected real Hinoki Allround blade to score high, got " + cards.get(0).matchInfo().matchPercentage());
         assertTrue(cards.get(1).matchInfo().matchPercentage() <= 52,
-                "Expected blade without Hinoki to be capped <= 52%, got " + cards.get(1).matchInfo().matchPercentage());
+                "Expected mismatched candidate (missing Hinoki or OFF instead of ALL) to be capped <= 52%, got " + cards.get(1).matchInfo().matchPercentage());
+        assertTrue(cards.get(2).matchInfo().matchPercentage() <= 52,
+                "Expected mismatched candidate (missing Hinoki or OFF instead of ALL) to be capped <= 52%, got " + cards.get(2).matchInfo().matchPercentage());
     }
 
     @Test

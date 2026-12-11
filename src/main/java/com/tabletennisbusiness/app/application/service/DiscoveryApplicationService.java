@@ -774,32 +774,40 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             }
         }
 
-        // --- 3. Category match & speed negation ---
+        // --- 3. Category match & speed negation (with metadata/title fallback when playStyleCategory is null) ---
+        EquipmentCategory effectiveCategory = inferEffectiveCategory(eq, reviews);
         if (analyzed.category() != null) {
             possible += 18;
-            if (eq.playStyleCategory() == analyzed.category()) {
+            if (effectiveCategory == analyzed.category()) {
                 earned += 18;
                 highlights.add(formatCategory(analyzed.category()));
-            } else if (isAdjacentCategory(eq.playStyleCategory(), analyzed.category())) {
+            } else if (isAdjacentCategory(effectiveCategory, analyzed.category())) {
                 earned += 9;
-            } else if (eq.playStyleCategory() != null) {
-                int dist = Math.abs(eq.playStyleCategory().ordinal() - analyzed.category().ordinal());
+            } else if (effectiveCategory != null) {
+                int dist = Math.abs(effectiveCategory.ordinal() - analyzed.category().ordinal());
                 if (dist >= 2) {
-                    penalty += Math.min(18, dist * 6.0);
+                    penalty += Math.min(22, dist * 7.0);
                 }
+                if (dist >= 3) {
+                    missingHardCriteria++;
+                }
+            } else {
+                // Unknown category should never score as high as a confirmed match
+                penalty += 5;
             }
         }
         if (analyzed.negatedConcepts().contains("SPEED")) {
             possible += 16;
-            if (eq.playStyleCategory() == EquipmentCategory.OFF_PLUS) {
+            if (effectiveCategory == EquipmentCategory.OFF_PLUS) {
                 penalty += 32;
-            } else if (eq.playStyleCategory() == EquipmentCategory.OFF) {
-                penalty += 16;
-            } else if (eq.playStyleCategory() == EquipmentCategory.DEF
-                    || eq.playStyleCategory() == EquipmentCategory.ALL_MINUS
-                    || eq.playStyleCategory() == EquipmentCategory.ALL
-                    || eq.playStyleCategory() == EquipmentCategory.ALL_PLUS
-                    || eq.playStyleCategory() == EquipmentCategory.OFF_MINUS) {
+                missingHardCriteria++;
+            } else if (effectiveCategory == EquipmentCategory.OFF) {
+                penalty += 18;
+            } else if (effectiveCategory == EquipmentCategory.DEF
+                    || effectiveCategory == EquipmentCategory.ALL_MINUS
+                    || effectiveCategory == EquipmentCategory.ALL
+                    || effectiveCategory == EquipmentCategory.ALL_PLUS
+                    || effectiveCategory == EquipmentCategory.OFF_MINUS) {
                 earned += 16;
                 highlights.add("Vitesse maîtrisée");
             }
@@ -915,6 +923,53 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
                 + popularityRankBonus - (penalty * 0.4) - (missingHardCriteria * 22.0);
 
         return new ScoredMatch(rankScore, new EquipmentCardMatch(eq, reviews, new MatchInfo(pct, new ArrayList<>(highlights))));
+    }
+
+    private static EquipmentCategory inferEffectiveCategory(Equipment eq, List<ExpertReview> reviews) {
+        if (eq.playStyleCategory() != null) {
+            return eq.playStyleCategory();
+        }
+        // 1. Check structured metadata fields first (bladeType, class, playStyle, speed, category, style)
+        for (String key : List.of("bladeType", "class", "playStyle", "speed", "category", "style")) {
+            for (Map.Entry<String, String> entry : eq.metadata().entrySet()) {
+                if (entry.getKey().equalsIgnoreCase(key) && entry.getValue() != null) {
+                    EquipmentCategory parsed = parseCategoryFromStructuredText(entry.getValue());
+                    if (parsed != null) return parsed;
+                }
+            }
+        }
+        // 2. Check equipment name
+        EquipmentCategory fromName = parseCategoryFromStructuredText(eq.name());
+        if (fromName != null) return fromName;
+
+        // 3. Check explicit label lines in manufacturer/expert reviews (e.g. "Status: OFF+", "Blade: ALL", "Play Style: Offensive")
+        for (ExpertReview rev : reviews) {
+            if (rev.content() == null) continue;
+            for (String line : rev.content().split("\\r?\\n")) {
+                String lower = line.toLowerCase(java.util.Locale.ROOT);
+                if (lower.contains("status:") || lower.contains("blade:") || lower.contains("class:")
+                        || lower.contains("play style:") || lower.contains("playstyle:") || lower.contains("speed:")) {
+                    EquipmentCategory parsed = parseCategoryFromStructuredText(line);
+                    if (parsed != null) return parsed;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static EquipmentCategory parseCategoryFromStructuredText(String raw) {
+        if (raw == null || raw.isBlank()) return null;
+        EquipmentCategory direct = EquipmentCategory.fromStringOrNull(raw);
+        if (direct != null) return direct;
+        String lower = " " + raw.toLowerCase(java.util.Locale.ROOT).replaceAll("[–—]", "-") + " ";
+        if (lower.matches(".*(\\boff\\+\\+?|\\boffensive\\s+plus\\b|\\boffensive\\+).*")) return EquipmentCategory.OFF_PLUS;
+        if (lower.matches(".*(\\boff-|\\boffensive\\s+minus\\b|\\boffensive-).*")) return EquipmentCategory.OFF_MINUS;
+        if (lower.matches(".*(\\ball\\+|\\ballround\\s+plus\\b|\\ballround\\+).*")) return EquipmentCategory.ALL_PLUS;
+        if (lower.matches(".*(\\ball-|\\ballround\\s+minus\\b|\\ballround-).*")) return EquipmentCategory.ALL_MINUS;
+        if (lower.matches(".*(\\ballround\\b|\\ball-round\\b|\\bblade:\\s*all\\b|\\bstatus:\\s*all\\b).*")) return EquipmentCategory.ALL;
+        if (lower.matches(".*(\\bdefensive\\b|\\bdef\\+|\\bdef-|\\bstatus:\\s*def\\b|\\bblade:\\s*def\\b).*")) return EquipmentCategory.DEF;
+        if (lower.matches(".*(\\boffensive\\b|\\bstatus:\\s*off\\b|\\bblade:\\s*off\\b).*")) return EquipmentCategory.OFF;
+        return null;
     }
 
     private static Set<String> detectRequestedBrands(List<String> residualTokens, List<Equipment> candidates) {
