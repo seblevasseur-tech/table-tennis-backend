@@ -6,6 +6,7 @@ import com.tabletennisbusiness.app.domain.model.blade.Blade;
 import com.tabletennisbusiness.app.domain.model.blade.BladeComposition;
 import com.tabletennisbusiness.app.domain.model.blade.BladeConstruction;
 import com.tabletennisbusiness.app.domain.model.blade.BladeId;
+import com.tabletennisbusiness.app.domain.model.equipment.Equipment;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentCategory;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentRatings;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentTargetType;
@@ -70,11 +71,6 @@ public class EquipmentDataSeeder implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         boolean needBlades = bladeRepository.count() == 0;
         boolean needRubbers = rubberRepository.count() == 0;
-        if (!needBlades && !needRubbers) {
-            log.info("Equipment seed skipped (database already populated: {} blades, {} rubbers).",
-                    bladeRepository.count(), rubberRepository.count());
-            return;
-        }
 
         ClassPathResource equipmentResource = new ClassPathResource("data/equipment.json");
         if (!equipmentResource.exists()) {
@@ -88,19 +84,113 @@ public class EquipmentDataSeeder implements ApplicationRunner {
                 root = objectMapper.readTree(is);
             }
 
-            Map<String, JsonNode> enrichedBladesBySlug = loadEnrichedBlades();
-
             if (needBlades && root.has("blades")) {
+                Map<String, JsonNode> enrichedBladesBySlug = loadEnrichedBlades();
                 int seeded = seedBlades(root.get("blades"), enrichedBladesBySlug);
                 log.info("Seeded {} blades with manufacturer reviews.", seeded);
+            } else if (!needBlades && root.has("blades")) {
+                int backfilled = backfillBladeEstimatedSales(root.get("blades"));
+                if (backfilled > 0) {
+                    log.info("Backfilled estimatedSales metadata on {} existing blades.", backfilled);
+                }
             }
+
             if (needRubbers && root.has("rubbers")) {
                 int seeded = seedRubbers(root.get("rubbers"));
                 log.info("Seeded {} rubbers with manufacturer reviews.", seeded);
+            } else if (!needRubbers && root.has("rubbers")) {
+                int backfilled = backfillRubberEstimatedSales(root.get("rubbers"));
+                if (backfilled > 0) {
+                    log.info("Backfilled estimatedSales metadata on {} existing rubbers.", backfilled);
+                }
             }
         } catch (Exception e) {
             log.error("Failed to seed initial equipment data", e);
         }
+    }
+
+    private int backfillBladeEstimatedSales(JsonNode bladesNode) {
+        Map<String, String> salesBySlug = extractEstimatedSalesBySlug(bladesNode);
+        if (salesBySlug.isEmpty()) return 0;
+        int updated = 0;
+        for (Blade existing : bladeRepository.findAll()) {
+            if (existing.metadata().containsKey(Equipment.METADATA_ESTIMATED_SALES)) continue;
+            String sales = salesBySlug.get(existing.slug());
+            if (sales == null) continue;
+            Map<String, String> mergedMeta = new LinkedHashMap<>(existing.metadata());
+            mergedMeta.put(Equipment.METADATA_ESTIMATED_SALES, sales);
+            bladeRepository.save(new Blade(
+                    existing.id(),
+                    existing.slug(),
+                    existing.brand(),
+                    existing.name(),
+                    existing.gripCategory(),
+                    existing.playStyleCategory(),
+                    existing.composition(),
+                    existing.ratings(),
+                    existing.weightGrams(),
+                    existing.thicknessMm(),
+                    existing.availableHandles(),
+                    existing.imagePath(),
+                    mergedMeta
+            ));
+            updated++;
+        }
+        return updated;
+    }
+
+    private int backfillRubberEstimatedSales(JsonNode rubbersNode) {
+        Map<String, String> salesBySlug = extractEstimatedSalesBySlug(rubbersNode);
+        if (salesBySlug.isEmpty()) return 0;
+        int updated = 0;
+        for (Rubber existing : rubberRepository.findAll()) {
+            if (existing.metadata().containsKey(Equipment.METADATA_ESTIMATED_SALES)) continue;
+            String sales = salesBySlug.get(existing.slug());
+            if (sales == null) continue;
+            Map<String, String> mergedMeta = new LinkedHashMap<>(existing.metadata());
+            mergedMeta.put(Equipment.METADATA_ESTIMATED_SALES, sales);
+            rubberRepository.save(new Rubber(
+                    existing.id(),
+                    existing.slug(),
+                    existing.brand(),
+                    existing.name(),
+                    existing.type(),
+                    existing.playStyleCategory(),
+                    existing.hardness(),
+                    existing.ratings(),
+                    existing.availableThicknesses(),
+                    existing.tacky(),
+                    existing.imagePath(),
+                    mergedMeta
+            ));
+            updated++;
+        }
+        return updated;
+    }
+
+    private static Map<String, String> extractEstimatedSalesBySlug(JsonNode itemsNode) {
+        Map<String, String> map = new HashMap<>();
+        if (itemsNode == null || !itemsNode.isArray()) return map;
+        for (JsonNode node : itemsNode) {
+            String slug = textOrNull(node, "slug");
+            String sales = estimatedSalesText(node);
+            if (slug != null && sales != null) {
+                map.put(slug.toLowerCase(), sales);
+            }
+        }
+        return map;
+    }
+
+    private static String estimatedSalesText(JsonNode node) {
+        if (node == null || !node.has(Equipment.METADATA_ESTIMATED_SALES)) return null;
+        JsonNode salesNode = node.get(Equipment.METADATA_ESTIMATED_SALES);
+        if (salesNode == null || salesNode.isNull()) return null;
+        if (salesNode.isIntegralNumber()) {
+            long val = salesNode.longValue();
+            return val > 0 ? String.valueOf(val) : null;
+        }
+        String raw = salesNode.asText("").trim();
+        return raw.isEmpty() ? null : raw;
     }
 
     private Map<String, JsonNode> loadEnrichedBlades() {
@@ -206,6 +296,10 @@ public class EquipmentDataSeeder implements ApplicationRunner {
             if (enriched != null && enriched.has("composition") && !enriched.get("composition").isNull()) {
                 metadata.put("ttbdbComposition", enriched.get("composition").asText());
             }
+            String estimatedSales = estimatedSalesText(node);
+            if (estimatedSales != null) {
+                metadata.put(Equipment.METADATA_ESTIMATED_SALES, estimatedSales);
+            }
 
             BladeId id = BladeId.newId();
             Blade blade = new Blade(
@@ -305,6 +399,10 @@ public class EquipmentDataSeeder implements ApplicationRunner {
             if (!colors.isEmpty()) metadata.put("colors", String.join(", ", colors));
             String sourceUrl = textOrNull(node, "sourceUrl");
             if (sourceUrl != null) metadata.put("sourceUrl", sourceUrl);
+            String estimatedSales = estimatedSalesText(node);
+            if (estimatedSales != null) {
+                metadata.put(Equipment.METADATA_ESTIMATED_SALES, estimatedSales);
+            }
 
             RubberId id = RubberId.newId();
             Rubber rubber = new Rubber(

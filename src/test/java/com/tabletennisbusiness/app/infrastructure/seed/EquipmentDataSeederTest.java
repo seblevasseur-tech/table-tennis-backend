@@ -2,9 +2,12 @@ package com.tabletennisbusiness.app.infrastructure.seed;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tabletennisbusiness.app.domain.model.blade.Blade;
+import com.tabletennisbusiness.app.domain.model.blade.BladeComposition;
 import com.tabletennisbusiness.app.domain.model.blade.BladeConstruction;
 import com.tabletennisbusiness.app.domain.model.blade.BladeId;
+import com.tabletennisbusiness.app.domain.model.equipment.Equipment;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentCategory;
+import com.tabletennisbusiness.app.domain.model.equipment.EquipmentRatings;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentTargetType;
 import com.tabletennisbusiness.app.domain.model.equipment.PageResult;
 import com.tabletennisbusiness.app.domain.model.review.ExpertReview;
@@ -20,12 +23,14 @@ import org.springframework.boot.DefaultApplicationArguments;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class EquipmentDataSeederTest {
@@ -74,5 +79,80 @@ class EquipmentDataSeederTest {
         assertTrue(savedReviews.size() >= 1200, "Manufacturer reviews should be generated");
         long withWeight = savedBlades.stream().filter(b -> b.weightGrams() != null).count();
         assertTrue(withWeight >= 350, "Blades should include weight specs from equipment.json");
+
+        long bladesWithSales = savedBlades.stream().filter(b -> b.estimatedSales() != null && b.estimatedSales() > 0).count();
+        long rubbersWithSales = savedRubbers.stream().filter(r -> r.estimatedSales() != null && r.estimatedSales() > 0).count();
+        assertEquals(649, bladesWithSales, "Every blade should have estimatedSales in metadata");
+        assertEquals(602, rubbersWithSales, "Every rubber should have estimatedSales in metadata");
+
+        Blade viscaria = savedBlades.stream()
+                .filter(b -> "butterfly-viscaria-table-tennis-blade".equals(b.slug()))
+                .findFirst()
+                .orElseThrow();
+        assertTrue(viscaria.estimatedSales() >= 500_000L);
+    }
+
+    @Test
+    void backfillsEstimatedSalesOnAlreadyPopulatedDatabase() {
+        Map<BladeId, Blade> bladeStore = new LinkedHashMap<>();
+        Map<RubberId, Rubber> rubberStore = new LinkedHashMap<>();
+
+        Blade existingBlade = new Blade(
+                BladeId.newId(), "butterfly-viscaria-table-tennis-blade", "Butterfly", "Viscaria",
+                "Shakehand", EquipmentCategory.OFF, BladeComposition.empty(), EquipmentRatings.empty(),
+                87, null, List.of("Flared"), null, Map.of("material", "Arylate Carbon")
+        );
+        Rubber existingRubber = new Rubber(
+                RubberId.newId(), "butterfly-dignics-05", "Butterfly", "Dignics 05",
+                RubberType.BACKSIDE, EquipmentCategory.OFF_PLUS, "40°", EquipmentRatings.empty(),
+                List.of("2.1"), false, null, Map.of("origin", "Japan")
+        );
+        bladeStore.put(existingBlade.id(), existingBlade);
+        rubberStore.put(existingRubber.id(), existingRubber);
+
+        BladeRepository bladeRepo = new BladeRepository() {
+            @Override public Blade save(Blade b) { bladeStore.put(b.id(), b); return b; }
+            @Override public Optional<Blade> findById(BladeId id) { return Optional.ofNullable(bladeStore.get(id)); }
+            @Override public Optional<Blade> findBySlug(String slug) { return Optional.empty(); }
+            @Override public boolean existsBySlugAndIdNot(String s, BladeId id) { return false; }
+            @Override public PageResult<Blade> search(String q, String b, EquipmentCategory c, BladeConstruction co, Integer w, int p, int s) { return new PageResult<>(List.of(), 0, 20, 0, 0); }
+            @Override public List<Blade> findAll() { return new ArrayList<>(bladeStore.values()); }
+            @Override public List<String> findDistinctBrands() { return List.of(); }
+            @Override public long count() { return bladeStore.size(); }
+        };
+
+        RubberRepository rubberRepo = new RubberRepository() {
+            @Override public Rubber save(Rubber r) { rubberStore.put(r.id(), r); return r; }
+            @Override public Optional<Rubber> findById(RubberId id) { return Optional.ofNullable(rubberStore.get(id)); }
+            @Override public Optional<Rubber> findBySlug(String s) { return Optional.empty(); }
+            @Override public boolean existsBySlugAndIdNot(String s, RubberId id) { return false; }
+            @Override public PageResult<Rubber> search(String q, String b, RubberType t, EquipmentCategory c, int p, int s) { return new PageResult<>(List.of(), 0, 20, 0, 0); }
+            @Override public List<Rubber> findAll() { return new ArrayList<>(rubberStore.values()); }
+            @Override public List<String> findDistinctBrands() { return List.of(); }
+            @Override public long count() { return rubberStore.size(); }
+        };
+
+        ExpertReviewRepository reviewRepo = new ExpertReviewRepository() {
+            @Override public List<ExpertReview> findByTarget(EquipmentTargetType t, UUID id) { return List.of(); }
+            @Override public Map<UUID, List<ExpertReview>> findByTargets(EquipmentTargetType t, Collection<UUID> ids) { return Map.of(); }
+            @Override public Map<UUID, ReviewCounts> countByTargets(EquipmentTargetType t, Collection<UUID> ids) { return Map.of(); }
+            @Override public List<ExpertReview> saveAll(List<ExpertReview> reviews) { return reviews; }
+            @Override public void deleteByIds(Collection<ReviewId> ids) {}
+        };
+
+        EquipmentDataSeeder seeder = new EquipmentDataSeeder(bladeRepo, rubberRepo, reviewRepo, new ObjectMapper());
+        seeder.run(new DefaultApplicationArguments());
+
+        assertEquals(1, bladeStore.size());
+        assertEquals(1, rubberStore.size());
+        Blade updatedBlade = bladeStore.get(existingBlade.id());
+        Rubber updatedRubber = rubberStore.get(existingRubber.id());
+        assertNotNull(updatedBlade.estimatedSales());
+        assertTrue(updatedBlade.estimatedSales() >= 500_000L);
+        assertEquals("Arylate Carbon", updatedBlade.metadata().get("material"));
+        assertTrue(updatedBlade.metadata().containsKey(Equipment.METADATA_ESTIMATED_SALES));
+        assertNotNull(updatedRubber.estimatedSales());
+        assertTrue(updatedRubber.estimatedSales() >= 1_000_000L);
+        assertEquals("Japan", updatedRubber.metadata().get("origin"));
     }
 }

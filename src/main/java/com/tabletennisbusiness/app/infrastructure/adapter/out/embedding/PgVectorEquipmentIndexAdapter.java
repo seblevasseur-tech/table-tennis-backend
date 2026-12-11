@@ -10,7 +10,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 @Component
@@ -68,6 +70,25 @@ public class PgVectorEquipmentIndexAdapter implements EquipmentVectorIndexPort {
                 targetType.name()
         );
         return hashes;
+    }
+
+    @Override
+    public Optional<float[]> findEmbedding(EquipmentTargetType targetType, UUID targetId) {
+        if (!available || targetType == null || targetId == null) return Optional.empty();
+        try {
+            List<String> rows = jdbcTemplate.query(
+                    "SELECT embedding::text FROM equipment_embeddings WHERE target_type = ? AND target_id = ?",
+                    (rs, rowNum) -> rs.getString(1),
+                    targetType.name(),
+                    targetId
+            );
+            if (rows.isEmpty() || rows.get(0) == null) return Optional.empty();
+            float[] parsed = parseVectorLiteral(rows.get(0));
+            return parsed.length > 0 ? Optional.of(parsed) : Optional.empty();
+        } catch (Exception ex) {
+            log.warn("Failed to load pgvector embedding for {} {}: {}", targetType, targetId, ex.getMessage());
+            return Optional.empty();
+        }
     }
 
     @Override
@@ -129,5 +150,18 @@ public class PgVectorEquipmentIndexAdapter implements EquipmentVectorIndexPort {
         }
         sb.append(']');
         return sb.toString();
+    }
+
+    private static float[] parseVectorLiteral(String literal) {
+        String trimmed = literal.trim();
+        if (trimmed.startsWith("[")) trimmed = trimmed.substring(1);
+        if (trimmed.endsWith("]")) trimmed = trimmed.substring(0, trimmed.length() - 1);
+        if (trimmed.isBlank()) return new float[0];
+        String[] parts = trimmed.split(",");
+        float[] vec = new float[parts.length];
+        for (int i = 0; i < parts.length; i++) {
+            vec[i] = Float.parseFloat(parts[i].trim());
+        }
+        return vec;
     }
 }

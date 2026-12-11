@@ -180,7 +180,7 @@ public final class TableTennisQueryAnalyzer {
             return new AnalyzedQuery(
                     "", "", null, null, null, null,
                     null, EnumSet.noneOf(BladeConstruction.class),
-                    null, null, false, false,
+                    null, null, false, false, false,
                     List.of(), Set.of(), List.of()
             );
         }
@@ -230,6 +230,10 @@ public final class TableTennisQueryAnalyzer {
         boolean negateTacky = false;
         boolean oxPreferred = norm.contains(" ox") || norm.startsWith("ox ") || norm.equals("ox")
                 || norm.contains("sans mousse") || norm.contains("no sponge");
+        boolean popularityPreferred = norm.contains("populaire") || norm.contains("best-seller")
+                || norm.contains("bestseller") || norm.contains("best seller")
+                || norm.contains("plus vendu") || norm.contains("valeur sure")
+                || norm.contains("incontournable") || norm.contains("popular");
 
         if (containsNegated(norm, "carbone", "carbon", "composite", "alc", "zlc", "fibre")) {
             negatedConstructions.add(BladeConstruction.COMPOSITE);
@@ -353,6 +357,7 @@ public final class TableTennisQueryAnalyzer {
                 category,
                 negateTacky,
                 oxPreferred,
+                popularityPreferred,
                 new ArrayList<>(matchedConceptMap.values()),
                 negatedConcepts,
                 residualTokens
@@ -548,6 +553,7 @@ public final class TableTennisQueryAnalyzer {
             EquipmentCategory category,
             boolean negateTacky,
             boolean oxPreferred,
+            boolean popularityPreferred,
             List<ConceptDef> matchedConcepts,
             Set<String> negatedConcepts,
             List<String> residualTokens

@@ -18,6 +18,13 @@
   3. *(Fusion hybride — TX `READ_ONLY`)* Fusionne contraintes structurées, propriétés mécaniques des plis, pénalités de négation, score lexical/fuzzy et similarité cosinus `pgvector`, puis hydrate la liste complète des avis (constructeur & experts).
 - **Sortie** : `List<EquipmentCardMatch>` — chaque carte contient le matériel **dans son entièreté** (`Blade` ou `Rubber`), la **liste complète des avis** (constructeur & experts) et `matchInfo` (`matchPercentage` % + critères matchés).
 
+### `DiscoverEquipmentCardsUseCase.findSimilar` *(Query `GET /api/discover/similar` — Public)*
+- **Entrée** : `SimilarQuery(targetType [BLADE|RUBBER], sourceId, modifier [SIMILAR | MORE_CONTROL | FASTER | LIGHTER], limit)`
+- **Déroulement** :
+  1. Réutilise directement le **vecteur `pgvector`** stocké dans `equipment_embeddings` du matériel de référence `sourceId` (avec repli ONNX à la volée si non encore indexé) pour rechercher les plus proches voisins cosinus du même `targetType` (en excluant `sourceId`).
+  2. Fusionne la similarité vectorielle avec les **propriétés des plis (`PlyMaterial`)**, la construction/type de revêtement, le poids, les notes vitesse/contrôle et le modificateur demandé (`SIMILAR`, `MORE_CONTROL`, `FASTER`, `LIGHTER`).
+- **Sortie** : `List<EquipmentCardMatch>` prêtes à être swipées dans **Découvrir** (accessibles depuis chaque `TinderCard`, **Mes Matchs**, et par raccourci icône dans le **Catalogue**).
+
 ### `SearchBladesUseCase` & `GetBladeDetailUseCase` *(Queries — `READ_ONLY` — Public)*
 - **`SearchBladesUseCase`** : pagination configurable (`page`, `size` ex. `10 / 20 / 50 / 100`) + **filtres sobres** (`queryText`, `brand`, `category`, `construction`, `maxWeightGrams`) adaptés à l'écran mobile. Accessible à tous en lecture seule (y compris sur la vue d'administration).
 - **`GetBladeDetailUseCase`** : fiche complète d'un bois + toutes ses métadonnées + tous ses avis.

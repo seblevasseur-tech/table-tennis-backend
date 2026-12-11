@@ -1,6 +1,7 @@
 package com.tabletennisbusiness.app.infrastructure.adapter.in.web;
 
 import com.tabletennisbusiness.app.domain.model.blade.BladeConstruction;
+import com.tabletennisbusiness.app.domain.model.discovery.SimilarityModifier;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentCategory;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentTargetType;
 import com.tabletennisbusiness.app.domain.model.ply.PlyMaterial;
@@ -55,6 +56,26 @@ public class DiscoveryController {
                         rubberType,
                         maxWeightGrams,
                         excludeIds,
+                        limit
+                ))
+                .stream()
+                .map(card -> EquipmentCardMatchResponse.from(card, plyCatalog))
+                .toList();
+    }
+
+    @GetMapping("/similar")
+    public List<EquipmentCardMatchResponse> findSimilar(
+            @RequestParam EquipmentTargetType targetType,
+            @RequestParam UUID id,
+            @RequestParam(defaultValue = "SIMILAR") SimilarityModifier modifier,
+            @RequestParam(defaultValue = "20") int limit
+    ) {
+        List<PlyMaterial> plyCatalog = targetType == EquipmentTargetType.BLADE
+                ? plyMaterialRepository.findAll() : List.of();
+        return discoverUseCase.findSimilar(new DiscoverEquipmentCardsUseCase.SimilarQuery(
+                        targetType,
+                        id,
+                        modifier,
                         limit
                 ))
                 .stream()

@@ -5,6 +5,7 @@ import com.tabletennisbusiness.app.domain.model.blade.BladeComposition;
 import com.tabletennisbusiness.app.domain.model.blade.BladeConstruction;
 import com.tabletennisbusiness.app.domain.model.blade.BladeId;
 import com.tabletennisbusiness.app.domain.model.discovery.EquipmentCardMatch;
+import com.tabletennisbusiness.app.domain.model.discovery.SimilarityModifier;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentCategory;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentRatings;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentTargetType;
@@ -147,6 +148,7 @@ class DiscoveryApplicationServiceTest {
         EquipmentVectorIndexPort fakeIndex = new EquipmentVectorIndexPort() {
             @Override public boolean isAvailable() { return true; }
             @Override public Map<UUID, String> findContentHashes(EquipmentTargetType t) { return Map.of(); }
+            @Override public Optional<float[]> findEmbedding(EquipmentTargetType t, UUID id) { return Optional.empty(); }
             @Override public void upsert(EquipmentTargetType t, UUID id, String h, float[] e) {}
             @Override public Map<UUID, Double> searchSimilar(EquipmentTargetType t, float[] q, int topK) {
                 return Map.of(b2.id().value(), 0.89, b1.id().value(), 0.73);
@@ -167,10 +169,142 @@ class DiscoveryApplicationServiceTest {
     }
 
     @Test
+    void estimatedSalesInfluencesMatchRankingAndScoreWithoutOverridingConstraints() {
+        Blade bestsellerAlc = new Blade(
+                BladeId.newId(), "bestseller-alc", "BrandX", "Pro ALC Classic",
+                "Shakehand", EquipmentCategory.OFF,
+                new BladeComposition(BladeConstruction.OUTER_COMPOSITE, 7, List.of("Koto", "ALC", "Limba", "Kiri", "Limba", "ALC", "Koto"), "5+2 ALC"),
+                new EquipmentRatings(90.0, null, 80.0, null), 87, new BigDecimal("5.8"),
+                List.of("Flared"), "/api/images/blades/bestseller-alc.jpg",
+                Map.of("estimatedSales", "950000")
+        );
+        Blade nicheAlc = new Blade(
+                BladeId.newId(), "niche-alc", "BrandY", "Niche ALC Model",
+                "Shakehand", EquipmentCategory.OFF,
+                new BladeComposition(BladeConstruction.OUTER_COMPOSITE, 7, List.of("Koto", "ALC", "Limba", "Kiri", "Limba", "ALC", "Koto"), "5+2 ALC"),
+                new EquipmentRatings(90.0, null, 80.0, null), 87, new BigDecimal("5.8"),
+                List.of("Flared"), "/api/images/blades/niche-alc.jpg",
+                Map.of("estimatedSales", "4500")
+        );
+        Blade nicheAllWood = new Blade(
+                BladeId.newId(), "niche-wood", "BrandZ", "Niche Pure Wood",
+                "Shakehand", EquipmentCategory.ALL,
+                new BladeComposition(BladeConstruction.ALL_WOOD, 5, List.of("Limba", "Ayous", "Ayous", "Ayous", "Limba"), "5 Wood"),
+                new EquipmentRatings(74.0, null, 92.0, null), 82, new BigDecimal("5.5"),
+                List.of("Flared"), "/api/images/blades/niche-wood.jpg",
+                Map.of("estimatedSales", "6000")
+        );
+
+        DiscoveryApplicationService discovery = new DiscoveryApplicationService(
+                bladeRepo(List.of(nicheAlc, bestsellerAlc, nicheAllWood)),
+                rubberRepo(List.of()),
+                reviewRepo(Map.of())
+        );
+
+        // 1. Equal technical specs: higher estimatedSales wins and gets Best-seller badge
+        List<EquipmentCardMatch> alcCards = discovery.discover(new DiscoverEquipmentCardsUseCase.DiscoverQuery(
+                "Bois carbone externe ALC OFF", EquipmentTargetType.BLADE, null, null, null, null, null, Set.of(), 10
+        ));
+        assertEquals("Pro ALC Classic", alcCards.get(0).equipment().name());
+        assertEquals("Niche ALC Model", alcCards.get(1).equipment().name());
+        assertTrue(alcCards.get(0).matchInfo().matchPercentage() > alcCards.get(1).matchInfo().matchPercentage());
+        assertTrue(alcCards.get(0).matchInfo().matchedHighlights().contains("Best-seller"));
+
+        // 2. Explicit negation ("sans carbone"): technical constraint still beats high sales
+        List<EquipmentCardMatch> woodCards = discovery.discover(new DiscoverEquipmentCardsUseCase.DiscoverQuery(
+                "Bois sans carbone moins de 85g ALL", EquipmentTargetType.BLADE, null, null, null, null, null, Set.of(), 10
+        ));
+        assertEquals("Niche Pure Wood", woodCards.get(0).equipment().name());
+        assertTrue(woodCards.get(0).matchInfo().matchPercentage() > woodCards.get(1).matchInfo().matchPercentage() + 20);
+    }
+
+    @Test
+    void estimatedSalesInfluencesRubberRanking() {
+        Rubber popular = new Rubber(
+                RubberId.newId(), "popular-off", "BrandA", "Top Spin Pro",
+                RubberType.BACKSIDE, EquipmentCategory.OFF, "47.5°",
+                new EquipmentRatings(90.0, 92.0, 82.0, null), List.of("2.1"),
+                false, "/api/images/rubbers/a.jpg", Map.of("estimatedSales", "3200000")
+        );
+        Rubber obscure = new Rubber(
+                RubberId.newId(), "obscure-off", "BrandB", "Unknown Spin Pro",
+                RubberType.BACKSIDE, EquipmentCategory.OFF, "47.5°",
+                new EquipmentRatings(90.0, 92.0, 82.0, null), List.of("2.1"),
+                false, "/api/images/rubbers/b.jpg", Map.of("estimatedSales", "12000")
+        );
+
+        DiscoveryApplicationService discovery = new DiscoveryApplicationService(
+                bladeRepo(List.of()),
+                rubberRepo(List.of(obscure, popular)),
+                reviewRepo(Map.of())
+        );
+
+        List<EquipmentCardMatch> cards = discovery.discover(new DiscoverEquipmentCardsUseCase.DiscoverQuery(
+                "Backside offensif 47.5°", EquipmentTargetType.RUBBER, null, null, null, null, null, Set.of(), 10
+        ));
+        assertEquals("Top Spin Pro", cards.get(0).equipment().name());
+        assertTrue(cards.get(0).matchInfo().matchPercentage() > cards.get(1).matchInfo().matchPercentage());
+    }
+
+    @Test
     void rejectsQueryWithoutExplicitExclusiveTargetType() {
         assertThrows(IllegalArgumentException.class, () -> new DiscoverEquipmentCardsUseCase.DiscoverQuery(
                 "carbone", null, null, null, null, null, null, Set.of(), 10
         ));
+    }
+
+    @Test
+    void findsSimilarBladesWithLighterAndMoreControlModifiers() {
+        Blade source = new Blade(
+                BladeId.newId(), "viscaria", "Butterfly", "Viscaria", "Shakehand", EquipmentCategory.OFF,
+                new BladeComposition(BladeConstruction.OUTER_COMPOSITE, 7, List.of("Koto", "ALC", "Limba", "Kiri", "Limba", "ALC", "Koto"), null),
+                new EquipmentRatings(92.0, null, 70.0, null), 90, new BigDecimal("5.8"),
+                List.of("Flared"), "/api/images/blades/viscaria.jpg", Map.of()
+        );
+        Blade lighterControl = new Blade(
+                BladeId.newId(), "innerforce-alc-light", "Butterfly", "Innerforce Layer ALC S", "Shakehand", EquipmentCategory.OFF_MINUS,
+                new BladeComposition(BladeConstruction.INNER_COMPOSITE, 7, List.of("Limba", "Limba", "ALC", "Ayous", "ALC", "Limba", "Limba"), null),
+                new EquipmentRatings(84.0, null, 85.0, null), 82, new BigDecimal("5.6"),
+                List.of("Flared"), "/api/images/blades/inner.jpg", Map.of()
+        );
+        Blade fasterHeavy = new Blade(
+                BladeId.newId(), "primorac-carbon", "Butterfly", "Primorac Carbon", "Shakehand", EquipmentCategory.OFF_PLUS,
+                new BladeComposition(BladeConstruction.OUTER_COMPOSITE, 5, List.of("Hinoki", "T5000", "Kiri", "T5000", "Hinoki"), null),
+                new EquipmentRatings(99.0, null, 58.0, null), 95, new BigDecimal("6.9"),
+                List.of("Flared"), "/api/images/blades/primorac.jpg", Map.of()
+        );
+
+        BladeRepository repo = new BladeRepository() {
+            final List<Blade> all = List.of(source, lighterControl, fasterHeavy);
+            @Override public Blade save(Blade b) { return b; }
+            @Override public Optional<Blade> findById(BladeId id) {
+                return all.stream().filter(b -> b.id().equals(id)).findFirst();
+            }
+            @Override public Optional<Blade> findBySlug(String slug) { return Optional.empty(); }
+            @Override public boolean existsBySlugAndIdNot(String s, BladeId id) { return false; }
+            @Override public PageResult<Blade> search(String q, String b, EquipmentCategory c, BladeConstruction co, Integer w, int p, int s) { return new PageResult<>(List.of(), 0, 20, 0, 0); }
+            @Override public List<Blade> findAll() { return all; }
+            @Override public List<String> findDistinctBrands() { return List.of("Butterfly"); }
+            @Override public long count() { return all.size(); }
+        };
+
+        DiscoveryApplicationService discovery = new DiscoveryApplicationService(repo, rubberRepo(List.of()), reviewRepo(Map.of()));
+
+        List<EquipmentCardMatch> moreControl = discovery.findSimilar(new DiscoverEquipmentCardsUseCase.SimilarQuery(
+                EquipmentTargetType.BLADE, source.id().value(), SimilarityModifier.MORE_CONTROL, 10
+        ));
+        assertEquals(2, moreControl.size());
+        assertEquals("Innerforce Layer ALC S", moreControl.get(0).equipment().name());
+
+        List<EquipmentCardMatch> faster = discovery.findSimilar(new DiscoverEquipmentCardsUseCase.SimilarQuery(
+                EquipmentTargetType.BLADE, source.id().value(), SimilarityModifier.FASTER, 10
+        ));
+        assertEquals("Primorac Carbon", faster.get(0).equipment().name());
+
+        List<EquipmentCardMatch> lighter = discovery.findSimilar(new DiscoverEquipmentCardsUseCase.SimilarQuery(
+                EquipmentTargetType.BLADE, source.id().value(), SimilarityModifier.LIGHTER, 10
+        ));
+        assertEquals("Innerforce Layer ALC S", lighter.get(0).equipment().name());
     }
 
     private static Blade blade(String slug, String brand, String name, EquipmentCategory cat,

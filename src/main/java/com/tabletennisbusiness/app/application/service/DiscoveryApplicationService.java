@@ -2,10 +2,13 @@ package com.tabletennisbusiness.app.application.service;
 
 import com.tabletennisbusiness.app.application.service.TableTennisQueryAnalyzer.AnalyzedQuery;
 import com.tabletennisbusiness.app.application.service.TableTennisQueryAnalyzer.ConceptDef;
+import com.tabletennisbusiness.app.domain.exception.ResourceNotFoundException;
 import com.tabletennisbusiness.app.domain.model.blade.Blade;
 import com.tabletennisbusiness.app.domain.model.blade.BladeConstruction;
+import com.tabletennisbusiness.app.domain.model.blade.BladeId;
 import com.tabletennisbusiness.app.domain.model.discovery.EquipmentCardMatch;
 import com.tabletennisbusiness.app.domain.model.discovery.MatchInfo;
+import com.tabletennisbusiness.app.domain.model.discovery.SimilarityModifier;
 import com.tabletennisbusiness.app.domain.model.equipment.Equipment;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentCategory;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentTargetType;
@@ -13,6 +16,7 @@ import com.tabletennisbusiness.app.domain.model.ply.PlyMaterial;
 import com.tabletennisbusiness.app.domain.model.review.ExpertReview;
 import com.tabletennisbusiness.app.domain.model.review.ReviewAuthorType;
 import com.tabletennisbusiness.app.domain.model.rubber.Rubber;
+import com.tabletennisbusiness.app.domain.model.rubber.RubberId;
 import com.tabletennisbusiness.app.domain.model.rubber.RubberType;
 import com.tabletennisbusiness.app.domain.port.in.DiscoverEquipmentCardsUseCase;
 import com.tabletennisbusiness.app.domain.port.out.BladeRepository;
@@ -159,6 +163,378 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
                 .toList();
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<EquipmentCardMatch> findSimilar(SimilarQuery query) {
+        int limit = Math.min(50, Math.max(1, query.limit() > 0 ? query.limit() : 20));
+        EquipmentTargetType targetType = query.targetType();
+        SimilarityModifier modifier = query.modifier();
+
+        Equipment source;
+        List<Equipment> candidates = new ArrayList<>();
+        if (targetType == EquipmentTargetType.BLADE) {
+            source = bladeRepository.findById(BladeId.of(query.sourceId()))
+                    .orElseThrow(() -> new ResourceNotFoundException("Bois introuvable : " + query.sourceId()));
+            for (Blade b : bladeRepository.findAll()) {
+                if (!b.id().value().equals(query.sourceId())) candidates.add(b);
+            }
+        } else {
+            source = rubberRepository.findById(RubberId.of(query.sourceId()))
+                    .orElseThrow(() -> new ResourceNotFoundException("Revêtement introuvable : " + query.sourceId()));
+            for (Rubber r : rubberRepository.findAll()) {
+                if (!r.id().value().equals(query.sourceId())) candidates.add(r);
+            }
+        }
+
+        List<PlyMaterial> plyCatalog = targetType == EquipmentTargetType.BLADE
+                ? plyMaterialRepository.findAll() : List.of();
+
+        List<UUID> allIds = new ArrayList<>(candidates.size() + 1);
+        allIds.add(source.equipmentId());
+        candidates.forEach(c -> allIds.add(c.equipmentId()));
+        Map<UUID, List<ExpertReview>> reviewsByTarget = reviewRepository.findByTargets(targetType, allIds);
+
+        List<ExpertReview> sourceReviews = ReviewSynchronizer.sortReviews(
+                reviewsByTarget.getOrDefault(source.equipmentId(), List.of())
+        );
+        PlyMaterialResolver.ResolvedBladePlies sourcePlies = source instanceof Blade sb
+                ? PlyMaterialResolver.resolveForBlade(sb, sourceReviews, plyCatalog)
+                : PlyMaterialResolver.ResolvedBladePlies.EMPTY;
+
+        // Reuse stored pgvector embedding of source equipment (or compute on the fly if missing)
+        Map<UUID, Double> vectorSimilarities = Map.of();
+        if (vectorIndexPort.isAvailable()) {
+            float[] sourceVec = vectorIndexPort.findEmbedding(targetType, source.equipmentId())
+                    .orElseGet(() -> {
+                        if (!embeddingPort.isEnabled()) return new float[0];
+                        String doc = EquipmentEmbeddingIndexer.buildDocument(source, sourceReviews, plyCatalog);
+                        return embeddingPort.embedPassage(doc);
+                    });
+            if (sourceVec.length > 0) {
+                vectorSimilarities = vectorIndexPort.searchSimilar(targetType, sourceVec, 250);
+            }
+        }
+        boolean hasVectorSignal = !vectorSimilarities.isEmpty();
+
+        List<ScoredMatch> scored = new ArrayList<>(candidates.size());
+        for (Equipment cand : candidates) {
+            List<ExpertReview> candReviews = ReviewSynchronizer.sortReviews(
+                    reviewsByTarget.getOrDefault(cand.equipmentId(), List.of())
+            );
+            PlyMaterialResolver.ResolvedBladePlies candPlies = cand instanceof Blade cb
+                    ? PlyMaterialResolver.resolveForBlade(cb, candReviews, plyCatalog)
+                    : PlyMaterialResolver.ResolvedBladePlies.EMPTY;
+            Double vecSim = vectorSimilarities.get(cand.equipmentId());
+            scored.add(scoreSimilarCandidate(
+                    source, sourcePlies, cand, candReviews, candPlies, modifier, vecSim, hasVectorSignal
+            ));
+        }
+
+        return scored.stream()
+                .sorted(Comparator
+                        .comparingDouble(ScoredMatch::rawScore).reversed()
+                        .thenComparing(m -> m.card.equipment().brand())
+                        .thenComparing(m -> m.card.equipment().name()))
+                .limit(limit)
+                .map(ScoredMatch::card)
+                .toList();
+    }
+
+    private ScoredMatch scoreSimilarCandidate(
+            Equipment source,
+            PlyMaterialResolver.ResolvedBladePlies sourcePlies,
+            Equipment cand,
+            List<ExpertReview> candReviews,
+            PlyMaterialResolver.ResolvedBladePlies candPlies,
+            SimilarityModifier modifier,
+            Double vectorSimilarity,
+            boolean hasVectorSignal
+    ) {
+        LinkedHashSet<String> highlights = new LinkedHashSet<>();
+        double earned = 0.0;
+        double possible = 0.0;
+        double penalty = 0.0;
+
+        // 1. pgvector cosine similarity (strong backbone for equivalent feel/profile)
+        double calibratedVec = 0.0;
+        if (hasVectorSignal) {
+            double vecWeight = modifier == SimilarityModifier.SIMILAR ? 42.0 : 30.0;
+            possible += vecWeight;
+            if (vectorSimilarity != null) {
+                calibratedVec = Math.max(0.0, Math.min(1.0, (vectorSimilarity - 0.74) / 0.20));
+                earned += calibratedVec * vecWeight;
+            }
+        }
+
+        // 2. Equipment-specific similarity + modifier adjustment
+        if (source instanceof Blade sb && cand instanceof Blade cb) {
+            // Construction & shared PlyMaterials
+            if (sb.composition().construction() != null) {
+                possible += 12;
+                BladeConstruction sc = sb.composition().construction();
+                BladeConstruction cc = cb.composition().construction();
+                if (modifier == SimilarityModifier.SIMILAR) {
+                    if (cc == sc) {
+                        earned += 12;
+                    } else if (isComposite(sc) && isComposite(cc)) {
+                        earned += 7;
+                    }
+                } else if (modifier == SimilarityModifier.MORE_CONTROL) {
+                    if (cc == BladeConstruction.ALL_WOOD || cc == BladeConstruction.INNER_COMPOSITE) {
+                        earned += 12;
+                        if (isComposite(sc) && cc == BladeConstruction.ALL_WOOD) highlights.add("Tout bois (+ contrôle)");
+                    } else if (cc == sc) {
+                        earned += 6;
+                    }
+                } else if (modifier == SimilarityModifier.FASTER) {
+                    if (isComposite(cc)) {
+                        earned += 12;
+                        if (!isComposite(sc)) highlights.add(formatConstruction(cc));
+                    } else if (cc == sc) {
+                        earned += 6;
+                    }
+                } else {
+                    if (cc == sc || cc == BladeConstruction.ALL_WOOD_BALSA) earned += 10;
+                }
+            }
+
+            // Shared plies from PlyMaterial knowledge base
+            if (!sourcePlies.isEmpty()) {
+                possible += 14;
+                boolean matchedOuter = false;
+                for (PlyMaterial op : sourcePlies.outerPlies()) {
+                    if (candPlies.hasOuter(op)) {
+                        earned += 14;
+                        matchedOuter = true;
+                        highlights.add("Même pli ext. " + op.name());
+                        break;
+                    }
+                }
+                if (!matchedOuter) {
+                    for (PlyMaterial sp : sourcePlies.allPlies()) {
+                        if (candPlies.hasAny(sp)) {
+                            earned += 9;
+                            highlights.add("Pli commun : " + sp.name());
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // Category comparison adapted to modifier
+            possible += 16;
+            earned += scoreCategoryForModifier(sb.playStyleCategory(), cb.playStyleCategory(), modifier, highlights);
+            penalty += penalizeCategoryForModifier(sb.playStyleCategory(), cb.playStyleCategory(), modifier);
+
+            // Ratings & weight comparison adapted to modifier
+            if (modifier == SimilarityModifier.MORE_CONTROL) {
+                possible += 24;
+                boolean improved = false;
+                if (sb.ratings().control() != null && cb.ratings().control() != null) {
+                    double diff = cb.ratings().control() - sb.ratings().control();
+                    if (diff >= 2) {
+                        earned += Math.min(24, 12 + diff);
+                        highlights.add("Contrôle +" + Math.round(diff));
+                        improved = true;
+                    } else if (diff <= -4) {
+                        penalty += 18;
+                    }
+                }
+                if (!improved && sb.ratings().speed() != null && cb.ratings().speed() != null) {
+                    double diff = sb.ratings().speed() - cb.ratings().speed();
+                    if (diff >= 3) {
+                        earned += Math.min(18, 8 + diff * 0.8);
+                        highlights.add("Plus maîtrisé");
+                    } else if (diff <= -5) {
+                        penalty += 16;
+                    }
+                }
+                if (candPlies.outerPlies().stream().anyMatch(PlyMaterial::isSoft)) {
+                    earned += 5;
+                }
+            } else if (modifier == SimilarityModifier.FASTER) {
+                possible += 24;
+                if (sb.ratings().speed() != null && cb.ratings().speed() != null) {
+                    double diff = cb.ratings().speed() - sb.ratings().speed();
+                    if (diff >= 2) {
+                        earned += Math.min(24, 12 + diff);
+                        highlights.add("Vitesse +" + Math.round(diff));
+                    } else if (diff <= -3) {
+                        penalty += 20;
+                    }
+                }
+                if (candPlies.outerPlies().stream().anyMatch(p -> p.isHard() || p.isRigid())) {
+                    earned += 5;
+                }
+            } else if (modifier == SimilarityModifier.LIGHTER) {
+                possible += 28;
+                if (sb.weightGrams() != null && cb.weightGrams() != null) {
+                    int saved = sb.weightGrams() - cb.weightGrams();
+                    if (saved >= 2) {
+                        earned += Math.min(28, 14 + saved * 1.4);
+                        highlights.add("-" + saved + "g (" + cb.weightGrams() + "g)");
+                    } else if (saved < 0) {
+                        penalty += Math.min(30, 12 + (-saved) * 2.0);
+                    } else {
+                        penalty += 8;
+                    }
+                } else if (cb.weightGrams() != null && cb.weightGrams() <= 83) {
+                    earned += 20;
+                    highlights.add("Léger (" + cb.weightGrams() + "g)");
+                }
+                if (candPlies.allPlies().stream().anyMatch(PlyMaterial::isLightweight)) {
+                    earned += 6;
+                }
+            } else {
+                // SIMILAR: reward close weight
+                if (sb.weightGrams() != null && cb.weightGrams() != null) {
+                    possible += 10;
+                    int diff = Math.abs(sb.weightGrams() - cb.weightGrams());
+                    if (diff <= 3) { earned += 10; highlights.add("Poids proche (" + cb.weightGrams() + "g)"); }
+                    else if (diff <= 6) { earned += 6; }
+                }
+            }
+        } else if (source instanceof Rubber sr && cand instanceof Rubber cr) {
+            // RubberType must match for true equivalents
+            possible += 26;
+            if (cr.type() == sr.type()) {
+                earned += 26;
+                highlights.add(formatRubberType(cr.type()));
+            } else {
+                penalty += 45;
+            }
+
+            possible += 16;
+            earned += scoreCategoryForModifier(sr.playStyleCategory(), cr.playStyleCategory(), modifier, highlights);
+            penalty += penalizeCategoryForModifier(sr.playStyleCategory(), cr.playStyleCategory(), modifier);
+
+            Double srcHard = TableTennisQueryAnalyzer.estimateHardnessDegrees(sr.hardness());
+            Double candHard = TableTennisQueryAnalyzer.estimateHardnessDegrees(cr.hardness());
+
+            if (modifier == SimilarityModifier.MORE_CONTROL) {
+                possible += 24;
+                if (sr.ratings().control() != null && cr.ratings().control() != null) {
+                    double diff = cr.ratings().control() - sr.ratings().control();
+                    if (diff >= 2) {
+                        earned += Math.min(20, 10 + diff);
+                        highlights.add("Contrôle +" + Math.round(diff));
+                    } else if (diff <= -4) {
+                        penalty += 16;
+                    }
+                }
+                if (srcHard != null && candHard != null && candHard < srcHard - 1.5) {
+                    earned += 10;
+                    highlights.add("Plus tendre (" + cr.hardness() + ")");
+                }
+            } else if (modifier == SimilarityModifier.FASTER) {
+                possible += 24;
+                if (sr.ratings().speed() != null && cr.ratings().speed() != null) {
+                    double diff = cr.ratings().speed() - sr.ratings().speed();
+                    if (diff >= 2) {
+                        earned += Math.min(22, 11 + diff);
+                        highlights.add("Vitesse +" + Math.round(diff));
+                    } else if (diff <= -3) {
+                        penalty += 18;
+                    }
+                }
+            } else if (modifier == SimilarityModifier.LIGHTER) {
+                possible += 24;
+                if (srcHard != null && candHard != null) {
+                    double softer = srcHard - candHard;
+                    if (softer >= 2.0) {
+                        earned += Math.min(22, 12 + softer * 1.5);
+                        highlights.add("Mousse plus légère (" + cr.hardness() + ")");
+                    } else if (softer < -1.0) {
+                        penalty += 18;
+                    }
+                }
+                boolean mentionsLight = candReviews.stream()
+                        .anyMatch(r -> r.content() != null && r.content().toLowerCase().contains("light"));
+                if (mentionsLight) {
+                    earned += 8;
+                    highlights.add("Profil léger");
+                }
+            } else {
+                if (sr.tacky() == cr.tacky()) {
+                    possible += 8;
+                    earned += 8;
+                }
+                if (srcHard != null && candHard != null) {
+                    possible += 10;
+                    double diff = Math.abs(srcHard - candHard);
+                    if (diff <= 2.5) { earned += 10; highlights.add("Dureté proche (" + cr.hardness() + ")"); }
+                    else if (diff <= 5.0) { earned += 5; }
+                }
+            }
+        }
+
+        if (calibratedVec >= 0.55 && highlights.size() < 4) {
+            highlights.add("Profil très proche");
+        }
+        if (candReviews.stream().anyMatch(r -> r.authorType() != ReviewAuthorType.MANUFACTURER) && highlights.size() < 4) {
+            earned += 3;
+            possible += 3;
+            highlights.add("Avis expert");
+        }
+        if (cand.playStyleCategory() != null && highlights.size() < 4) {
+            highlights.add(formatCategory(cand.playStyleCategory()));
+        }
+
+        double netEarned = Math.max(0.0, earned - penalty);
+        double ratio = possible > 0 ? (netEarned / possible) : 0.5;
+        int pct = (int) Math.max(15, Math.min(98, Math.round(ratio * 100.0)));
+        double rankScore = (ratio * 100.0) + (calibratedVec * 8.0) - (penalty * 0.5);
+
+        return new ScoredMatch(rankScore, new EquipmentCardMatch(cand, candReviews, new MatchInfo(pct, new ArrayList<>(highlights))));
+    }
+
+    private static boolean isComposite(BladeConstruction c) {
+        return c == BladeConstruction.COMPOSITE
+                || c == BladeConstruction.INNER_COMPOSITE
+                || c == BladeConstruction.OUTER_COMPOSITE;
+    }
+
+    private static double scoreCategoryForModifier(
+            EquipmentCategory src,
+            EquipmentCategory cand,
+            SimilarityModifier modifier,
+            LinkedHashSet<String> highlights
+    ) {
+        if (src == null || cand == null) return 0.0;
+        int diff = cand.ordinal() - src.ordinal();
+        return switch (modifier) {
+            case SIMILAR, LIGHTER -> diff == 0 ? 16.0 : (Math.abs(diff) == 1 ? 10.0 : 0.0);
+            case MORE_CONTROL -> {
+                if (diff == -1 || diff == -2) {
+                    highlights.add("Plus contrôlable (" + formatCategory(cand) + ")");
+                    yield 16.0;
+                }
+                yield diff == 0 ? 7.0 : 0.0;
+            }
+            case FASTER -> {
+                if (diff == 1 || diff == 2) {
+                    highlights.add("Plus rapide (" + formatCategory(cand) + ")");
+                    yield 16.0;
+                }
+                yield diff == 0 ? 7.0 : 0.0;
+            }
+        };
+    }
+
+    private static double penalizeCategoryForModifier(
+            EquipmentCategory src,
+            EquipmentCategory cand,
+            SimilarityModifier modifier
+    ) {
+        if (src == null || cand == null) return 0.0;
+        int diff = cand.ordinal() - src.ordinal();
+        return switch (modifier) {
+            case MORE_CONTROL -> diff > 0 ? 20.0 * diff : 0.0;
+            case FASTER -> diff < 0 ? 20.0 * (-diff) : 0.0;
+            case SIMILAR, LIGHTER -> Math.abs(diff) >= 3 ? 14.0 : 0.0;
+        };
+    }
+
     private ScoredMatch scoreEquipment(
             Equipment eq,
             List<ExpertReview> reviews,
@@ -177,7 +553,11 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
         StringBuilder specCorpus = new StringBuilder();
         specCorpus.append(eq.brand()).append(' ').append(eq.name()).append(' ');
         if (eq.playStyleCategory() != null) specCorpus.append(eq.playStyleCategory().name()).append(' ');
-        eq.metadata().forEach((k, v) -> specCorpus.append(k).append(' ').append(v).append(' '));
+        eq.metadata().forEach((k, v) -> {
+            if (!Equipment.METADATA_ESTIMATED_SALES.equalsIgnoreCase(k)) {
+                specCorpus.append(k).append(' ').append(v).append(' ');
+            }
+        });
         if (eq instanceof Blade b) {
             if (b.composition().construction() != null) specCorpus.append(b.composition().construction().name()).append(' ');
             if (b.composition().pliesSummary() != null) specCorpus.append(b.composition().pliesSummary()).append(' ');
@@ -460,6 +840,24 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             highlights.add("Avis expert");
         }
 
+        // --- 8b. Estimated global sales popularity signal (log-scaled, damped if constraints violated) ---
+        Double popularityRatio = computePopularityRatio(eq);
+        double popularityRankBonus = 0.0;
+        if (popularityRatio != null) {
+            double salesWeight = analyzed.popularityPreferred() ? 16.0 : 7.0;
+            double penaltyDamping = penalty > 0.0 ? Math.max(0.15, 1.0 - (penalty / 30.0)) : 1.0;
+            possible += salesWeight;
+            earned += popularityRatio * salesWeight * penaltyDamping;
+            popularityRankBonus = popularityRatio * (analyzed.popularityPreferred() ? 10.0 : 5.0) * penaltyDamping;
+            if (penalty == 0.0) {
+                if (popularityRatio >= 0.84) {
+                    highlights.add("Best-seller");
+                } else if (popularityRatio >= 0.72) {
+                    highlights.add("Très populaire");
+                }
+            }
+        }
+
         // --- 9. Enrich highlights with key spec badges if fewer than 4 ---
         if (eq instanceof Blade b) {
             if (highlights.size() < 4 && b.weightGrams() != null) highlights.add(b.weightGrams() + "g");
@@ -471,7 +869,7 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
         double netEarned = Math.max(0.0, earned - penalty);
         double ratio = possible > 0 ? (netEarned / possible) : 0.5;
         int pct = (int) Math.max(12, Math.min(99, Math.round(ratio * 100.0)));
-        double rankScore = (ratio * 100.0) + (netEarned * 0.06) + (calibratedVec * 3.0) - (penalty * 0.4);
+        double rankScore = (ratio * 100.0) + (netEarned * 0.06) + (calibratedVec * 3.0) + popularityRankBonus - (penalty * 0.4);
 
         return new ScoredMatch(rankScore, new EquipmentCardMatch(eq, reviews, new MatchInfo(pct, new ArrayList<>(highlights))));
     }
@@ -490,8 +888,37 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
         if (eq.playStyleCategory() != null) highlights.add(formatCategory(eq.playStyleCategory()));
         boolean hasExpert = reviews.stream().anyMatch(r -> r.authorType() != ReviewAuthorType.MANUFACTURER);
         if (hasExpert) { base += 7; highlights.add("Avis expert"); }
+        Double popularityRatio = computePopularityRatio(eq);
+        if (popularityRatio != null) {
+            base += popularityRatio * 8.0;
+            if (popularityRatio >= 0.84) {
+                highlights.add("Best-seller");
+            } else if (popularityRatio >= 0.72) {
+                highlights.add("Très populaire");
+            }
+        }
         int pct = (int) Math.min(98, Math.round(base));
         return new ScoredMatch(base, new EquipmentCardMatch(eq, reviews, new MatchInfo(pct, new ArrayList<>(highlights))));
+    }
+
+    /**
+     * Converts cumulative estimated global sales into a normalized [0.0 .. 1.0] popularity score
+     * using a logarithmic scale calibrated separately for blades (durables) and rubbers (consumables).
+     */
+    static Double computePopularityRatio(Equipment eq) {
+        Long sales = eq.estimatedSales();
+        if (sales == null || sales <= 0) return null;
+        double minLog;
+        double maxLog;
+        if (eq.targetType() == EquipmentTargetType.BLADE) {
+            minLog = Math.log10(2_000.0);
+            maxLog = Math.log10(1_200_000.0);
+        } else {
+            minLog = Math.log10(5_000.0);
+            maxLog = Math.log10(12_000_000.0);
+        }
+        double logVal = Math.log10(sales.doubleValue());
+        return Math.max(0.0, Math.min(1.0, (logVal - minLog) / (maxLog - minLog)));
     }
 
     private static boolean matchesAnyTerm(List<String> terms, String normalizedCorpus) {
