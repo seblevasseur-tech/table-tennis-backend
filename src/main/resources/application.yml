@@ -28,3 +28,7 @@ storage:
 app:
   auth:
     jwt-secret: ${APP_JWT_SECRET:pingmatch-dev-jwt-secret-key-please-override-in-prod-64chars!}
+  search:
+    embeddings:
+      enabled: ${APP_SEARCH_EMBEDDINGS_ENABLED:true}
+      index-on-startup: ${APP_SEARCH_EMBEDDINGS_INDEX_ON_STARTUP:true}

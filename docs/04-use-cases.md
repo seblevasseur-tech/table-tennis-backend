@@ -12,9 +12,10 @@
 - **Règles métier** :
   - `targetType` est **strictement obligatoire et exclusif** (`BLADE` **ou** `RUBBER`, jamais les deux à la fois) ; toute requête sans `targetType` est rejetée (`400 Bad Request`).
   - L'UI n'affiche aucun résultat avant que l'utilisateur ait déclenché une recherche (ou cliqué sur une suggestion adaptée au type actif) ; changer de type (`Bois` ↔ `Revêtements`) réinitialise la recherche en cours.
-- **Déroulement** :
-  1. *(TX `READ_ONLY`)* Interroge exclusivement le référentiel cible (`BladeRepository` si `BLADE`, `RubberRepository` si `RUBBER`), applique les filtres éventuels et hydrate les avis associés.
-  2. Calcule le score de correspondance (`% match` + `matchedHighlights`) sur les specs techniques et les avis (constructeur & experts).
+- **Déroulement (Moteur hybride Niveau 1 + Niveau 2)** :
+  1. *(Niveau 1 — Analyse linguistique ping)* Analyse `queryText` via `TableTennisQueryAnalyzer` : lexique métier FR ↔ EN (~30 concepts, >180 termes : rejet haut/bas, catapulte, tolérance, adhérence, gêne/inversion, petit jeu…), **gestion des négations** (`sans carbone`, `pas trop rapide`, `non collant`, `pas lourd`), **plages numériques** (`moins de 85g`, `80-85g`, `42.5°`), stemming et tolérance aux fautes de frappe (Damerau-Levenshtein).
+  2. *(Niveau 2 — Embedding ONNX local + `pgvector`)* Calcule en local (~20 ms sur CPU, 0 € coût variable) le vecteur 384 dimensions (`e5-small-v2` quantifié) de la requête sémantique enrichie, puis interroge l'index HNSW **`pgvector`** (`equipment_embeddings`) sur le seul `targetType` ciblé (`BLADE` ou `RUBBER`).
+  3. *(Fusion hybride — TX `READ_ONLY`)* Fusionne contraintes structurées, pénalités de négation, score lexical/fuzzy et similarité cosinus `pgvector`, puis hydrate la liste complète des avis (constructeur & experts).
 - **Sortie** : `List<EquipmentCardMatch>` — chaque carte contient le matériel **dans son entièreté** (`Blade` ou `Rubber`), la **liste complète des avis** (constructeur & experts) et `matchInfo` (`matchPercentage` % + critères matchés).
 
 ### `SearchBladesUseCase` & `GetBladeDetailUseCase` *(Queries — `READ_ONLY` — Public)*

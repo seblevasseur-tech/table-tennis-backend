@@ -1,5 +1,6 @@
 package com.tabletennisbusiness.app.infrastructure.adapter.in.web;
 
+import com.tabletennisbusiness.app.application.service.EquipmentEmbeddingIndexer;
 import com.tabletennisbusiness.app.domain.model.blade.BladeConstruction;
 import com.tabletennisbusiness.app.domain.model.blade.BladeId;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentCategory;
@@ -30,10 +31,16 @@ public class AdminBladeController {
 
     private final BladeAdminUseCase bladeAdminUseCase;
     private final AuthRequestContext authContext;
+    private final EquipmentEmbeddingIndexer embeddingIndexer;
 
-    public AdminBladeController(BladeAdminUseCase bladeAdminUseCase, AuthRequestContext authContext) {
+    public AdminBladeController(
+            BladeAdminUseCase bladeAdminUseCase,
+            AuthRequestContext authContext,
+            EquipmentEmbeddingIndexer embeddingIndexer
+    ) {
         this.bladeAdminUseCase = bladeAdminUseCase;
         this.authContext = authContext;
+        this.embeddingIndexer = embeddingIndexer;
     }
 
     @GetMapping
@@ -72,12 +79,16 @@ public class AdminBladeController {
     @ResponseStatus(HttpStatus.CREATED)
     public BladeDetailResponse create(HttpServletRequest httpRequest, @RequestBody SaveBladeRequest request) {
         authContext.requireRole(httpRequest, UserRole.REVIEWER);
-        return BladeDetailResponse.from(bladeAdminUseCase.save(request.toCommand(null)));
+        BladeAdminUseCase.BladeDetail saved = bladeAdminUseCase.save(request.toCommand(null));
+        embeddingIndexer.reindexBladeAsync(saved.blade().id());
+        return BladeDetailResponse.from(saved);
     }
 
     @PutMapping("/{id}")
     public BladeDetailResponse update(HttpServletRequest httpRequest, @PathVariable UUID id, @RequestBody SaveBladeRequest request) {
         authContext.requireRole(httpRequest, UserRole.REVIEWER);
-        return BladeDetailResponse.from(bladeAdminUseCase.save(request.toCommand(id)));
+        BladeAdminUseCase.BladeDetail saved = bladeAdminUseCase.save(request.toCommand(id));
+        embeddingIndexer.reindexBladeAsync(saved.blade().id());
+        return BladeDetailResponse.from(saved);
     }
 }

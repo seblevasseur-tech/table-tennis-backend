@@ -61,6 +61,12 @@
             <artifactId>s3</artifactId>
             <version>2.29.52</version>
         </dependency>
+
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-embeddings-e5-small-v2-q</artifactId>
+            <version>1.25.0-beta35</version>
+        </dependency>
     </dependencies>
 
     <build>

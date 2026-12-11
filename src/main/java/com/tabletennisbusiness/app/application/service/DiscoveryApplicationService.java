@@ -1,5 +1,7 @@
 package com.tabletennisbusiness.app.application.service;
 
+import com.tabletennisbusiness.app.application.service.TableTennisQueryAnalyzer.AnalyzedQuery;
+import com.tabletennisbusiness.app.application.service.TableTennisQueryAnalyzer.ConceptDef;
 import com.tabletennisbusiness.app.domain.model.blade.Blade;
 import com.tabletennisbusiness.app.domain.model.blade.BladeConstruction;
 import com.tabletennisbusiness.app.domain.model.discovery.EquipmentCardMatch;
@@ -13,64 +15,54 @@ import com.tabletennisbusiness.app.domain.model.rubber.Rubber;
 import com.tabletennisbusiness.app.domain.model.rubber.RubberType;
 import com.tabletennisbusiness.app.domain.port.in.DiscoverEquipmentCardsUseCase;
 import com.tabletennisbusiness.app.domain.port.out.BladeRepository;
+import com.tabletennisbusiness.app.domain.port.out.EquipmentVectorIndexPort;
 import com.tabletennisbusiness.app.domain.port.out.ExpertReviewRepository;
 import com.tabletennisbusiness.app.domain.port.out.RubberRepository;
+import com.tabletennisbusiness.app.domain.port.out.TextEmbeddingPort;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
+/**
+ * Moteur de recherche hybride Niveau 1 + Niveau 2 :
+ * - Niveau 1 : Analyse linguistique ping FR/EN (lexique métier, négations, plages de poids, dureté, fuzzy/typos)
+ * - Niveau 2 : Similarité sémantique locale via ONNX (e5-small-v2 quantifié 384d) + pgvector (cosine HNSW)
+ */
 public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCase {
-
-    private static final Pattern WEIGHT_PATTERN = Pattern.compile("\\b(\\d{2,3})\\s*g(?:r|rams?)?\\b");
-    private static final Set<String> STOP_WORDS = Set.of(
-            "le", "la", "les", "un", "une", "des", "de", "du", "et", "ou", "en", "pour", "avec", "sans",
-            "je", "tu", "il", "mon", "ma", "mes", "qui", "que", "quel", "quelle", "quels", "quelles",
-            "cherche", "veux", "voudrais", "bon", "bonne", "meilleur", "meilleurs", "tres", "plus", "moins",
-            "autour", "environ", "bois", "revetement", "plaque", "table", "tennis", "blade", "rubber",
-            "the", "and", "for", "with", "about", "around", "looking"
-    );
-
-    private static final Map<String, List<String>> SYNONYMS = Map.ofEntries(
-            Map.entry("controle", List.of("control", "controlled", "controle", "precision", "safe", "forgiving")),
-            Map.entry("puissance", List.of("power", "powerful", "fast", "speed", "offensive", "explosive")),
-            Map.entry("rapide", List.of("fast", "speed", "offensive", "off+", "power")),
-            Map.entry("vitesse", List.of("speed", "fast", "tempo", "power")),
-            Map.entry("rotation", List.of("spin", "topspin", "loop", "spinny", "grip", "dwell")),
-            Map.entry("topspin", List.of("topspin", "loop", "spin", "offensive", "dwell")),
-            Map.entry("bloc", List.of("block", "blocking", "counter", "direct", "stable", "crisp")),
-            Map.entry("defense", List.of("defensive", "chop", "chopping", "defense", "def", "control")),
-            Map.entry("defenseur", List.of("defensive", "chop", "chopping", "def")),
-            Map.entry("toucher", List.of("feel", "touch", "dwell", "feedback", "soft", "limba", "wood")),
-            Map.entry("carbone", List.of("carbon", "alc", "zlc", "composite", "salc", "szlc")),
-            Map.entry("tendre", List.of("soft", "medium-soft", "dwell", "touch")),
-            Map.entry("dur", List.of("hard", "stiff", "crisp", "direct")),
-            Map.entry("collant", List.of("tacky", "sticky", "chinese", "hybrid")),
-            Map.entry("leger", List.of("light", "lightweight", "balsa")),
-            Map.entry("mi-distance", List.of("mid-distance", "mid distance", "power", "loop"))
-    );
 
     private final BladeRepository bladeRepository;
     private final RubberRepository rubberRepository;
     private final ExpertReviewRepository reviewRepository;
+    private final TextEmbeddingPort embeddingPort;
+    private final EquipmentVectorIndexPort vectorIndexPort;
 
     public DiscoveryApplicationService(
             BladeRepository bladeRepository,
             RubberRepository rubberRepository,
             ExpertReviewRepository reviewRepository
     ) {
+        this(bladeRepository, rubberRepository, reviewRepository,
+                TextEmbeddingPort.disabled(), EquipmentVectorIndexPort.noop());
+    }
+
+    public DiscoveryApplicationService(
+            BladeRepository bladeRepository,
+            RubberRepository rubberRepository,
+            ExpertReviewRepository reviewRepository,
+            TextEmbeddingPort embeddingPort,
+            EquipmentVectorIndexPort vectorIndexPort
+    ) {
         this.bladeRepository = bladeRepository;
         this.rubberRepository = rubberRepository;
         this.reviewRepository = reviewRepository;
+        this.embeddingPort = embeddingPort != null ? embeddingPort : TextEmbeddingPort.disabled();
+        this.vectorIndexPort = vectorIndexPort != null ? vectorIndexPort : EquipmentVectorIndexPort.noop();
     }
 
     @Override
@@ -79,10 +71,18 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
         int limit = Math.min(50, Math.max(1, query.limit() > 0 ? query.limit() : 15));
         Set<UUID> excluded = query.excludeIds() == null ? Set.of() : query.excludeIds();
 
-        String normalizedQuery = normalize(query.queryText());
-        QueryHints hints = extractHints(normalizedQuery);
-
         EquipmentTargetType targetType = query.targetType();
+        AnalyzedQuery analyzed = TableTennisQueryAnalyzer.analyze(query.queryText(), targetType);
+
+        // Level 2: compute local ONNX embedding & query pgvector top-K cosine similarity (graceful fallback if unavailable)
+        Map<UUID, Double> vectorSimilarities = Map.of();
+        if (!analyzed.semanticQuery().isBlank() && embeddingPort.isEnabled() && vectorIndexPort.isAvailable()) {
+            float[] queryVector = embeddingPort.embedQuery(analyzed.semanticQuery());
+            if (queryVector.length > 0) {
+                vectorSimilarities = vectorIndexPort.searchSimilar(targetType, queryVector, 250);
+            }
+        }
+        boolean hasVectorSignal = !vectorSimilarities.isEmpty();
 
         List<Equipment> candidates = new ArrayList<>();
         if (targetType == EquipmentTargetType.BLADE) {
@@ -108,13 +108,13 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
         Map<UUID, List<ExpertReview>> reviewsByTarget = ids.isEmpty()
                 ? Map.of() : reviewRepository.findByTargets(targetType, ids);
 
-        List<ScoredMatch> scored = new ArrayList<>();
+        List<ScoredMatch> scored = new ArrayList<>(candidates.size());
         for (Equipment eq : candidates) {
             List<ExpertReview> reviews = ReviewSynchronizer.sortReviews(
                     reviewsByTarget.getOrDefault(eq.equipmentId(), List.of())
             );
-            ScoredMatch match = scoreEquipment(eq, reviews, normalizedQuery, hints);
-            scored.add(match);
+            Double vectorSim = vectorSimilarities.get(eq.equipmentId());
+            scored.add(scoreEquipment(eq, reviews, analyzed, vectorSim, hasVectorSignal));
         }
 
         return scored.stream()
@@ -127,114 +127,237 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
                 .toList();
     }
 
-    private ScoredMatch scoreEquipment(Equipment eq, List<ExpertReview> reviews, String normalizedQuery, QueryHints hints) {
+    private ScoredMatch scoreEquipment(
+            Equipment eq,
+            List<ExpertReview> reviews,
+            AnalyzedQuery analyzed,
+            Double vectorSimilarity,
+            boolean hasVectorSignal
+    ) {
         LinkedHashSet<String> highlights = new LinkedHashSet<>();
 
-        // If no free-text query, score by data richness + expert reviews
-        if (normalizedQuery.isBlank()) {
-            double base = 75.0;
-            if (eq instanceof Blade b) {
-                if (b.weightGrams() != null) { base += 5; highlights.add(b.weightGrams() + "g"); }
-                if (b.composition().construction() != null) { base += 5; highlights.add(formatConstruction(b.composition().construction())); }
-                if (!b.composition().plies().isEmpty()) { base += 8; highlights.add("Pli ext. " + b.composition().plies().get(0)); }
-            } else if (eq instanceof Rubber r) {
-                base += 8;
-                highlights.add(formatRubberType(r.type()));
-                if (r.hardness() != null) highlights.add("Dureté " + r.hardness());
-            }
-            if (eq.playStyleCategory() != null) highlights.add(eq.playStyleCategory().name().replace("_MINUS", "-").replace("_PLUS", "+"));
-            boolean hasExpert = reviews.stream().anyMatch(r -> r.authorType() != ReviewAuthorType.MANUFACTURER);
-            if (hasExpert) { base += 7; highlights.add("Avis expert"); }
-            int pct = (int) Math.min(98, Math.round(base));
-            return new ScoredMatch(base, new EquipmentCardMatch(eq, reviews, new MatchInfo(pct, new ArrayList<>(highlights))));
+        if (analyzed.normalizedQuery().isBlank()) {
+            return scoreWithoutQuery(eq, reviews, highlights);
         }
 
-        StringBuilder corpus = new StringBuilder();
-        corpus.append(eq.brand()).append(' ').append(eq.name()).append(' ');
-        if (eq.playStyleCategory() != null) corpus.append(eq.playStyleCategory().name()).append(' ');
-        eq.metadata().forEach((k, v) -> corpus.append(k).append(' ').append(v).append(' '));
+        StringBuilder specCorpus = new StringBuilder();
+        specCorpus.append(eq.brand()).append(' ').append(eq.name()).append(' ');
+        if (eq.playStyleCategory() != null) specCorpus.append(eq.playStyleCategory().name()).append(' ');
+        eq.metadata().forEach((k, v) -> specCorpus.append(k).append(' ').append(v).append(' '));
         if (eq instanceof Blade b) {
-            if (b.composition().construction() != null) corpus.append(b.composition().construction().name()).append(' ');
-            if (b.composition().pliesSummary() != null) corpus.append(b.composition().pliesSummary()).append(' ');
-            b.composition().plies().forEach(p -> corpus.append(p).append(' '));
-            if (b.weightGrams() != null) corpus.append(b.weightGrams()).append("g ");
+            if (b.composition().construction() != null) specCorpus.append(b.composition().construction().name()).append(' ');
+            if (b.composition().pliesSummary() != null) specCorpus.append(b.composition().pliesSummary()).append(' ');
+            b.composition().plies().forEach(p -> specCorpus.append(p).append(' '));
+            if (b.weightGrams() != null) specCorpus.append(b.weightGrams()).append("g ");
         } else if (eq instanceof Rubber r) {
-            corpus.append(r.type().name()).append(' ');
-            if (r.hardness() != null) corpus.append(r.hardness()).append(' ');
-            if (r.tacky()) corpus.append("tacky collant sticky ");
+            specCorpus.append(r.type().name()).append(' ');
+            if (r.hardness() != null) specCorpus.append(r.hardness()).append(' ');
+            if (r.tacky()) specCorpus.append("tacky collant sticky ");
+            r.availableThicknesses().forEach(t -> specCorpus.append(t).append(' '));
         }
+
         StringBuilder reviewCorpus = new StringBuilder();
         for (ExpertReview rev : reviews) {
             reviewCorpus.append(rev.content()).append(' ');
             if (rev.recommendedPlayStyle() != null) reviewCorpus.append(rev.recommendedPlayStyle()).append(' ');
         }
 
-        String normSpec = normalize(corpus.toString());
-        String normRev = normalize(reviewCorpus.toString());
+        String normSpec = TableTennisQueryAnalyzer.normalize(specCorpus.toString());
+        String normRev = TableTennisQueryAnalyzer.normalize(reviewCorpus.toString());
         String normAll = normSpec + " " + normRev;
+        List<String> specWords = TableTennisQueryAnalyzer.tokenize(normSpec);
+        List<String> revWords = TableTennisQueryAnalyzer.tokenize(normRev);
 
         double earned = 0.0;
         double possible = 0.0;
+        double penalty = 0.0;
 
-        // 1. Structured hints from natural language
-        if (hints.targetWeight != null && eq instanceof Blade b) {
-            possible += 20;
-            if (b.weightGrams() != null) {
-                int diff = Math.abs(b.weightGrams() - hints.targetWeight);
-                if (diff <= 3) { earned += 20; highlights.add(b.weightGrams() + "g (poids idéal)"); }
-                else if (diff <= 6) { earned += 13; highlights.add(b.weightGrams() + "g"); }
-                else if (diff <= 10) { earned += 6; }
+        // --- 1. Blade structured constraints (weight exact/range/bounds & construction + negations) ---
+        if (eq instanceof Blade b) {
+            if (analyzed.minWeightGrams() != null || analyzed.maxWeightGrams() != null) {
+                possible += 22;
+                if (b.weightGrams() != null) {
+                    int w = b.weightGrams();
+                    boolean meetsMin = analyzed.minWeightGrams() == null || w >= analyzed.minWeightGrams();
+                    boolean meetsMax = analyzed.maxWeightGrams() == null || w <= analyzed.maxWeightGrams();
+                    if (meetsMin && meetsMax) {
+                        earned += 22;
+                        highlights.add(formatWeightBadge(w, analyzed.minWeightGrams(), analyzed.maxWeightGrams()));
+                    } else {
+                        int over = 0;
+                        if (!meetsMin) over = analyzed.minWeightGrams() - w;
+                        if (!meetsMax) over = Math.max(over, w - analyzed.maxWeightGrams());
+                        if (over <= 3) earned += 10;
+                        else penalty += Math.min(20, over * 1.5);
+                    }
+                }
+            } else if (analyzed.targetWeightGrams() != null) {
+                possible += 20;
+                if (b.weightGrams() != null) {
+                    int diff = Math.abs(b.weightGrams() - analyzed.targetWeightGrams());
+                    if (diff <= 3) { earned += 20; highlights.add(b.weightGrams() + "g (poids idéal)"); }
+                    else if (diff <= 6) { earned += 13; highlights.add(b.weightGrams() + "g"); }
+                    else if (diff <= 10) { earned += 6; }
+                }
+            }
+
+            BladeConstruction actualConstruction = b.composition().construction();
+            if (!analyzed.negatedConstructions().isEmpty()) {
+                possible += 20;
+                if (actualConstruction != null && analyzed.negatedConstructions().contains(actualConstruction)) {
+                    penalty += 38;
+                } else if (actualConstruction == BladeConstruction.ALL_WOOD
+                        || actualConstruction == BladeConstruction.ALL_WOOD_BALSA
+                        || actualConstruction == BladeConstruction.SINGLE_PLY) {
+                    earned += 20;
+                    highlights.add("Sans carbone");
+                }
+            } else if (analyzed.construction() != null) {
+                possible += 22;
+                if (actualConstruction == analyzed.construction()) {
+                    earned += 22;
+                    highlights.add(formatConstruction(actualConstruction));
+                } else if (analyzed.construction() == BladeConstruction.COMPOSITE
+                        && (actualConstruction == BladeConstruction.INNER_COMPOSITE
+                        || actualConstruction == BladeConstruction.OUTER_COMPOSITE)) {
+                    earned += 18;
+                    highlights.add(formatConstruction(actualConstruction));
+                }
             }
         }
-        if (hints.construction != null && eq instanceof Blade b) {
-            possible += 22;
-            if (b.composition().construction() == hints.construction) {
-                earned += 22;
-                highlights.add(formatConstruction(hints.construction));
-            } else if (hints.construction == BladeConstruction.COMPOSITE
-                    && (b.composition().construction() == BladeConstruction.INNER_COMPOSITE
-                    || b.composition().construction() == BladeConstruction.OUTER_COMPOSITE)) {
-                earned += 18;
-                highlights.add(formatConstruction(b.composition().construction()));
+
+        // --- 2. Rubber structured constraints (type, OX, hardness degrees, tacky negation) ---
+        if (eq instanceof Rubber r) {
+            if (analyzed.rubberType() != null) {
+                possible += 26;
+                if (r.type() == analyzed.rubberType()) {
+                    earned += 26;
+                    highlights.add(formatRubberType(r.type()));
+                } else {
+                    penalty += 18;
+                }
+            }
+            if (analyzed.oxPreferred()) {
+                possible += 14;
+                boolean hasOx = r.availableThicknesses().stream().anyMatch(t -> t.equalsIgnoreCase("OX"))
+                        || normAll.contains(" ox");
+                if (hasOx) {
+                    earned += 14;
+                    highlights.add("OX (sans mousse)");
+                }
+            }
+            if (analyzed.targetHardnessDegrees() != null) {
+                possible += 18;
+                Double est = TableTennisQueryAnalyzer.estimateHardnessDegrees(r.hardness());
+                if (est != null) {
+                    double diff = Math.abs(est - analyzed.targetHardnessDegrees());
+                    if (diff <= 2.5) {
+                        earned += 18;
+                        highlights.add("Dureté " + r.hardness());
+                    } else if (diff <= 5.0) {
+                        earned += 10;
+                        highlights.add("Dureté " + r.hardness());
+                    }
+                }
+            }
+            if (analyzed.negateTacky()) {
+                possible += 16;
+                if (r.tacky()) {
+                    penalty += 32;
+                } else {
+                    earned += 16;
+                    highlights.add("Non collant");
+                }
             }
         }
-        if (hints.rubberType != null && eq instanceof Rubber r) {
-            possible += 25;
-            if (r.type() == hints.rubberType) {
-                earned += 25;
-                highlights.add(formatRubberType(r.type()));
-            }
-        }
-        if (hints.category != null) {
+
+        // --- 3. Category match & speed negation ---
+        if (analyzed.category() != null) {
             possible += 16;
-            if (eq.playStyleCategory() == hints.category) {
+            if (eq.playStyleCategory() == analyzed.category()) {
                 earned += 16;
-                highlights.add(hints.category.name().replace("_MINUS", "-").replace("_PLUS", "+"));
+                highlights.add(formatCategory(analyzed.category()));
+            } else if (isAdjacentCategory(eq.playStyleCategory(), analyzed.category())) {
+                earned += 8;
+            }
+        }
+        if (analyzed.negatedConcepts().contains("SPEED")) {
+            possible += 16;
+            if (eq.playStyleCategory() == EquipmentCategory.OFF_PLUS) {
+                penalty += 32;
+            } else if (eq.playStyleCategory() == EquipmentCategory.OFF) {
+                penalty += 16;
+            } else if (eq.playStyleCategory() == EquipmentCategory.DEF
+                    || eq.playStyleCategory() == EquipmentCategory.ALL_MINUS
+                    || eq.playStyleCategory() == EquipmentCategory.ALL
+                    || eq.playStyleCategory() == EquipmentCategory.ALL_PLUS
+                    || eq.playStyleCategory() == EquipmentCategory.OFF_MINUS) {
+                earned += 16;
+                highlights.add("Vitesse maîtrisée");
             }
         }
 
-        // 2. Semantic tokens + FR/EN synonyms matching across specs & reviews
-        for (String token : hints.tokens) {
-            possible += 10;
-            List<String> expanded = SYNONYMS.getOrDefault(token, List.of(token));
-            boolean hitSpec = normSpec.contains(token) || expanded.stream().anyMatch(normSpec::contains);
-            boolean hitRev = normRev.contains(token) || expanded.stream().anyMatch(normRev::contains);
-            if (hitSpec) {
-                earned += 10;
-                if (highlights.size() < 4 && token.length() >= 3) {
-                    highlights.add(capitalize(token));
-                }
+        // --- 4. Other negated concepts penalties (HARD, SOFT, CATAPULT, FLEXIBLE) ---
+        if (analyzed.negatedConcepts().contains("HARD") && (normAll.contains("hard") || normAll.contains("stiff"))) {
+            penalty += 18;
+        }
+        if (analyzed.negatedConcepts().contains("SOFT") && normAll.contains("soft")) {
+            penalty += 18;
+        }
+        if (analyzed.negatedConcepts().contains("CATAPULT") && (normAll.contains("catapult") || normAll.contains("tensor") || normAll.contains("bouncy"))) {
+            penalty += 18;
+        }
+        if (analyzed.negatedConcepts().contains("FLEXIBLE") && (normAll.contains("vibrat") || normAll.contains("flexible"))) {
+            penalty += 14;
+        }
+
+        // --- 5. Level 1 rich FR <-> EN concepts ---
+        for (ConceptDef concept : analyzed.matchedConcepts()) {
+            possible += 12;
+            boolean hitSpec = matchesAnyTerm(concept.corpusTerms(), normSpec);
+            boolean hitRev = matchesAnyTerm(concept.corpusTerms(), normRev);
+            if (hitSpec && hitRev) {
+                earned += 12;
+                if (highlights.size() < 4) highlights.add(concept.displayLabel());
+            } else if (hitSpec) {
+                earned += 11;
+                if (highlights.size() < 4) highlights.add(concept.displayLabel());
             } else if (hitRev) {
-                earned += 7.5;
-                if (highlights.size() < 4 && token.length() >= 3) {
-                    highlights.add("Avis: " + token);
-                }
-            } else if (normAll.contains(token)) {
-                earned += 5;
+                earned += 9;
+                if (highlights.size() < 4) highlights.add(concept.displayLabel());
             }
         }
 
-        // Bonus for curated expert review
+        // --- 6. Level 1 residual tokens (brands, models, woods) with stemming & typo tolerance ---
+        for (String token : analyzed.residualTokens()) {
+            possible += 11;
+            boolean hitSpec = TableTennisQueryAnalyzer.fuzzyMatchesCorpus(token, normSpec, specWords);
+            boolean hitRev = !hitSpec && TableTennisQueryAnalyzer.fuzzyMatchesCorpus(token, normRev, revWords);
+            if (hitSpec) {
+                earned += 11;
+                if (highlights.size() < 4 && token.length() >= 3) highlights.add(capitalize(token));
+            } else if (hitRev) {
+                earned += 8;
+                if (highlights.size() < 4 && token.length() >= 3) highlights.add("Avis: " + token);
+            }
+        }
+
+        // --- 7. Level 2 semantic vector similarity (ONNX E5 + pgvector cosine) ---
+        double calibratedVec = 0.0;
+        if (hasVectorSignal) {
+            double vectorWeight = 28.0;
+            possible += vectorWeight;
+            if (vectorSimilarity != null) {
+                // E5-small-v2 cosine similarities for real text pairs span roughly [0.72 .. 0.90]
+                calibratedVec = Math.max(0.0, Math.min(1.0, (vectorSimilarity - 0.72) / 0.18));
+                earned += calibratedVec * vectorWeight;
+                if (calibratedVec >= 0.58 && highlights.size() < 4) {
+                    highlights.add("Pertinence sémantique");
+                }
+            }
+        }
+
+        // --- 8. Curated expert review bonus ---
         boolean hasExpert = reviews.stream().anyMatch(r -> r.authorType() != ReviewAuthorType.MANUFACTURER);
         if (hasExpert) {
             earned += 4;
@@ -242,7 +365,7 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             highlights.add("Avis expert");
         }
 
-        // Enrich highlights with key spec badges if few matched
+        // --- 9. Enrich highlights with key spec badges if fewer than 4 ---
         if (eq instanceof Blade b) {
             if (highlights.size() < 4 && b.weightGrams() != null) highlights.add(b.weightGrams() + "g");
             if (highlights.size() < 4 && b.composition().construction() != null) highlights.add(formatConstruction(b.composition().construction()));
@@ -250,70 +373,53 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             if (highlights.size() < 4) highlights.add(formatRubberType(r.type()));
         }
 
-        double ratio = possible > 0 ? (earned / possible) : 0.5;
-        int pct = (int) Math.max(15, Math.min(99, Math.round(ratio * 100.0)));
+        double netEarned = Math.max(0.0, earned - penalty);
+        double ratio = possible > 0 ? (netEarned / possible) : 0.5;
+        int pct = (int) Math.max(12, Math.min(99, Math.round(ratio * 100.0)));
+        double rankScore = (ratio * 100.0) + (netEarned * 0.06) + (calibratedVec * 3.0) - (penalty * 0.4);
 
-        return new ScoredMatch(ratio * 100.0 + (earned * 0.05), new EquipmentCardMatch(eq, reviews, new MatchInfo(pct, new ArrayList<>(highlights))));
+        return new ScoredMatch(rankScore, new EquipmentCardMatch(eq, reviews, new MatchInfo(pct, new ArrayList<>(highlights))));
     }
 
-    private QueryHints extractHints(String norm) {
-        if (norm.isBlank()) {
-            return new QueryHints(null, null, null, null, List.of());
+    private ScoredMatch scoreWithoutQuery(Equipment eq, List<ExpertReview> reviews, LinkedHashSet<String> highlights) {
+        double base = 75.0;
+        if (eq instanceof Blade b) {
+            if (b.weightGrams() != null) { base += 5; highlights.add(b.weightGrams() + "g"); }
+            if (b.composition().construction() != null) { base += 5; highlights.add(formatConstruction(b.composition().construction())); }
+            if (!b.composition().plies().isEmpty()) { base += 8; highlights.add("Pli ext. " + b.composition().plies().get(0)); }
+        } else if (eq instanceof Rubber r) {
+            base += 8;
+            highlights.add(formatRubberType(r.type()));
+            if (r.hardness() != null) highlights.add("Dureté " + r.hardness());
         }
-
-        Integer targetWeight = null;
-        Matcher wm = WEIGHT_PATTERN.matcher(norm);
-        if (wm.find()) {
-            int w = Integer.parseInt(wm.group(1));
-            if (w >= 45 && w <= 150) targetWeight = w;
-        }
-
-        BladeConstruction construction = null;
-        if (norm.contains("carbone interne") || norm.contains("inner carbon") || norm.contains("innerforce") || norm.contains("inner")) {
-            construction = BladeConstruction.INNER_COMPOSITE;
-        } else if (norm.contains("carbone externe") || norm.contains("outer carbon") || norm.contains("outer")) {
-            construction = BladeConstruction.OUTER_COMPOSITE;
-        } else if (norm.contains("balsa")) {
-            construction = BladeConstruction.ALL_WOOD_BALSA;
-        } else if (norm.contains("tout bois") || norm.contains("all wood") || norm.contains("all-wood")) {
-            construction = BladeConstruction.ALL_WOOD;
-        } else if (norm.contains("carbone") || norm.contains("carbon") || norm.contains("alc") || norm.contains("zlc")) {
-            construction = BladeConstruction.COMPOSITE;
-        }
-
-        RubberType rubberType = null;
-        if (norm.contains("picot long") || norm.contains("long pips")) rubberType = RubberType.LONG_PIPS;
-        else if (norm.contains("picot court") || norm.contains("short pips")) rubberType = RubberType.SHORT_PIPS;
-        else if (norm.contains("mi-long") || norm.contains("mi long") || norm.contains("medium pips")) rubberType = RubberType.MEDIUM_PIPS;
-        else if (norm.contains("antitop") || norm.contains("anti-spin") || norm.contains("anti spin")) rubberType = RubberType.ANTI_SPIN;
-        else if (norm.contains("backside") || norm.contains("inverted")) rubberType = RubberType.BACKSIDE;
-
-        EquipmentCategory category = null;
-        if (norm.contains("off+")) category = EquipmentCategory.OFF_PLUS;
-        else if (norm.contains("off-")) category = EquipmentCategory.OFF_MINUS;
-        else if (norm.contains("all+")) category = EquipmentCategory.ALL_PLUS;
-        else if (norm.contains("all-")) category = EquipmentCategory.ALL_MINUS;
-        else if (norm.matches(".*\\b(def|defensif|defenseur|defense)\\b.*")) category = EquipmentCategory.DEF;
-        else if (norm.matches(".*\\b(off|offensif|attaquant)\\b.*")) category = EquipmentCategory.OFF;
-        else if (norm.matches(".*\\b(all|allround|polyvalent)\\b.*")) category = EquipmentCategory.ALL;
-
-        List<String> tokens = new ArrayList<>();
-        for (String raw : norm.split("[^a-z0-9+-]+")) {
-            if (raw.length() < 2) continue;
-            if (STOP_WORDS.contains(raw)) continue;
-            if (raw.matches("\\d+g?")) continue;
-            if (!tokens.contains(raw)) tokens.add(raw);
-        }
-
-        return new QueryHints(targetWeight, construction, rubberType, category, tokens);
+        if (eq.playStyleCategory() != null) highlights.add(formatCategory(eq.playStyleCategory()));
+        boolean hasExpert = reviews.stream().anyMatch(r -> r.authorType() != ReviewAuthorType.MANUFACTURER);
+        if (hasExpert) { base += 7; highlights.add("Avis expert"); }
+        int pct = (int) Math.min(98, Math.round(base));
+        return new ScoredMatch(base, new EquipmentCardMatch(eq, reviews, new MatchInfo(pct, new ArrayList<>(highlights))));
     }
 
-    private static String normalize(String input) {
-        if (input == null) return "";
-        return Normalizer.normalize(input, Normalizer.Form.NFD)
-                .replaceAll("\\p{M}", "")
-                .toLowerCase(Locale.ROOT)
-                .trim();
+    private static boolean matchesAnyTerm(List<String> terms, String normalizedCorpus) {
+        for (String term : terms) {
+            if (normalizedCorpus.contains(term)) return true;
+        }
+        return false;
+    }
+
+    private static boolean isAdjacentCategory(EquipmentCategory actual, EquipmentCategory expected) {
+        if (actual == null || expected == null) return false;
+        return Math.abs(actual.ordinal() - expected.ordinal()) == 1;
+    }
+
+    private static String formatWeightBadge(int weight, Integer min, Integer max) {
+        if (min != null && max != null) return weight + "g (" + min + "–" + max + "g)";
+        if (max != null) return weight + "g (≤ " + max + "g)";
+        if (min != null) return weight + "g (≥ " + min + "g)";
+        return weight + "g";
+    }
+
+    private static String formatCategory(EquipmentCategory c) {
+        return c.name().replace("_MINUS", "-").replace("_PLUS", "+");
     }
 
     private static String capitalize(String s) {
@@ -341,14 +447,6 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             case ANTI_SPIN -> "Antitop";
         };
     }
-
-    private record QueryHints(
-            Integer targetWeight,
-            BladeConstruction construction,
-            RubberType rubberType,
-            EquipmentCategory category,
-            List<String> tokens
-    ) {}
 
     private record ScoredMatch(double rawScore, EquipmentCardMatch card) {}
 }

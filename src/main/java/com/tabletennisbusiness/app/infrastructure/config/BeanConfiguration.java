@@ -3,6 +3,7 @@ package com.tabletennisbusiness.app.infrastructure.config;
 import com.tabletennisbusiness.app.application.service.AuthApplicationService;
 import com.tabletennisbusiness.app.application.service.BladeApplicationService;
 import com.tabletennisbusiness.app.application.service.DiscoveryApplicationService;
+import com.tabletennisbusiness.app.application.service.EquipmentEmbeddingIndexer;
 import com.tabletennisbusiness.app.application.service.MatchHistoryApplicationService;
 import com.tabletennisbusiness.app.application.service.RubberApplicationService;
 import com.tabletennisbusiness.app.application.service.UserAdminApplicationService;
@@ -14,10 +15,12 @@ import com.tabletennisbusiness.app.domain.port.in.RubberAdminUseCase;
 import com.tabletennisbusiness.app.domain.port.in.UserAdminUseCase;
 import com.tabletennisbusiness.app.domain.port.out.AuthTokenPort;
 import com.tabletennisbusiness.app.domain.port.out.BladeRepository;
+import com.tabletennisbusiness.app.domain.port.out.EquipmentVectorIndexPort;
 import com.tabletennisbusiness.app.domain.port.out.ExpertReviewRepository;
 import com.tabletennisbusiness.app.domain.port.out.PasswordHasherPort;
 import com.tabletennisbusiness.app.domain.port.out.RubberRepository;
 import com.tabletennisbusiness.app.domain.port.out.SavedMatchRepository;
+import com.tabletennisbusiness.app.domain.port.out.TextEmbeddingPort;
 import com.tabletennisbusiness.app.domain.port.out.UserAccountRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -45,9 +48,28 @@ public class BeanConfiguration {
     public DiscoverEquipmentCardsUseCase discoverEquipmentCardsUseCase(
             BladeRepository bladeRepository,
             RubberRepository rubberRepository,
-            ExpertReviewRepository expertReviewRepository
+            ExpertReviewRepository expertReviewRepository,
+            TextEmbeddingPort textEmbeddingPort,
+            EquipmentVectorIndexPort equipmentVectorIndexPort
     ) {
-        return new DiscoveryApplicationService(bladeRepository, rubberRepository, expertReviewRepository);
+        return new DiscoveryApplicationService(
+                bladeRepository, rubberRepository, expertReviewRepository,
+                textEmbeddingPort, equipmentVectorIndexPort
+        );
+    }
+
+    @Bean
+    public EquipmentEmbeddingIndexer equipmentEmbeddingIndexer(
+            BladeRepository bladeRepository,
+            RubberRepository rubberRepository,
+            ExpertReviewRepository expertReviewRepository,
+            TextEmbeddingPort textEmbeddingPort,
+            EquipmentVectorIndexPort equipmentVectorIndexPort
+    ) {
+        return new EquipmentEmbeddingIndexer(
+                bladeRepository, rubberRepository, expertReviewRepository,
+                textEmbeddingPort, equipmentVectorIndexPort
+        );
     }
 
     @Bean

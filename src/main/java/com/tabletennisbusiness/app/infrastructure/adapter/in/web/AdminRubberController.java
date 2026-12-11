@@ -1,5 +1,6 @@
 package com.tabletennisbusiness.app.infrastructure.adapter.in.web;
 
+import com.tabletennisbusiness.app.application.service.EquipmentEmbeddingIndexer;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentCategory;
 import com.tabletennisbusiness.app.domain.model.equipment.PageResult;
 import com.tabletennisbusiness.app.domain.model.rubber.RubberId;
@@ -30,10 +31,16 @@ public class AdminRubberController {
 
     private final RubberAdminUseCase rubberAdminUseCase;
     private final AuthRequestContext authContext;
+    private final EquipmentEmbeddingIndexer embeddingIndexer;
 
-    public AdminRubberController(RubberAdminUseCase rubberAdminUseCase, AuthRequestContext authContext) {
+    public AdminRubberController(
+            RubberAdminUseCase rubberAdminUseCase,
+            AuthRequestContext authContext,
+            EquipmentEmbeddingIndexer embeddingIndexer
+    ) {
         this.rubberAdminUseCase = rubberAdminUseCase;
         this.authContext = authContext;
+        this.embeddingIndexer = embeddingIndexer;
     }
 
     @GetMapping
@@ -71,12 +78,16 @@ public class AdminRubberController {
     @ResponseStatus(HttpStatus.CREATED)
     public RubberDetailResponse create(HttpServletRequest httpRequest, @RequestBody SaveRubberRequest request) {
         authContext.requireRole(httpRequest, UserRole.REVIEWER);
-        return RubberDetailResponse.from(rubberAdminUseCase.save(request.toCommand(null)));
+        RubberAdminUseCase.RubberDetail saved = rubberAdminUseCase.save(request.toCommand(null));
+        embeddingIndexer.reindexRubberAsync(saved.rubber().id());
+        return RubberDetailResponse.from(saved);
     }
 
     @PutMapping("/{id}")
     public RubberDetailResponse update(HttpServletRequest httpRequest, @PathVariable UUID id, @RequestBody SaveRubberRequest request) {
         authContext.requireRole(httpRequest, UserRole.REVIEWER);
-        return RubberDetailResponse.from(rubberAdminUseCase.save(request.toCommand(id)));
+        RubberAdminUseCase.RubberDetail saved = rubberAdminUseCase.save(request.toCommand(id));
+        embeddingIndexer.reindexRubberAsync(saved.rubber().id());
+        return RubberDetailResponse.from(saved);
     }
 }
