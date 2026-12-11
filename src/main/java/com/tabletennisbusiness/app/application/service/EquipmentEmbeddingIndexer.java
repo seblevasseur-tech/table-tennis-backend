@@ -4,12 +4,14 @@ import com.tabletennisbusiness.app.domain.model.blade.Blade;
 import com.tabletennisbusiness.app.domain.model.blade.BladeId;
 import com.tabletennisbusiness.app.domain.model.equipment.Equipment;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentTargetType;
+import com.tabletennisbusiness.app.domain.model.ply.PlyMaterial;
 import com.tabletennisbusiness.app.domain.model.review.ExpertReview;
 import com.tabletennisbusiness.app.domain.model.rubber.Rubber;
 import com.tabletennisbusiness.app.domain.model.rubber.RubberId;
 import com.tabletennisbusiness.app.domain.port.out.BladeRepository;
 import com.tabletennisbusiness.app.domain.port.out.EquipmentVectorIndexPort;
 import com.tabletennisbusiness.app.domain.port.out.ExpertReviewRepository;
+import com.tabletennisbusiness.app.domain.port.out.PlyMaterialRepository;
 import com.tabletennisbusiness.app.domain.port.out.RubberRepository;
 import com.tabletennisbusiness.app.domain.port.out.TextEmbeddingPort;
 import org.slf4j.Logger;
@@ -35,6 +37,7 @@ public class EquipmentEmbeddingIndexer {
     private final BladeRepository bladeRepository;
     private final RubberRepository rubberRepository;
     private final ExpertReviewRepository reviewRepository;
+    private final PlyMaterialRepository plyMaterialRepository;
     private final TextEmbeddingPort embeddingPort;
     private final EquipmentVectorIndexPort vectorIndexPort;
     private final ExecutorService executor = Executors.newSingleThreadExecutor(r -> {
@@ -47,12 +50,14 @@ public class EquipmentEmbeddingIndexer {
             BladeRepository bladeRepository,
             RubberRepository rubberRepository,
             ExpertReviewRepository reviewRepository,
+            PlyMaterialRepository plyMaterialRepository,
             TextEmbeddingPort embeddingPort,
             EquipmentVectorIndexPort vectorIndexPort
     ) {
         this.bladeRepository = bladeRepository;
         this.rubberRepository = rubberRepository;
         this.reviewRepository = reviewRepository;
+        this.plyMaterialRepository = plyMaterialRepository != null ? plyMaterialRepository : PlyMaterialRepository.empty();
         this.embeddingPort = embeddingPort;
         this.vectorIndexPort = vectorIndexPort;
     }
@@ -71,7 +76,8 @@ public class EquipmentEmbeddingIndexer {
         executor.submit(() -> bladeRepository.findById(bladeId).ifPresent(blade -> {
             try {
                 List<ExpertReview> reviews = reviewRepository.findByTarget(EquipmentTargetType.BLADE, blade.id().value());
-                String doc = buildDocument(blade, reviews);
+                List<PlyMaterial> plyMaterials = plyMaterialRepository.findAll();
+                String doc = buildDocument(blade, reviews, plyMaterials);
                 String hash = sha256(doc);
                 float[] vec = embeddingPort.embedPassage(doc);
                 if (vec.length > 0) {
@@ -117,13 +123,14 @@ public class EquipmentEmbeddingIndexer {
         List<Blade> blades = bladeRepository.findAll();
         if (blades.isEmpty()) return 0;
 
+        List<PlyMaterial> plyMaterials = plyMaterialRepository.findAll();
         Map<UUID, String> existingHashes = vectorIndexPort.findContentHashes(EquipmentTargetType.BLADE);
         List<UUID> ids = blades.stream().map(b -> b.id().value()).toList();
         Map<UUID, List<ExpertReview>> reviewsByBlade = reviewRepository.findByTargets(EquipmentTargetType.BLADE, ids);
 
         int count = 0;
         for (Blade b : blades) {
-            String doc = buildDocument(b, reviewsByBlade.getOrDefault(b.id().value(), List.of()));
+            String doc = buildDocument(b, reviewsByBlade.getOrDefault(b.id().value(), List.of()), plyMaterials);
             String hash = sha256(doc);
             if (hash.equals(existingHashes.get(b.id().value()))) continue;
             float[] vec = embeddingPort.embedPassage(doc);
@@ -158,6 +165,10 @@ public class EquipmentEmbeddingIndexer {
     }
 
     public static String buildDocument(Equipment eq, List<ExpertReview> reviews) {
+        return buildDocument(eq, reviews, List.of());
+    }
+
+    public static String buildDocument(Equipment eq, List<ExpertReview> reviews, List<PlyMaterial> plyMaterials) {
         StringBuilder sb = new StringBuilder();
         if (eq instanceof Blade b) {
             sb.append("Table tennis blade ").append(b.brand()).append(' ').append(b.name()).append(". ");
@@ -180,6 +191,10 @@ public class EquipmentEmbeddingIndexer {
             }
             if (b.thicknessMm() != null) {
                 sb.append("Thickness: ").append(b.thicknessMm()).append("mm. ");
+            }
+            PlyMaterialResolver.ResolvedBladePlies resolved = PlyMaterialResolver.resolveForBlade(b, reviews, plyMaterials);
+            if (!resolved.isEmpty()) {
+                sb.append(resolved.buildEmbeddingEnrichment()).append(' ');
             }
         } else if (eq instanceof Rubber r) {
             sb.append("Table tennis rubber ").append(r.brand()).append(' ').append(r.name()).append(". ");

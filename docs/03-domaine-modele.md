@@ -12,6 +12,7 @@
 | Matériel | `Equipment` | `sealed interface` commune implémentée par `Blade` et `Rubber`. |
 | Bois | `Blade` | Palette en bois / composite avec photo, poids, épaisseur, composition pli par pli et métadonnées. |
 | Composition de plis | `BladeComposition` | Value Object décrivant les plis successifs d'un bois (ex. `Koto - ALC - Limba - Kiri - Limba - ALC - Koto`), son nombre de plis et sa construction. |
+| Matériau de pli | `PlyMaterial` | Référentiel backend fiable (issu des lexiques `stervinou.net/ttbdb`) décrivant chaque essence de bois naturel (`WOOD`) ou fibre composite (`COMPOSITE`), ses synonymes, sa description ping et ses propriétés physiques/mécaniques (densité, dureté Monnin/Janka, élasticité MPa). Utilisé exclusivement côté backend pour fiabiliser la recommandation de bois (pas d'affichage en tooltip UI). |
 | Revêtement | `Rubber` | Plaque collée sur une face du bois (`BACKSIDE`, `SHORT_PIPS`, `MEDIUM_PIPS`, `LONG_PIPS`, `ANTI_SPIN`) avec catégorie de vitesse (`DEF`→`OFF+`), dureté et métadonnées. |
 | Compte Utilisateur | `UserAccount` | Compte avec identifiant (`username`), mot de passe hashé et rôles cumulables (`USER` par défaut, `REVIEWER`, `ADMIN`). |
 | Avis constructeur / expert | `ExpertReview` | Avis sur un `Blade` ou un `Rubber`, rédigé en **champ libre (bullet points)** par un `REVIEWER` (avis `MANUFACTURER` ou avis d'expert : entraîneur, joueur pro). |
@@ -49,6 +50,19 @@ classDiagram
         +Integer plyCount
         +List~String~ plies
         +String pliesSummary
+    }
+
+    class PlyMaterial {
+        +PlyMaterialId id
+        +String slug
+        +String name
+        +List~String~ aliases
+        +PlyMaterialKind kind
+        +String description
+        +Double specificGravity
+        +Double monninHardness
+        +Integer elasticityMpa
+        +Integer jankaLbf
     }
 
     class Rubber {
@@ -117,6 +131,7 @@ classDiagram
     Equipment <|.. Blade
     Equipment <|.. Rubber
     Blade *-- BladeComposition
+    BladeComposition ..> PlyMaterial : resolved plies (backend knowledge base)
     UserAccount "0..1" -- "0..*" ExpertReview : writes/deletes (if REVIEWER)
     UserAccount "1" -- "0..*" SavedMatch : saves & deletes matches
     ExpertReview ..> Blade : targetId (if BLADE)
@@ -151,6 +166,17 @@ classDiagram
 - **Invariants métier** :
   - `brand`, `name` et `slug` obligatoires ; unicité `(brand, name)`.
   - Si `plies` est renseigné et non vide, `plyCount == plies.size()`.
+
+#### `PlyMaterial` (Référentiel backend des plis — Bois naturels & Composites)
+- **Identifiant** : `PlyMaterialId` (UUID) + `slug` unique (91 matériaux : 48 bois naturels + 43 composites issus de `stervinou.net/ttbdb/lexik.php` et `lexik2.php`, stockés en table `ply_materials`).
+- **Attributs** :
+  - `name` (`Limba`, `Koto`, `Ayous`, `Hinoki`, `ALC`, `ZLC`…), `aliases` (`Abachi`/`Samba` → `Ayous`, `Cyprès japonais` → `Hinoki`, `Paulownia` → `Kiri`…), `kind` (`WOOD`, `COMPOSITE`)
+  - `description` : description orientée sensations ping et rôle dans la raquette
+  - Propriétés mécaniques mesurées (pour les bois) : `specificGravity` (densité g/cm³), `monninHardness`, `jankaLbf`, `elasticityMpa` (rigidité)
+- **Rôle dans la recommandation (backend uniquement, sans tooltip frontend)** :
+  - Résolution automatique des plis (externe vs cœur) pour chaque `Blade` via `PlyMaterialResolver`.
+  - Prise en compte des synonymes et des propriétés physiques dans le scoring Niveau 1 (ex. pli externe tendre pour toucher/dwell-time, bois léger `< 0.55 g/cm³`, rigidité `>= 14500 MPa` vs flexibilité `< 10500 MPa`).
+  - Injection automatique des caractéristiques des plis dans le document vectorisé dans `pgvector` (Niveau 2).
 
 ---
 

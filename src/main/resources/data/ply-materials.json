@@ -1,0 +1,1208 @@
+[
+  {
+    "slug": "3k-c",
+    "name": "3K-C",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Every strand of fiber in this 3K-C weave is made up of 3,000 individual Carbon filaments. The 3K-C significantly reduces vibrations to create an enlarged sweet spot and produce a flat ball trajectory.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "akossika",
+    "name": "Akossika",
+    "aliases": [
+      "Acosica"
+    ],
+    "kind": "WOOD",
+    "description": "Called Acosica by Joola.\nBinomial names: Scottellia klaineana, Scottellia chevalieri, Scottellia coriacea, Scottellia kamerunensis, Scottellia minfiensis.\nCommon Names: Ngobisolo in Cameroon, Bilogh-Bi-Nkele in Gabon, Kruku or Koroko in Ghana, Odoko in Nigeria, in Germany, in UK and in Italy, Akossika in Ivory Coast, Korokon in Liberia, Kelembicho in Central African Republic.\nAfrican wood mainly from Nigeria and Ivory Coast.",
+    "specificGravity": 0.66,
+    "monninHardness": 3.4,
+    "elasticityMpa": 12750,
+    "jankaLbf": null
+  },
+  {
+    "slug": "alc",
+    "name": "ALC",
+    "aliases": [
+      "Arylate-Carbon",
+      "Arylate Carbon",
+      "Aramid Carbon",
+      "Aryl Carbon"
+    ],
+    "kind": "COMPOSITE",
+    "description": "A woven combination of Arylate and Carbon (ALC). Used in popular blades such as the Timo Boll Spirit. The speed and large sweet spot of Carbon combined with the great vibration control and soft feel of Arylate.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "anigre",
+    "name": "Anigre",
+    "aliases": [
+      "Anegre",
+      "Aniegre",
+      "Aningre",
+      "Aningeria",
+      "Kali",
+      "Osan",
+      "Landojan",
+      "Mukali"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Pouteria spp. (formerly Aningeria genus)\nAlso known as Anegre, Aniegre, Aningre, Aningeria, Kali, Osan, Landojan, Mukali, Muna, M'boul, N'Kali, Mukangu, Tutu, Kararo, Asanfena.\nA light-tan hard wood native to Africa, Yellow Aningre is the ultimate control wood. Providing a soft feel on contact, this wood is favored by many all-round styles of players. It is mid-hard, solid, and non-elastic. Being waterproof, it is mostly used as surface veneer. Grubba Pro blades use yellow aningre wood for the outer and secondary plies.",
+    "specificGravity": 0.555,
+    "monninHardness": 2.5,
+    "elasticityMpa": 13690,
+    "jankaLbf": 990
+  },
+  {
+    "slug": "aramid",
+    "name": "Aramid",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Aramid fibers (or Kevlar™ which is a trade name) are a class of synthetic fibers that are heat resistant and/or have good mechanical properties.\nThe word Aramid comes from the contraction of Aromatic Polyamide.\nHigh strength, high stiffness fiber. Slightly softer than Arylate. Usually yellow.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "aramid-carbon",
+    "name": "Aramid Carbon",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "A composite material comprised of a soft Aramid fiber and hard Carbon fiber. Aramid fiber makes the blade fast but not quite so hard as pure Carbon.\nPremium Aramid and high elasticity Carbon are woven together to create a sharp & fastball and reduce the vibration of hitting the ball.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "aratox",
+    "name": "Aratox",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Softer and more elastic (Donic & Andro) fibre than Aramid.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "arylate",
+    "name": "Arylate",
+    "aliases": [
+      "Vectran™",
+      "Aramid",
+      "Kevlar"
+    ],
+    "kind": "COMPOSITE",
+    "description": "Also known as Vectran™. A spun resin-based liquid crystal polymer used in high strength applications, such as body armour. Typically harder and stiffer than Aramid and Kevlar™. Fibres are usually blue or pale yellow. It is a reinforcing fiber used to expand the sweet spot of the blade and also to provide unsurpassed vibration control.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "ash",
+    "name": "Ash",
+    "aliases": [
+      "European Ash",
+      "Common Ash"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Fraxinus excelsior\nCommon names: European Ash, Common Ash.\nBinomial name: Fraxinus latifolia\nCommon name: Oregon Ash",
+    "specificGravity": 0.6,
+    "monninHardness": null,
+    "elasticityMpa": 12000,
+    "jankaLbf": 1480
+  },
+  {
+    "slug": "awan",
+    "name": "Awan",
+    "aliases": [],
+    "kind": "WOOD",
+    "description": "Awan is very close to Ayous, it is a medium fast wood with good control, mainly used as second/third ply or as central ply.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "axylium",
+    "name": "Axylium",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "The second-generation Super fiber Axylium with a special weaving method added to the iconic orange color has great features such as stronger repulsion, a clearer and pure feel, and an improved vibration damping effect.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "axylium-carbon",
+    "name": "Axylium Carbon",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Axylium + X-Carbon\nXIOM Blade R&D team created the most ideal combination by weaving Carbon, which plays the role of shooting a ball sharply and quickly, together with Axylium with high vibration damping effect.\nX-Carbon is the basis of the new Xiom blade material, and is currently the most used in blade manufacturing, and is now used a lot by weaving it with other new special materials.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "ayous",
+    "name": "Ayous",
+    "aliases": [
+      "Obeche",
+      "Wawa",
+      "Arere",
+      "Ayus",
+      "M'bado",
+      "Bado",
+      "African Maple",
+      "Eguess",
+      "Abachi",
+      "Samba"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Triplochiton scleroxylon\nAbachi, Ayous and Samba are all the same species. Also known as Obeche, Wawa, Arere, Ayus, M'bado, Bado, African Maple, Eguess, Xwetin.\nSoft, tends to tear easily in thinner plys. Mainly an outermost ply wood, pairs up well with many woods. It is a lightweight, flexible wood that is excellent for close-to-the-table counterdrive play. Ayous is useful to maintain some lightness in the core of the blade but not be as crazily light as balsa.",
+    "specificGravity": 0.38,
+    "monninHardness": 1.1,
+    "elasticityMpa": 7260,
+    "jankaLbf": 430
+  },
+  {
+    "slug": "balsa",
+    "name": "Balsa",
+    "aliases": [
+      "Balso",
+      "Pau de Balsa",
+      "Lanu",
+      "Lanilla",
+      "Guano",
+      "Gatillo",
+      "Topa",
+      "Algodon"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Ochroma pyramidale\nAlso known as Balso, Pau de Balsa, Lanu, Lanilla, Guano, Gatillo, Topa, Algodon, Bois Flot.\nAn extremely light, soft, porous, springy wood that has a non-linear effect at ball contact; hard, direct contact results in a big springing effect, while light or grazing contact results in a more controlled carom, and the difference is greater than what you'd expect. Readily available but not usually in widths required for blades, so gluing will most likely be require. Primarily useful as core and in rare cases second plys due to its fragility; deteriorates very quickly unless sealed. A thick balsa core tends to result in very springy, offensive blades. Due to its softness, it can allow the ball to sink in, resulting in high dwell time, which is good for loopers and choppers who want to manufacture a lot of spin. Also, due to its softness and non-linear effect, it is useful for deception and spin variation.",
+    "specificGravity": 0.14,
+    "monninHardness": 0.3,
+    "elasticityMpa": 3710,
+    "jankaLbf": 90
+  },
+  {
+    "slug": "basalt",
+    "name": "Basalt",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Very hard volcanic rock.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "basswood",
+    "name": "Basswood",
+    "aliases": [
+      "American Basswood",
+      "Lime",
+      "Linden"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Tilia americana\nCommon Names: Basswood, American Basswood, Lime, Linden.\nBinomial name: Tilia europaea\nCommonly called lime trees in the British Isles, they are not related to the lime fruit.\nThe genus is generally called lime or linden in Britain and basswood, linden or lime in North America.\nAlso known as Bee-tree.\nA harder wood, but still used in lower end all-round blades. Basswood has been a mainstay in racket making for over fifty years due to its high degree of control and economical price. It is favored by the close-to-the-table counterdriver as well as players looking to purchase their first professional racket.",
+    "specificGravity": 0.42,
+    "monninHardness": null,
+    "elasticityMpa": 10070,
+    "jankaLbf": 410
+  },
+  {
+    "slug": "beech",
+    "name": "Beech",
+    "aliases": [
+      "American Beech"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Fagus grandifolia\nCommon name: American Beech\nBinomial name: Fagus sylvatica\nCommon names: Common Beech, European Beech.",
+    "specificGravity": 0.72,
+    "monninHardness": null,
+    "elasticityMpa": 11860,
+    "jankaLbf": 1300
+  },
+  {
+    "slug": "black-cloth",
+    "name": "Black Cloth",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Black fiber.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "black-locust",
+    "name": "Black Locust",
+    "aliases": [
+      "Robinia",
+      "False Acacia"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Robinia pseudoacacia\nCommon Names: Robinia, False Acacia.\nRobinie in german.",
+    "specificGravity": 0.77,
+    "monninHardness": 9.5,
+    "elasticityMpa": 14140,
+    "jankaLbf": 1700
+  },
+  {
+    "slug": "blue-texalium",
+    "name": "Blue Texalium™",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "caf",
+    "name": "CAF",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "CA-Fiber (Control Assist Fiber) is a special material derived from wood. As it is very flexible, it helps to hold the ball which offers a higher level of control. Additionally, the tensile strength is high so there is also good speed.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "candlenut",
+    "name": "Candlenut",
+    "aliases": [
+      "Kemiri",
+      "Candleberry",
+      "Lumbang"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Aleurites moluccanus\nCommon names: Kemiri, Candleberry, Lumbang.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": 7330,
+    "jankaLbf": 340
+  },
+  {
+    "slug": "carbon",
+    "name": "Carbon",
+    "aliases": [
+      "Carbone",
+      "Fleece Carbon",
+      "Tamca 5000",
+      "T5000",
+      "ULC"
+    ],
+    "kind": "COMPOSITE",
+    "description": "A layer of Carbon is often used in blades in order to increase the speed and the sweet spot, i.e., to make more of the blade surface ideal for ball contact. Carbon also tends to stiffen the blade. While fast, the bigger sweet spot provides for a shocking level of control.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "carbon-fleece-zylon",
+    "name": "Carbon Fleece Zylon®",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "carbon-glass-fibre",
+    "name": "Carbon Glass fibre",
+    "aliases": [
+      "G-Carbon"
+    ],
+    "kind": "COMPOSITE",
+    "description": "Glass fibre and Carbon combined into a resin base. Stiff and soft, lower speed than other Carbon composites. Shatters easily.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "carbon-kevlar",
+    "name": "Carbon Kevlar™",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "carbon-net",
+    "name": "Carbon Net™",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Carbon fabric much lighter than other types of Carbon but nevertheless providing all the necessary rigidity that is responsible for the speed of a wood.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "carbotox",
+    "name": "Carbotox",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Softer and more elastic (Donic & Andro) fibre than Carbon.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "cnf",
+    "name": "CNF",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Very thin fiber obtained by finely loosening plant fibers such as wood to Nanometer size. Cellulose Nano Fiber (CNF) enables blades with low vibration, providing the feeling of \"holding the ball\" to the blade, despite high reaction values.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "cypress",
+    "name": "Cypress",
+    "aliases": [
+      "Port Orford Cedar"
+    ],
+    "kind": "WOOD",
+    "description": "Binominal name: Chamaecyparis lawsoniana\nCommon name: Port Orford Cedar\nBotanically, the Cypress covers the genera cupressus and chamaecyparis which include many species.\nThe main ones at chamaecyparis:\nChamaecyparis obtusa: hinoki cypress\nChamaecyparis pisifera: Sawara cypress\nChamaecyparis nootkatenis: Nootka cypress\nChamaecyparis thyoides: white cypress\nGood, cheap and readily available. Tends to work best with woods similar to itself in playing quality such as Ayous, Ash and varieties of Pine. Smells nice, though the mythical Kiso Hinoki variety is both rare and extremely valuable; the classic Asian attacking wood, it is favored by attackers for several decades because of its unique combination of speed and softness.",
+    "specificGravity": 0.43,
+    "monninHardness": null,
+    "elasticityMpa": 11350,
+    "jankaLbf": 590
+  },
+  {
+    "slug": "ebony",
+    "name": "Ebony",
+    "aliases": [
+      "Ebène",
+      "Ebene",
+      "Ebenholz"
+    ],
+    "kind": "WOOD",
+    "description": "Ebony.",
+    "specificGravity": 0.9,
+    "monninHardness": 7,
+    "elasticityMpa": 15500,
+    "jankaLbf": 3080
+  },
+  {
+    "slug": "emien",
+    "name": "Emien",
+    "aliases": [
+      "Kaiwi",
+      "Awun",
+      "Ahun",
+      "Sindru",
+      "stoolwood",
+      "Patternwood",
+      "Akuka"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Alstonia congensis\nCommon names: Kaiwi (Sierra Leone), Awun (Nigeria), Ahun (Nigeria), Sindru (Ghana), Emien (Côte d`Ivoire), stoolwood (United Kingdom), Patternwood (United Kingdom), Akuka (Zaire), Ekuk (Gabon), Ekouk (Gabon), Ekuk (Equatorial Guinea), Ekouk (Equatorial Guinea), Tsongati (Congo), Ekuk (Cameroon), Ekouk (Cameroon), Mujwa (Uganda), Alstonia (Uganda), Wokuka, Vhu, Uguwa, Tsongutti, Tsongoti, Sundra, Stoolwood, Sindru, Senedur, Patternwood, Onguie, Omujwe, Nyemidua, Nyamelebaka, Nsiwa, N`songuti, Musoga, Mukoge, Mujwa, Mujua, Mogvga, Mogoliga, Lomba, Kuge, Kolowuli, Kigima, Kauwi, Kanja, Kaiwi, Emien, Emenle, Emee, Ekouk, Ebwu, Ebo, Duku, Dsen-nuru, Dnyame-dua, Cheese wood, Bokuka, Bokuk, Binu, Bantang foro, Bakunin, Awun, Alstonia, Ahun, Adawura, Adawra.\nAlstonia congensis is reported to be abundant in the humid forests of Cameroon.\nWidely distributed throughout West and Central Africa.",
+    "specificGravity": 0.36,
+    "monninHardness": 0.7,
+    "elasticityMpa": 8090,
+    "jankaLbf": null
+  },
+  {
+    "slug": "energy-carbon-12k",
+    "name": "Energy Carbon 12k",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "The high-end 12k Energy Carbon is based on the renowned Spread Tow Carbon fibre technology with 88 g of Carbon fibre per m2. This creates a lightweight Carbon fibre which amplifies the energy of the blade and provides better energy transfer across the entire surface.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "fir",
+    "name": "Fir",
+    "aliases": [
+      "Tanne"
+    ],
+    "kind": "WOOD",
+    "description": "Called Tanne in Germany.\nBinomial name: Abies alba\nCommon Name: European Silver Fir\nBinomial name: Abies balsamea\nCommon Name: Balsam Fir\nBinomial name: Abies magnifica\nCommon Name: California Red Fir\nBinomial name: Pseudotsuga menziesii\nCommon Name: Douglas-Fir\nBinomial name: Abies grandis\nCommon Name: Grand Fir\nBinomial name: Abies procera\nCommon Name: Noble Fir\nBinomial name: Abies amabilis\nCommon Name: Pacific Silver Fir\nBinomial name: Abies lasiocarpa\nCommon Name: Subalpine Fir",
+    "specificGravity": 0.405,
+    "monninHardness": 2.5,
+    "elasticityMpa": 11290,
+    "jankaLbf": 320
+  },
+  {
+    "slug": "firmiana",
+    "name": "Firmiana",
+    "aliases": [
+      "the \"parasol tree\""
+    ],
+    "kind": "WOOD",
+    "description": "Firmiana is a genus of flowering plant in the family Malvaceae, formerly placed in the now defunct Sterculiaceae. It may sometimes be called the \"parasol tree\".",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "flax-cloth-bf3",
+    "name": "Flax Cloth BF3",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Textile fibre.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "glass-fibre",
+    "name": "Glass fibre",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Similar to Carbon in its purpose but resulting in less blade stiffness.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "goiabao",
+    "name": "Goiabao",
+    "aliases": [
+      "Goyabao",
+      "Abiu Casca",
+      "Abiurana",
+      "Abiurana Goiaba",
+      "Abiurana Amarela"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial names: Chrysophyllum lucentifolium, Planchonella pachycarpa, Pouteria pachycarpa, Syzygiopsis pachycarpa.\nCommon names : Goyabao, Abiu Casca, Abiurana, Abiurana Goiaba, Abiurana Amarela.",
+    "specificGravity": 0.91,
+    "monninHardness": 7.7,
+    "elasticityMpa": 20600,
+    "jankaLbf": null
+  },
+  {
+    "slug": "hinoki",
+    "name": "Hinoki",
+    "aliases": [
+      "Kiso Hinoki",
+      "Japanese Cypress",
+      "Cyprès japonais",
+      "Cypres"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Chamaecyparis obtusa\nA prized Japanese wood that is soft and bouncy. 'Kiso' denotes the top Hinoki woods, available only from a single location in Japan. Considered the 'golden' wood of blades, Hinoki is a form of Cypress, and much of the Hinoki used just as outer plies is really Cypress. Hinoki has the property of being very soft with a nice soft touch in the short game, but very fast when hitting. The biggest drawbacks are probably weight and cost.\nKiso Hinoki is used for blade manufacturing only when having 300 years or more in age. It can be found in all types of veneers in table tennis blades.",
+    "specificGravity": 0.43,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": 550
+  },
+  {
+    "slug": "jlc",
+    "name": "JLC",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "JL Carbon",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "kevlar",
+    "name": "Kevlar™",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Poly-para-phenylene terephthalamide is a polymer consisting of aromatic nuclei (benzene) separated by amide groups. It belongs to the Aramid fiber group. Poly-para-phenylene terephthalamide was discovered and marketed under the registered name of Kevlar by DuPont (E.I. du Pont de Nemours and company).\nKevlar is a synthetic fiber that has exceptional qualities of tensile and elongation resistance. Only the spider web (3 times stronger), and carbon nanotubes (100 times stronger and 6 times lighter) surpass it.\nHigh stiffness, high strength fibre. Usually used in conjunction with Carbon.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "kiri",
+    "name": "Kiri",
+    "aliases": [
+      "Paulownia",
+      "Royal Paulownia",
+      "Princess Tree",
+      "Empress Tree"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Paulownia tomentosa\nAlso known as Paulownia, Royal Paulownia, Princess Tree, Empress Tree.\nKiri is the Japanese name for Paulownia.\nA light weight, soft but torsionally stiff type of wood, mainly used as core veneer. (Almost every Butterfly table tennis blade that is made in Japan has a Kiri core.) More durable, heavier and harder than Balsa. (This is one of the main reasons why Butterfly blades are heavier than other manufacturer's blades.)",
+    "specificGravity": 0.305,
+    "monninHardness": null,
+    "elasticityMpa": 4380,
+    "jankaLbf": 300
+  },
+  {
+    "slug": "koto",
+    "name": "Koto",
+    "aliases": [
+      "Anatolia",
+      "Poroposo",
+      "Ofete",
+      "Kakende",
+      "Ikame",
+      "Ake",
+      "Awari",
+      "Kyere"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Pterygota macrocarpa\nAlso known as Anatolia, Poroposo, Ofete, Kakende, Ikame, Ake, Awari, Kyere, Kefe.\nSoft topspin wood, typically used in extremely thin outer plies to produce a faster and stiffer blade. Great wood for players who rely on both looping and countering techniques. Koto wood surface plies encourage crisp, fast blocks and hard hitting for sharper ball contact and faster rebound. Usually quartersawn for the pattern.",
+    "specificGravity": 0.59,
+    "monninHardness": 2.5,
+    "elasticityMpa": 12080,
+    "jankaLbf": 940
+  },
+  {
+    "slug": "kukui",
+    "name": "Kukui",
+    "aliases": [],
+    "kind": "WOOD",
+    "description": "Hawaiian wood.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "larch",
+    "name": "Larch",
+    "aliases": [
+      "Meleze",
+      "European Larch",
+      "Common Larch",
+      "Alerce",
+      "Larice"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Larix decidua\nCommon names: Meleze, European Larch, Common Larch, Alerce, Larice.\nBinomial name: Larix occidentalis\nCommon name: Western Larch\nBinomial name: Larix kaempferi\nCommon name: Japanese Larch, Karamatsu.",
+    "specificGravity": 0.6,
+    "monninHardness": 3.8,
+    "elasticityMpa": 11800,
+    "jankaLbf": 740
+  },
+  {
+    "slug": "lati",
+    "name": "Lati",
+    "aliases": [
+      "Edjin",
+      "Edzil",
+      "Muizi",
+      "Edzui",
+      "Yaya",
+      "Bokanga",
+      "White Wenge"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial names: Amphimas ferrugineus, Amphimas pterocarpoides.\nCommon names: Edjin, Edzil, Muizi, Edzui, Yaya, Bokanga, White Wenge.",
+    "specificGravity": 0.82,
+    "monninHardness": 5.8,
+    "elasticityMpa": 16830,
+    "jankaLbf": null
+  },
+  {
+    "slug": "limba",
+    "name": "Limba",
+    "aliases": [
+      "Korina",
+      "Ofram",
+      "Frake",
+      "Afara",
+      "Akom",
+      "Fraké"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Terminalia superba\nAlso known as Korina, Ofram, Frake, Afara, Akom.\nA West African wood, Limba is the classic European topspin wood (as compared to Hinoki, which is the classic Asian topspin wood). Heavy and fast, but not springy, Limba wood adds the soft feel and great control needed by today's modern topspin players. It is lighter and softer than Hinoki or Koto. Limba wood changes its color as the time passes so it is sometimes hard to spot a Limba wood by its color. Although Limba wood is soft, it can't give a soft feeling to the blade by itself, and when used with other veneers, a Limba blade can give a hard feeling. Limba has excellent acoustic properties and provides a good acoustic click sound when used with speed glue effect rubbers. Its vibrations or flex is liked by topspin players. The higher the thickness of the Limba ply, the greater the blade's hitting ability.",
+    "specificGravity": 0.55,
+    "monninHardness": 2.4,
+    "elasticityMpa": 10490,
+    "jankaLbf": 670
+  },
+  {
+    "slug": "mahogany",
+    "name": "Mahogany",
+    "aliases": [],
+    "kind": "WOOD",
+    "description": "Binomial name: Swietenia mahagoni\nMahogany.",
+    "specificGravity": 0.57,
+    "monninHardness": 2.5,
+    "elasticityMpa": 11820,
+    "jankaLbf": 1070
+  },
+  {
+    "slug": "mansonia",
+    "name": "Mansonia",
+    "aliases": [],
+    "kind": "WOOD",
+    "description": "Binomial name: Mansonia altissima",
+    "specificGravity": 0.66,
+    "monninHardness": 3.8,
+    "elasticityMpa": 13620,
+    "jankaLbf": 1390
+  },
+  {
+    "slug": "meliorate-carbon",
+    "name": "Meliorate Carbon",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "meranti",
+    "name": "Meranti",
+    "aliases": [
+      "Philippine Mahogany"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Shorea spp.\nThe five main groupings for Meranti (Lauan) are:\n- Dark Red Meranti\n- Light Red Meranti (Shorea leprosula)\n- White Meranti (Shorea bracteolata)\n- Yellow Meranti (Shorea maxima)\n- Balau.\nSometimes called Philippine Mahogany.",
+    "specificGravity": 0.68,
+    "monninHardness": 2.4,
+    "elasticityMpa": 12020,
+    "jankaLbf": 800
+  },
+  {
+    "slug": "nova-carbon",
+    "name": "Nova Carbon",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "okoume",
+    "name": "Okoume",
+    "aliases": [],
+    "kind": "WOOD",
+    "description": "Binomial name: Aucoumea klaineana\n(Okoume - Angouma - Gabon).",
+    "specificGravity": 0.45,
+    "monninHardness": 1.6,
+    "elasticityMpa": 9690,
+    "jankaLbf": 400
+  },
+  {
+    "slug": "oregon",
+    "name": "Oregon",
+    "aliases": [
+      "Oregon :"
+    ],
+    "kind": "WOOD",
+    "description": "Maybe Port Orford cypress. See Cypress.\nBut there is other woods called Oregon :\n- Oregon Ash (Fraxinus latifolia). See Ash.\n- Oregon White Oak (Quercus garryana).\n- Oregon Pine or Douglas-Fir (Pseudotsuga menziesii). See Fir.",
+    "specificGravity": 0.81,
+    "monninHardness": null,
+    "elasticityMpa": 7510,
+    "jankaLbf": 1640
+  },
+  {
+    "slug": "ovengkole",
+    "name": "Ovengkole",
+    "aliases": [
+      "Mbagna",
+      "Amazakoué",
+      "Mozambique",
+      "Ovengkol",
+      "Ovangkol",
+      "Anokye"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name : Guibourtia ehie\nCommon names : Mbagna (Cameroon), Amazakoué (Ivory Coast), Mozambique (USA), Ovengkol (France), Ovangkol (Gabon), Anokye (Ghana).",
+    "specificGravity": 0.82,
+    "monninHardness": 7.5,
+    "elasticityMpa": 21470,
+    "jankaLbf": null
+  },
+  {
+    "slug": "padauk",
+    "name": "Padauk",
+    "aliases": [
+      "African Padauk",
+      "Vermillion"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Pterocarpus soyauxii\nCommon Names: African Padauk, Vermillion.\nThe wood is hard and elastic, partly used as surface veneer (dark red colour).",
+    "specificGravity": 0.75,
+    "monninHardness": 8.3,
+    "elasticityMpa": 11720,
+    "jankaLbf": 1970
+  },
+  {
+    "slug": "pbo-c",
+    "name": "PBO-c",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "The PBO, for poly (p-phenylene-2, 6-benzobisoxazole), of Zylon® commercial brand (Toyobo - Japan), is a synthetic polymer used in race cars and aeronautics for its durability and high-elasticity.\nIt is used in PBO-c (PBO-carbon) to complement the hard Carbon, creating a larger sweet spot and a softer stroke feeling.\nSee ZLC.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "pine",
+    "name": "Pine",
+    "aliases": [
+      "Sand Pine",
+      "Florida Spruce Pine",
+      "Scrub Pine"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Pinus clausa\nCommon names: Sand Pine, Florida Spruce Pine, Scrub Pine.\nBinomial name: Pinus radiata\nCommon names: Radiata Pine, Monterey Pine, Insignis Pine.\nBinomial name: Pinus glabra\nCommon name: Spruce Pine\nBinomial name: Pinus nigra\nCommon names: Austrian Pine or Black Pine.\nBinomial name: Pinus caribaea\nCommon name: Caribbean Pine\nBinomial name: Pinus strobus\nCommon names: Eastern White Pine, Northern White Pine, White Pine, Weymouth Pine.\nBinomial name: Pinus banksiana\nCommon names: Jack Pine, Grey Pine or Scrub Pine.\nBinomial name: Pinus jeffreyi\nCommon name: Jeffrey Pine\nBinomial name: Pinus kesiya\nCommon names: Khasi Pine, Benguet Pine or Three-needled Pine.\nBinomial name: Pinus flexilis\nCommon name: Limber Pine\nBinomial name: Pinus taeda\nCommon name: Loblolly Pine\nBinomial name: Pinus contorta\nCommon names: Lodgepole Pine, Shore Pine, Twisted Pine, Contorta Pine.\nBinomial name: Pinus palustris\nCommon name: Longleaf Pine\nBinomial name: Pinus pinaster\nCommon name: Maritime Pine or Cluster Pine\nBinomial name: Pinus oocarpa\nCommon names: Ocote, Ocote Chino, Pino Amarillo, Pino Avellano, Mexican Yellow Pine, Egg-cone Pine, Hazelnut Pine.\nBinomial name: Pinus patula\nCommon names: Patula Pine, Spreading-leaved Pine, Mexican Weeping Pine.\nBinomial name: Pinus edulis\nCommon names: Colorado Pinyon, Two-needle Piñon, Pinyon Pine, Piñon.\nBinomial name: Pinus rigida\nCommon name: Pitch Pine\nBinomial name: Pinus serotina\nCommon names: Pond Pine, Black Bark Pine, Bay Pine, Marsh Pine, Pocosin Pine.\nBinomial name: Pinus ponderosa\nCommon names: Ponderosa Pine, Bull Pine, Blackjack Pine, Western Yellow-pine, Filipinus Pine.\nBinomial name: Pinus resinosa\nCommon names: Red Pine, Norway Pine.\nBinomial name: Pinus sylvestris\nCommon names: Scots Pine, Scotch Pine, Baltic Pine, European Red Pine.\nBinomial name: Pinus echinata\nCommon name: Shortleaf Pine\nBinomial name: Pinus elliottii\nCommon name: Slash Pine\nBinomial name: Pinus lambertiana\nCommon names: Sugar Pine, Sugar Cone Pine.\nBinomial name: Pinus merkusii\nCommon names: Sumatran Pine, Merkus Pine.\nBinomial name: Pinus pungens\nCommon names: Table Mountain Pine, Hickory Pine, Prickly Pine.\nBinomial name: Pinus monticola\nCommon names: Western White Pine, Silver Pine, California Mountain Pine.\nBinomial name: Pinus virginiana\nCommon names: Virginia Pine, Scrub Pine, Jersey Pine, Possum Pine.",
+    "specificGravity": 0.55,
+    "monninHardness": null,
+    "elasticityMpa": 9720,
+    "jankaLbf": 730
+  },
+  {
+    "slug": "planchonello",
+    "name": "Planchonello",
+    "aliases": [],
+    "kind": "WOOD",
+    "description": "Planchonello outer layers produce great speed. This wood is most often found in blades designed for the power attacker.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "poplar",
+    "name": "Poplar",
+    "aliases": [
+      "Pappel",
+      "Alamo",
+      "Cottonwood",
+      "Pioppo"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Populus p.p.\nCommon names: Poplar (United Kingdom), Pappel (Germany), Alamo (Spain), Cottonwood (United Sates), Pioppo (Italy).\nBinomial name: Populus alba\nCommon names: White Poplar, Silver Poplar.\nBinomial name: Populus tremula\nCommon names: European Aspen, Common Aspen.\nBinomial name: Populus nigra\nCommon names: Black Poplar, Lombardy Poplar, Mappa burl.\nBinomial name: Populus balsamifera\nCommon name: Balsam Poplar\nBinomial name: Populus trichocarpa\nCommon name: Black Cottonwood\nBinomial name: Populus grandidentata\nCommon name: Bigtooth Aspen\nBinomial name: Populus tremuloides\nCommon name: Quaking Aspen\nBinomial name: Populus deltoides\nCommon name: Eastern Cottonwood\nNot to be confused with Liriodendron tulipifera (Tulip Poplar, Tulip tree, Yellow Poplar).\nReadily available, capable of being used as a core wood and as an outer ply, providing skill in matching thicknesses up.",
+    "specificGravity": 0.45,
+    "monninHardness": 1.3,
+    "elasticityMpa": 9800,
+    "jankaLbf": 540
+  },
+  {
+    "slug": "red-cedar",
+    "name": "Red Cedar",
+    "aliases": [],
+    "kind": "WOOD",
+    "description": "Binomial name: Thuya Plicata\nThe Red Cedar is a native of Canada.",
+    "specificGravity": 0.38,
+    "monninHardness": 1.1,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "rosewood",
+    "name": "Rosewood",
+    "aliases": [
+      "Palissandre"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial names: Dalbergia maritima, Dalbergia louvelii.",
+    "specificGravity": 0.93,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": 2600
+  },
+  {
+    "slug": "rx-carbon",
+    "name": "RX Carbon",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "RX Carbon consists of hard black and soft red fibers.\nThis mix speeds your game up, increases the energy efficiency and provides a natural touch.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "salc",
+    "name": "SALC",
+    "aliases": [
+      "Super ALC",
+      "Super Arylate-Carbon"
+    ],
+    "kind": "COMPOSITE",
+    "description": "Super Arylate Carbon (Super ALC) is an artificial fiber material that provides higher bounce whilst maintaining good flexibility; a feature of Arylate Carbon.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "santos-mahogany",
+    "name": "Santos Mahogany",
+    "aliases": [],
+    "kind": "WOOD",
+    "description": "Binomial name: Myroxylon balsamum\nDespite its name, Santos Mahogany is not really related to true Mahogany (Swietenia genus), nor is it even in the Meliaceae family, as is the case with African Mahogany (Khaya genus) and Spanish Cedar (Cedrela odorata). Santos Mahogany can have a Mahogany-like appearance, though it is typically much denser, harder, and stronger than true Mahogany—and also much more difficult to work.",
+    "specificGravity": 0.91,
+    "monninHardness": null,
+    "elasticityMpa": 16410,
+    "jankaLbf": 2400
+  },
+  {
+    "slug": "sapele",
+    "name": "Sapele",
+    "aliases": [
+      "Sapelli",
+      "Sapali"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Entandrophragma cylindricum\nCommon Names: Sapelli, Sapali.",
+    "specificGravity": 0.67,
+    "monninHardness": 4.2,
+    "elasticityMpa": 13960,
+    "jankaLbf": 1410
+  },
+  {
+    "slug": "spruce",
+    "name": "Spruce",
+    "aliases": [
+      "Norway Spruce",
+      "European Spruce",
+      "German Spruce",
+      "Epicéa",
+      "Epicea",
+      "Fichte"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Picea abies\nCommon names: Norway Spruce, European Spruce, German Spruce.\nBinomial name: Picea sitchensis\nCommon name: Sitka Spruce\nBinomial name: Picea breweriana\nCommon name: Brewer Spruce\nBinomial name: Picea mariana\nCommon name: Black Spruce\nBinomial name: Picea engelmannii\nCommon name: Engelmann Spruce\nBinomial name: Picea rubens\nCommon name: Red Spruce, Adirondack Spruce.\nBinomial name: Picea glauca\nCommon name: White Spruce\nCommon Spruce (Picea abies) comes from cold areas of Europe. Outside of its natural growing area (temperate areas), its growth is quicker when planted. In France, Common Spruce is often falsely called \"Sapin\" (Abies alba) and \"Sapin blanc du Nord\" is used to speak of Common Spruce coming from Scandinavia or from Eastern Europe.\nCalled Fichte in Germany.\nUsed to create better speed, Spruce plies result in big sound and good feeling when you hit the ball, but when this ply comes too much close to the rubber, the sound and feeling are too powerful, and the ball will not be very spinny, so it is better used beneath a surface ply.",
+    "specificGravity": 0.365,
+    "monninHardness": 2.2,
+    "elasticityMpa": 9700,
+    "jankaLbf": 380
+  },
+  {
+    "slug": "stone-pine",
+    "name": "Stone Pine",
+    "aliases": [
+      "Italian stone pine",
+      "Mediterranean stone pine",
+      "umbrella pine",
+      "parasol pine"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Pinus pinea\nCommon names: Italian stone pine, Mediterranean stone pine, umbrella pine and parasol pine.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "super-pbo-c",
+    "name": "Super PBO-c",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "The same composite materials used in PBO-c, but woven in a much higher density. The Super PBO-c significantly expands the sweet spot for an even and explosive ball response.\nSee SZLC.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "sycamore",
+    "name": "Sycamore",
+    "aliases": [
+      "Bergahorn",
+      "Erable Blanc",
+      "Acero Bianco",
+      "Great Maple",
+      "Sycomore",
+      "Arce Blanco",
+      "Sicomoro",
+      "Harewood"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Acer pseudoplatanus\nCommon names: Bergahorn, Erable Blanc, Acero Bianco, Great Maple, Sycomore, Arce Blanco, Sicomoro, Harewood.",
+    "specificGravity": 0.64,
+    "monninHardness": 4.7,
+    "elasticityMpa": 13000,
+    "jankaLbf": null
+  },
+  {
+    "slug": "szlc",
+    "name": "SZLC",
+    "aliases": [
+      "Super ZLC",
+      "Super Zylon-Carbon"
+    ],
+    "kind": "COMPOSITE",
+    "description": "Super ZL Carbon has more momentum than ZL Carbon (ZLC).\nSuper ZLC is almost twice as dense as ZLC fibers, which further increases the sweet spot and bounce of blades using Super ZLC. Super ZLC blades will in general have a medium-hard to hard touch and are quite fast, well suited for all-around offensive table tennis.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "t5000",
+    "name": "T5000",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Tamca®5000 is a Carbon fibre that provides lightweight wood with high elasticity and stability.\nA style of Carbon which is woven into a fabric or mesh. Typically stiff and fast, but not as hard as laminate type Carbon layers.\nTamca®5000 is strong and light; six times stronger and one fifth in weight compared with iron and steel.\nBlades using Tamca®5000 are light and strong with high elasticity and enable high performance.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "telson-cnf",
+    "name": "Telson CNF",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Carbon fibre.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "texalium",
+    "name": "Texalium™",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "An aluminium impregnated resin cloth layer that is formed into a solid ply. Hard, fast and quite stiff, but not as heavy as Carbon weaves.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "textreme",
+    "name": "TeXtreme®",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "This unique patented TeXtreme® technology has never been used in table tennis. Depending on the orientation of the Carbon fibers on the racket wood, which allows this unique Carbon technology, at 45 or 90 degrees, the speed and trajectory of the ball are different, to best suit your playing style.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "trimetrix",
+    "name": "Trimetrix",
+    "aliases": [
+      "TMX"
+    ],
+    "kind": "COMPOSITE",
+    "description": "TMX has a new sense of balance with a special material that weaves X-Carbon, Axylium and Zephylium. The tensile strength of Axylium and the repulsion strength of Zephylium show a synergistic effect rather than rejecting each other's characteristics with X-Carbon.\nX-Carbon is the basis of the new Xiom blade material, and is currently the most used in blade manufacturing, and is now used a lot by weaving it with other new special materials.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "tung",
+    "name": "Tung",
+    "aliases": [
+      "Tung Tree"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Vernicia fordii\nCommon name: Tung Tree\nUsed as inner plies.\nThe wood of the tree is lightweight and strong, and is sometimes used as a substitute for balsa, kiri or basswood.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "ulc",
+    "name": "ULC",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "Tamca® ULC : Uniaxial Light Carbon.\nCarbon laid out with fibres aligned in a singular direction; typically north-south. Not as stiff, fast or hard as weave type Carbon layers. Considerably lighter (75-85%).\nTamca® ULC employs many Carbon fibers but only lengthwise. Usually for Carbon sheets, fibers are woven evenly in every direction. Therefore, Tamca® ULC is light but does not sacrifice speed.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "walnut",
+    "name": "Walnut",
+    "aliases": [
+      "English Walnut",
+      "Circassian Walnut",
+      "European Walnut",
+      "French Walnut",
+      "Common Walnut",
+      "Noyer",
+      "Nussbaum"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Juglans regia\nCommon Names: English Walnut, Circassian Walnut, European Walnut, French Walnut, Common Walnut.\nBinomial name: Lovoa trichilioides\nCommon Name: African Walnut\nBinomial name: Juglans spp. (Juglans australis, J. neotropica, J. olanchana, etc.)\nCommon Names: Peruvian Walnut, Tropical Walnut, Nogal.\nBinomial name: Juglans nigra\nCommon Name: Black Walnut\nDark coloured wood that is fast, hard and expensive. Outer ply material, pairs up well with a soft core.",
+    "specificGravity": 0.64,
+    "monninHardness": 3.2,
+    "elasticityMpa": 10810,
+    "jankaLbf": 1220
+  },
+  {
+    "slug": "wenge",
+    "name": "Wenge",
+    "aliases": [],
+    "kind": "WOOD",
+    "description": "Binomial name: Millettia laurentii",
+    "specificGravity": 0.87,
+    "monninHardness": 9.1,
+    "elasticityMpa": 21050,
+    "jankaLbf": null
+  },
+  {
+    "slug": "white-ash",
+    "name": "White Ash",
+    "aliases": [],
+    "kind": "WOOD",
+    "description": "Binomial name: Fraxinus americana\nWhite Ash, American White Ash.",
+    "specificGravity": 0.87,
+    "monninHardness": 9.1,
+    "elasticityMpa": 17590,
+    "jankaLbf": 1930
+  },
+  {
+    "slug": "white-oak",
+    "name": "White Oak",
+    "aliases": [],
+    "kind": "WOOD",
+    "description": "Binomial name: Quercus alba",
+    "specificGravity": 0.675,
+    "monninHardness": null,
+    "elasticityMpa": 12150,
+    "jankaLbf": 1350
+  },
+  {
+    "slug": "willow",
+    "name": "Willow",
+    "aliases": [
+      "Black Willow",
+      "Saule"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Salix nigra\nCommon Name: Black Willow.\nBinomial name: Salix fragilis\nCommon Names: Crack Willow, Brittle Willow.\nBinomial name: Salix alba\nCommon Name: White Willow.\nAlso known as Yanagi.\nA heavy wood used most often in choppers' blades, as an outer layer, due to its deadening effect, making hard, fast loops easier to control.",
+    "specificGravity": 0.42,
+    "monninHardness": null,
+    "elasticityMpa": 6970,
+    "jankaLbf": 430
+  },
+  {
+    "slug": "yellow-aningre",
+    "name": "Yellow Aningre",
+    "aliases": [],
+    "kind": "WOOD",
+    "description": "Yellow Aningre is the ultimate control wood. Providing a soft feel on contact, this wood is favored by many all-round styles of players. It is mid-hard, solid, and non-elastic. Being waterproof, it is mostly used as surface veneer. Grubba Pro blades use Yellow Aningre wood for the outer and secondary plies.",
+    "specificGravity": 0.555,
+    "monninHardness": 2.5,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "yellow-poplar",
+    "name": "Yellow Poplar",
+    "aliases": [
+      "Tulip Poplar"
+    ],
+    "kind": "WOOD",
+    "description": "Binomial name: Liriodendron tulipifera\nCommon name: Tulip Poplar",
+    "specificGravity": 0.43,
+    "monninHardness": null,
+    "elasticityMpa": 10900,
+    "jankaLbf": 540
+  },
+  {
+    "slug": "zac",
+    "name": "ZAC",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "ZAC could be the abbreviation of ZnO−Ag@Cellulose.\nZAC is a mix of Zylon®, Arylate and Carbon.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "zephylium",
+    "name": "Zephylium",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "The second-generation super fiber Zephylium is lightweight and has excellent tensile strength and elasticity, is characterized by a blend of softness and sharpness and a good ball grip.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "zephylium-carbon",
+    "name": "Zephylium Carbon",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "XIOM blade R&D team created a combination that shows the most luxurious performance in a blade by weaving together the Zephylium, which has a soft and sharp sense, with X-Carbon.\nX-Carbon is the basis of the new Xiom blade material, and is currently the most used in blade manufacturing, and is now used a lot by weaving it with other new special materials.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "zexion",
+    "name": "Zexion®",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "The highly elastic Zexion® Carbon fiber boosts the impact energy of the ball, thus increasing energy transfer upon ball contact.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "zlc",
+    "name": "ZLC",
+    "aliases": [
+      "Zylon-Carbon",
+      "Zylon Carbon",
+      "ZL-Carbon",
+      "ZL Carbon"
+    ],
+    "kind": "COMPOSITE",
+    "description": "ZL Carbon or Zylon® Carbon.\nIn generic usage, the fiber is referred to as PBO-c.\nZylon® fibres woven into a Carbon weave. Generally around 50% Zylon® 50% Carbon. Lightens the blade by 10% or 15% and retains the original speed. Stiffness is slightly lower and the feel is now soft.\nZylon® Carbon has the highest control/speed ratio of any Carbon fiber blade.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  },
+  {
+    "slug": "zlf",
+    "name": "ZLF",
+    "aliases": [],
+    "kind": "COMPOSITE",
+    "description": "ZL Fiber or Zylon® Fiber.\nZylon® (Toyobo Japan) consist of rigid rod chain molecules of poly (p-phenylene-2, 6-benzobisoxazole).\nIn generic usage, the fiber is referred to as PBO.\nUsed in high strength applications. Known issue where the fibres slowly degrade after contact with any form of water, but is not an issue in table tennis applications.\nZylon® is a specially hardened, lightweight synthetic fibre.\nZylon® fibre is stronger, more flexible and lighter than Carbon fibre. The result is a low weight blade that can produce a maximum amount of topspin with maximum control.\nSlightly lighter than other similar polymer fibres (Arylate, Aramid, Kevlar™) but slightly faster and stiffer. Typically gold coloured fibres.",
+    "specificGravity": null,
+    "monninHardness": null,
+    "elasticityMpa": null,
+    "jankaLbf": null
+  }
+]

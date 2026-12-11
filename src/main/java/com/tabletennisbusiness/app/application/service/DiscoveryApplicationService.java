@@ -9,6 +9,7 @@ import com.tabletennisbusiness.app.domain.model.discovery.MatchInfo;
 import com.tabletennisbusiness.app.domain.model.equipment.Equipment;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentCategory;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentTargetType;
+import com.tabletennisbusiness.app.domain.model.ply.PlyMaterial;
 import com.tabletennisbusiness.app.domain.model.review.ExpertReview;
 import com.tabletennisbusiness.app.domain.model.review.ReviewAuthorType;
 import com.tabletennisbusiness.app.domain.model.rubber.Rubber;
@@ -17,6 +18,7 @@ import com.tabletennisbusiness.app.domain.port.in.DiscoverEquipmentCardsUseCase;
 import com.tabletennisbusiness.app.domain.port.out.BladeRepository;
 import com.tabletennisbusiness.app.domain.port.out.EquipmentVectorIndexPort;
 import com.tabletennisbusiness.app.domain.port.out.ExpertReviewRepository;
+import com.tabletennisbusiness.app.domain.port.out.PlyMaterialRepository;
 import com.tabletennisbusiness.app.domain.port.out.RubberRepository;
 import com.tabletennisbusiness.app.domain.port.out.TextEmbeddingPort;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,6 +41,7 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
     private final BladeRepository bladeRepository;
     private final RubberRepository rubberRepository;
     private final ExpertReviewRepository reviewRepository;
+    private final PlyMaterialRepository plyMaterialRepository;
     private final TextEmbeddingPort embeddingPort;
     private final EquipmentVectorIndexPort vectorIndexPort;
 
@@ -48,7 +51,7 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             ExpertReviewRepository reviewRepository
     ) {
         this(bladeRepository, rubberRepository, reviewRepository,
-                TextEmbeddingPort.disabled(), EquipmentVectorIndexPort.noop());
+                PlyMaterialRepository.empty(), TextEmbeddingPort.disabled(), EquipmentVectorIndexPort.noop());
     }
 
     public DiscoveryApplicationService(
@@ -58,9 +61,22 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             TextEmbeddingPort embeddingPort,
             EquipmentVectorIndexPort vectorIndexPort
     ) {
+        this(bladeRepository, rubberRepository, reviewRepository,
+                PlyMaterialRepository.empty(), embeddingPort, vectorIndexPort);
+    }
+
+    public DiscoveryApplicationService(
+            BladeRepository bladeRepository,
+            RubberRepository rubberRepository,
+            ExpertReviewRepository reviewRepository,
+            PlyMaterialRepository plyMaterialRepository,
+            TextEmbeddingPort embeddingPort,
+            EquipmentVectorIndexPort vectorIndexPort
+    ) {
         this.bladeRepository = bladeRepository;
         this.rubberRepository = rubberRepository;
         this.reviewRepository = reviewRepository;
+        this.plyMaterialRepository = plyMaterialRepository != null ? plyMaterialRepository : PlyMaterialRepository.empty();
         this.embeddingPort = embeddingPort != null ? embeddingPort : TextEmbeddingPort.disabled();
         this.vectorIndexPort = vectorIndexPort != null ? vectorIndexPort : EquipmentVectorIndexPort.noop();
     }
@@ -74,10 +90,23 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
         EquipmentTargetType targetType = query.targetType();
         AnalyzedQuery analyzed = TableTennisQueryAnalyzer.analyze(query.queryText(), targetType);
 
+        List<PlyMaterial> plyCatalog = targetType == EquipmentTargetType.BLADE
+                ? plyMaterialRepository.findAll() : List.of();
+        List<PlyMaterial> queryPlies = targetType == EquipmentTargetType.BLADE
+                ? PlyMaterialResolver.findMentionedInQuery(analyzed.normalizedQuery(), plyCatalog) : List.of();
+
         // Level 2: compute local ONNX embedding & query pgvector top-K cosine similarity (graceful fallback if unavailable)
+        String semanticQuery = analyzed.semanticQuery();
+        if (!queryPlies.isEmpty()) {
+            StringBuilder enriched = new StringBuilder(semanticQuery);
+            for (PlyMaterial qp : queryPlies) {
+                enriched.append(' ').append(qp.summaryForEmbedding());
+            }
+            semanticQuery = enriched.toString().trim();
+        }
         Map<UUID, Double> vectorSimilarities = Map.of();
-        if (!analyzed.semanticQuery().isBlank() && embeddingPort.isEnabled() && vectorIndexPort.isAvailable()) {
-            float[] queryVector = embeddingPort.embedQuery(analyzed.semanticQuery());
+        if (!semanticQuery.isBlank() && embeddingPort.isEnabled() && vectorIndexPort.isAvailable()) {
+            float[] queryVector = embeddingPort.embedQuery(semanticQuery);
             if (queryVector.length > 0) {
                 vectorSimilarities = vectorIndexPort.searchSimilar(targetType, queryVector, 250);
             }
@@ -114,7 +143,10 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
                     reviewsByTarget.getOrDefault(eq.equipmentId(), List.of())
             );
             Double vectorSim = vectorSimilarities.get(eq.equipmentId());
-            scored.add(scoreEquipment(eq, reviews, analyzed, vectorSim, hasVectorSignal));
+            PlyMaterialResolver.ResolvedBladePlies resolvedPlies = eq instanceof Blade b
+                    ? PlyMaterialResolver.resolveForBlade(b, reviews, plyCatalog)
+                    : PlyMaterialResolver.ResolvedBladePlies.EMPTY;
+            scored.add(scoreEquipment(eq, reviews, analyzed, vectorSim, hasVectorSignal, resolvedPlies, queryPlies));
         }
 
         return scored.stream()
@@ -132,7 +164,9 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             List<ExpertReview> reviews,
             AnalyzedQuery analyzed,
             Double vectorSimilarity,
-            boolean hasVectorSignal
+            boolean hasVectorSignal,
+            PlyMaterialResolver.ResolvedBladePlies resolvedPlies,
+            List<PlyMaterial> queryPlies
     ) {
         LinkedHashSet<String> highlights = new LinkedHashSet<>();
 
@@ -164,8 +198,9 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
 
         String normSpec = TableTennisQueryAnalyzer.normalize(specCorpus.toString());
         String normRev = TableTennisQueryAnalyzer.normalize(reviewCorpus.toString());
-        String normAll = normSpec + " " + normRev;
-        List<String> specWords = TableTennisQueryAnalyzer.tokenize(normSpec);
+        String normPlyKnowledge = resolvedPlies.buildKnowledgeCorpus();
+        String normAll = normSpec + " " + normRev + " " + normPlyKnowledge;
+        List<String> specWords = TableTennisQueryAnalyzer.tokenize(normSpec + " " + normPlyKnowledge);
         List<String> revWords = TableTennisQueryAnalyzer.tokenize(normRev);
 
         double earned = 0.0;
@@ -222,6 +257,62 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
                         || actualConstruction == BladeConstruction.OUTER_COMPOSITE)) {
                     earned += 18;
                     highlights.add(formatConstruction(actualConstruction));
+                }
+            }
+
+            // --- 1b. PlyMaterial knowledge base matching (aliases + mechanical properties: density, hardness, elasticity) ---
+            for (PlyMaterial requestedPly : queryPlies) {
+                possible += 20;
+                if (resolvedPlies.hasOuter(requestedPly)) {
+                    earned += 20;
+                    if (highlights.size() < 4) highlights.add("Pli ext. " + requestedPly.name());
+                } else if (resolvedPlies.hasAny(requestedPly)) {
+                    earned += 17;
+                    if (highlights.size() < 4) highlights.add("Pli " + requestedPly.name());
+                }
+            }
+            if (!resolvedPlies.isEmpty()) {
+                Set<String> conceptIds = analyzed.matchedConcepts().stream().map(ConceptDef::id).collect(java.util.stream.Collectors.toSet());
+                boolean wantsSoftTouch = conceptIds.contains("SOFT") || conceptIds.contains("DWELL") || conceptIds.contains("TOPSPIN");
+                boolean wantsHardCrisp = conceptIds.contains("HARD") || conceptIds.contains("FLAT_HIT") || conceptIds.contains("LOW_THROW");
+                boolean wantsLight = conceptIds.contains("LIGHTWEIGHT");
+                boolean wantsFlex = conceptIds.contains("FLEXIBLE");
+
+                if (wantsSoftTouch) {
+                    possible += 8;
+                    if (resolvedPlies.outerPlies().stream().anyMatch(PlyMaterial::isSoft)) {
+                        earned += 8;
+                    } else if (resolvedPlies.allPlies().stream().anyMatch(PlyMaterial::isSoft)) {
+                        earned += 5;
+                    }
+                }
+                if (wantsHardCrisp) {
+                    possible += 8;
+                    if (resolvedPlies.outerPlies().stream().anyMatch(p -> p.isHard() || p.isRigid())) {
+                        earned += 8;
+                    } else if (resolvedPlies.allPlies().stream().anyMatch(p -> p.isHard() || p.isRigid())) {
+                        earned += 5;
+                    }
+                }
+                if (wantsLight) {
+                    possible += 8;
+                    if (resolvedPlies.allPlies().stream().anyMatch(PlyMaterial::isLightweight)) {
+                        earned += 8;
+                    } else if (resolvedPlies.allPlies().stream().anyMatch(PlyMaterial::isHeavy)) {
+                        penalty += 8;
+                    }
+                }
+                if (wantsFlex) {
+                    possible += 8;
+                    if (resolvedPlies.allPlies().stream().anyMatch(PlyMaterial::isFlexible)) {
+                        earned += 8;
+                    } else if (resolvedPlies.allPlies().stream().anyMatch(PlyMaterial::isRigid)) {
+                        penalty += 6;
+                    }
+                }
+                if (analyzed.negatedConcepts().contains("HARD")
+                        && resolvedPlies.outerPlies().stream().anyMatch(p -> p.isHard() || p.isRigid())) {
+                    penalty += 12;
                 }
             }
         }
@@ -311,11 +402,12 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             penalty += 14;
         }
 
-        // --- 5. Level 1 rich FR <-> EN concepts ---
+        // --- 5. Level 1 rich FR <-> EN concepts (specs + reviews + ply material knowledge) ---
         for (ConceptDef concept : analyzed.matchedConcepts()) {
             possible += 12;
             boolean hitSpec = matchesAnyTerm(concept.corpusTerms(), normSpec);
             boolean hitRev = matchesAnyTerm(concept.corpusTerms(), normRev);
+            boolean hitPly = !normPlyKnowledge.isBlank() && matchesAnyTerm(concept.corpusTerms(), normPlyKnowledge);
             if (hitSpec && hitRev) {
                 earned += 12;
                 if (highlights.size() < 4) highlights.add(concept.displayLabel());
@@ -324,6 +416,9 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
                 if (highlights.size() < 4) highlights.add(concept.displayLabel());
             } else if (hitRev) {
                 earned += 9;
+                if (highlights.size() < 4) highlights.add(concept.displayLabel());
+            } else if (hitPly) {
+                earned += 7.5;
                 if (highlights.size() < 4) highlights.add(concept.displayLabel());
             }
         }

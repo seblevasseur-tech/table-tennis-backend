@@ -18,6 +18,7 @@ import com.tabletennisbusiness.app.domain.port.out.BladeRepository;
 import com.tabletennisbusiness.app.domain.port.out.EquipmentVectorIndexPort;
 import com.tabletennisbusiness.app.domain.port.out.ExpertReviewRepository;
 import com.tabletennisbusiness.app.domain.port.out.PasswordHasherPort;
+import com.tabletennisbusiness.app.domain.port.out.PlyMaterialRepository;
 import com.tabletennisbusiness.app.domain.port.out.RubberRepository;
 import com.tabletennisbusiness.app.domain.port.out.SavedMatchRepository;
 import com.tabletennisbusiness.app.domain.port.out.TextEmbeddingPort;
@@ -49,12 +50,13 @@ public class BeanConfiguration {
             BladeRepository bladeRepository,
             RubberRepository rubberRepository,
             ExpertReviewRepository expertReviewRepository,
+            PlyMaterialRepository plyMaterialRepository,
             TextEmbeddingPort textEmbeddingPort,
             EquipmentVectorIndexPort equipmentVectorIndexPort
     ) {
         return new DiscoveryApplicationService(
                 bladeRepository, rubberRepository, expertReviewRepository,
-                textEmbeddingPort, equipmentVectorIndexPort
+                plyMaterialRepository, textEmbeddingPort, equipmentVectorIndexPort
         );
     }
 
@@ -63,12 +65,13 @@ public class BeanConfiguration {
             BladeRepository bladeRepository,
             RubberRepository rubberRepository,
             ExpertReviewRepository expertReviewRepository,
+            PlyMaterialRepository plyMaterialRepository,
             TextEmbeddingPort textEmbeddingPort,
             EquipmentVectorIndexPort equipmentVectorIndexPort
     ) {
         return new EquipmentEmbeddingIndexer(
                 bladeRepository, rubberRepository, expertReviewRepository,
-                textEmbeddingPort, equipmentVectorIndexPort
+                plyMaterialRepository, textEmbeddingPort, equipmentVectorIndexPort
         );
     }
 
