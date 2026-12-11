@@ -82,10 +82,10 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
         String normalizedQuery = normalize(query.queryText());
         QueryHints hints = extractHints(normalizedQuery);
 
-        EquipmentTargetType effectiveType = query.targetType() != null ? query.targetType() : hints.inferredType;
+        EquipmentTargetType targetType = query.targetType();
 
         List<Equipment> candidates = new ArrayList<>();
-        if (effectiveType == null || effectiveType == EquipmentTargetType.BLADE) {
+        if (targetType == EquipmentTargetType.BLADE) {
             for (Blade b : bladeRepository.findAll()) {
                 if (excluded.contains(b.id().value())) continue;
                 if (query.brand() != null && !query.brand().isBlank() && !b.brand().equalsIgnoreCase(query.brand())) continue;
@@ -94,8 +94,7 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
                 if (query.maxWeightGrams() != null && b.weightGrams() != null && b.weightGrams() > query.maxWeightGrams()) continue;
                 candidates.add(b);
             }
-        }
-        if (effectiveType == null || effectiveType == EquipmentTargetType.RUBBER) {
+        } else {
             for (Rubber r : rubberRepository.findAll()) {
                 if (excluded.contains(r.id().value())) continue;
                 if (query.brand() != null && !query.brand().isBlank() && !r.brand().equalsIgnoreCase(query.brand())) continue;
@@ -105,24 +104,14 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             }
         }
 
-        List<UUID> bladeIds = candidates.stream()
-                .filter(e -> e.targetType() == EquipmentTargetType.BLADE)
-                .map(Equipment::equipmentId).toList();
-        List<UUID> rubberIds = candidates.stream()
-                .filter(e -> e.targetType() == EquipmentTargetType.RUBBER)
-                .map(Equipment::equipmentId).toList();
-
-        Map<UUID, List<ExpertReview>> bladeReviews = bladeIds.isEmpty()
-                ? Map.of() : reviewRepository.findByTargets(EquipmentTargetType.BLADE, bladeIds);
-        Map<UUID, List<ExpertReview>> rubberReviews = rubberIds.isEmpty()
-                ? Map.of() : reviewRepository.findByTargets(EquipmentTargetType.RUBBER, rubberIds);
+        List<UUID> ids = candidates.stream().map(Equipment::equipmentId).toList();
+        Map<UUID, List<ExpertReview>> reviewsByTarget = ids.isEmpty()
+                ? Map.of() : reviewRepository.findByTargets(targetType, ids);
 
         List<ScoredMatch> scored = new ArrayList<>();
         for (Equipment eq : candidates) {
             List<ExpertReview> reviews = ReviewSynchronizer.sortReviews(
-                    eq.targetType() == EquipmentTargetType.BLADE
-                            ? bladeReviews.getOrDefault(eq.equipmentId(), List.of())
-                            : rubberReviews.getOrDefault(eq.equipmentId(), List.of())
+                    reviewsByTarget.getOrDefault(eq.equipmentId(), List.of())
             );
             ScoredMatch match = scoreEquipment(eq, reviews, normalizedQuery, hints);
             scored.add(match);
@@ -269,15 +258,7 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
 
     private QueryHints extractHints(String norm) {
         if (norm.isBlank()) {
-            return new QueryHints(null, null, null, null, null, List.of());
-        }
-        EquipmentTargetType inferredType = null;
-        if (norm.contains("picot") || norm.contains("pips") || norm.contains("antitop") || norm.contains("anti spin")
-                || norm.contains("backside") || norm.contains("revetement") || norm.contains("plaque") || norm.contains("mousse")) {
-            inferredType = EquipmentTargetType.RUBBER;
-        } else if (norm.contains("bois") || norm.contains("blade") || norm.contains("plis") || norm.contains("limba")
-                || norm.contains("koto") || norm.contains("hinoki") || norm.contains("ayous") || norm.contains("carbone")) {
-            inferredType = EquipmentTargetType.BLADE;
+            return new QueryHints(null, null, null, null, List.of());
         }
 
         Integer targetWeight = null;
@@ -324,7 +305,7 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             if (!tokens.contains(raw)) tokens.add(raw);
         }
 
-        return new QueryHints(inferredType, targetWeight, construction, rubberType, category, tokens);
+        return new QueryHints(targetWeight, construction, rubberType, category, tokens);
     }
 
     private static String normalize(String input) {
@@ -362,7 +343,6 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
     }
 
     private record QueryHints(
-            EquipmentTargetType inferredType,
             Integer targetWeight,
             BladeConstruction construction,
             RubberType rubberType,

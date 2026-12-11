@@ -28,7 +28,7 @@ public class DiscoveryController {
     @GetMapping
     public List<EquipmentCardMatchResponse> discover(
             @RequestParam(required = false) String query,
-            @RequestParam(required = false) EquipmentTargetType targetType,
+            @RequestParam EquipmentTargetType targetType,
             @RequestParam(required = false) String brand,
             @RequestParam(required = false) EquipmentCategory category,
             @RequestParam(required = false) BladeConstruction construction,

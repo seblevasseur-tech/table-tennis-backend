@@ -6,11 +6,13 @@
 
 Application **essentiellement conçue pour téléphone** (`360px–430px` en priorité) dédiée aux joueurs de tennis de table permettant de :
 1. **Arriver et chercher gratuitement du matériel fiable (avec ou sans connexion)** :
-   - Une **barre de recherche libre façon Google** accompagnée d'**exemples guidés cliquables** (sans structure stricte).
+   - Un **choix exclusif** avant recherche : l'utilisateur cherche **soit un Bois (`BLADE`), soit un Revêtement (`RUBBER`)** — jamais les deux mélangés dans une même recherche.
+   - Une **barre de recherche libre façon Google** accompagnée de **suggestions guidées cliquables adaptées au type sélectionné** (sans structure stricte).
+   - **Aucun résultat de match n'est affiché avant qu'une recherche soit lancée** par l'utilisateur.
    - Un moteur d'analyse sémantique **100 % local** (gratuit et illimité, sans générateur de texte LLM payant) qui croise la requête avec les caractéristiques techniques et les avis fiables en base.
 2. **Découvrir les résultats au format « Tinder du ping »** :
    - Restitution en pile de **fiches standardisées et homogènes (`EquipmentCardMatch`)** : le matériel **dans son entièreté** (photo, specs, poids/composition ou type de picot), la **liste des avis** (constructeur & experts) et le **% de correspondance** par rapport à la recherche.
-   - Un **utilisateur connecté** peut **enregistrer une liste de matchs dans son historique** (avec la **requête de recherche associée**) et **supprimer ses matchs** à tout moment.
+   - Un **utilisateur connecté** peut **enregistrer une liste de matchs dans son historique** (avec la **requête de recherche associée**) et **supprimer ses matchs** à tout moment. Hors connexion, l'onglet `Matchs (0)` n'est pas affiché dans la navigation et tenter d'enregistrer un match invite à se connecter.
 3. **Consulter la liste des bois et revêtements (et l'administrer si `REVIEWER`)** :
    - **Tout le monde** (visiteur non connecté ou utilisateur classique `USER`) peut **consulter la liste des bois et revêtements** (image, nom, **marque d'une couleur différente**, quelques filtres simples sans surcharge) en **lecture seule** — aucune modification possible.
    - **Seuls les utilisateurs ayant le droit `REVIEWER`** peuvent ajouter des bois/revêtements, éditer les fiches & métadonnées, ajouter/modifier les avis constructeurs, ajouter des avis et **supprimer des avis (y compris ceux d'un autre `REVIEWER`)**.

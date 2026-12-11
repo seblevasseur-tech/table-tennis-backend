@@ -8,10 +8,13 @@
 ## 1. Recherche Tinder & Consultation Catalogue *(Public — Connecté ou non — Lecture seule)*
 
 ### `DiscoverEquipmentCardsUseCase` *(Query hybride : Embedding local hors TX + `TX READ_ONLY` — Public)*
-- **Entrée** : `TinderSearchQuery(optional queryText, targetType, optional brands, optional categories, optional construction, optional rubberTypes, optional maxWeightGrams, optional excludeIds, limit)`
+- **Entrée** : `DiscoverQuery(queryText, targetType [OBLIGATOIRE : BLADE ou RUBBER], optional brand, optional category, optional construction, optional rubberType, optional maxWeightGrams, optional excludeIds, limit)`
+- **Règles métier** :
+  - `targetType` est **strictement obligatoire et exclusif** (`BLADE` **ou** `RUBBER`, jamais les deux à la fois) ; toute requête sans `targetType` est rejetée (`400 Bad Request`).
+  - L'UI n'affiche aucun résultat avant que l'utilisateur ait déclenché une recherche (ou cliqué sur une suggestion adaptée au type actif) ; changer de type (`Bois` ↔ `Revêtements`) réinitialise la recherche en cours.
 - **Déroulement** :
-  1. *(Hors TX — ONNX local CPU)* Calcule le vecteur de `queryText` localement en ~25 ms.
-  2. *(TX `READ_ONLY`)* Exécute la recherche hybride PostgreSQL (`pgvector` sur fiches + avis + filtres structurés simples) et hydrate les avis associés.
+  1. *(TX `READ_ONLY`)* Interroge exclusivement le référentiel cible (`BladeRepository` si `BLADE`, `RubberRepository` si `RUBBER`), applique les filtres éventuels et hydrate les avis associés.
+  2. Calcule le score de correspondance (`% match` + `matchedHighlights`) sur les specs techniques et les avis (constructeur & experts).
 - **Sortie** : `List<EquipmentCardMatch>` — chaque carte contient le matériel **dans son entièreté** (`Blade` ou `Rubber`), la **liste complète des avis** (constructeur & experts) et `matchInfo` (`matchPercentage` % + critères matchés).
 
 ### `SearchBladesUseCase` & `GetBladeDetailUseCase` *(Queries — `READ_ONLY` — Public)*

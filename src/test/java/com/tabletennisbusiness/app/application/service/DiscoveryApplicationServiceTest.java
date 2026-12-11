@@ -32,6 +32,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DiscoveryApplicationServiceTest {
@@ -102,5 +103,12 @@ class DiscoveryApplicationServiceTest {
         assertEquals("Innerforce Layer ALC", cards.get(0).equipment().name());
         assertTrue(cards.get(0).matchInfo().matchPercentage() > cards.get(1).matchInfo().matchPercentage());
         assertFalse(cards.get(0).reviews().isEmpty());
+    }
+
+    @Test
+    void rejectsQueryWithoutExplicitExclusiveTargetType() {
+        assertThrows(IllegalArgumentException.class, () -> new DiscoverEquipmentCardsUseCase.DiscoverQuery(
+                "carbone", null, null, null, null, null, null, Set.of(), 10
+        ));
     }
 }

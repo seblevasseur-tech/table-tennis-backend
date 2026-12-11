@@ -24,5 +24,11 @@ public interface DiscoverEquipmentCardsUseCase {
             Integer maxWeightGrams,
             Set<UUID> excludeIds,
             int limit
-    ) {}
+    ) {
+        public DiscoverQuery {
+            if (targetType == null) {
+                throw new IllegalArgumentException("targetType is required (BLADE or RUBBER)");
+            }
+        }
+    }
 }

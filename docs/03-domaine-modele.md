@@ -207,11 +207,15 @@ classDiagram
 
 ---
 
-### 3.5 Fiche Tinder (`EquipmentCardMatch` & `MatchInfo`)
+### 3.5 Fiche Tinder (`EquipmentCardMatch` & `MatchInfo`) et Requête (`DiscoverQuery`)
 Gabarit **rigide et homogène** renvoyé par le moteur de recherche/découverte, contenant **3 blocs complets** :
-1. **`equipment` (`Equipment` — `sealed interface` implémentée par `Blade` et `Rubber`)** : le matériel **dans son entièreté** (photo HD, identité, catégorie `DEF`→`OFF+`, toutes les specs techniques, notes et métadonnées).
+1. **`equipment` (`Equipment` — implémentée par `Blade` et `Rubber`)** : le matériel **dans son entièreté** (photo HD, identité, catégorie `DEF`→`OFF+`, toutes les specs techniques, notes et métadonnées).
 2. **`reviews` (`List<ExpertReview>`)** : liste complète des avis associés (experts + constructeur `MANUFACTURER`).
 3. **`matchInfo` (`MatchInfo` VO)** : `matchPercentage` (`0..100` %) et `matchedHighlights` (critères qui expliquent la correspondance par rapport à la recherche).
+
+**Invariants métier de recherche (`DiscoverQuery`)** :
+- **`targetType` obligatoire et exclusif (`BLADE` OU `RUBBER`)** : une recherche ne peut **jamais** cibler simultanément des bois et des revêtements ; elle renvoie uniquement des `Blade` si `targetType == BLADE`, ou uniquement des `Rubber` si `targetType == RUBBER`.
+- **Déclenchement explicite** : aucun résultat de match n'est affiché côté interface tant que l'utilisateur n'a pas saisi une recherche ou choisi une suggestion adaptée au type sélectionné.
 
 ---
 
