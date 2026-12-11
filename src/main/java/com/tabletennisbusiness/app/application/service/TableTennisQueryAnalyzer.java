@@ -167,9 +167,9 @@ public final class TableTennisQueryAnalyzer {
                     List.of("carbon", "alc", "zlc", "arylate", "zylon", "composite", "salc", "szlc", "fiber", "fibre"),
                     "carbon composite alc zlc fiber blade"),
             new ConceptDef("ALL_WOOD_FEEL", "Tout bois",
-                    List.of("tout bois", "pur bois", "bois naturel", "all wood", "all-wood", "limba", "koto", "hinoki", "ayous", "kiri", "spruce", "cypres", "walnut", "ebony"),
-                    List.of("all wood", "all-wood", "wood", "limba", "koto", "hinoki", "ayous", "kiri", "spruce", "natural wood"),
-                    "all wood natural wood feel limba ayous hinoki")
+                    List.of("tout bois", "pur bois", "bois naturel", "all wood", "all-wood"),
+                    List.of("all wood", "all-wood", "natural wood", "pure wood"),
+                    "all wood natural wood feel")
     );
 
     private TableTennisQueryAnalyzer() {}
@@ -320,10 +320,16 @@ public final class TableTennisQueryAnalyzer {
                     .ifPresent(c -> matchedConceptMap.putIfAbsent(c.id(), c));
         }
 
-        // Remaining free tokens not covered by concept triggers (e.g. brand names like "butterfly", "tenergy", "limba", "dignics")
+        // Remaining free tokens not covered by concept triggers or category keywords
+        Set<String> categoryTokens = category != null
+                ? Set.of("all", "all+", "all-", "allround", "polyvalent", "polyvalente",
+                "off", "off+", "off-", "offensif", "offensive", "attaquant", "attaque",
+                "def", "defensif", "defensive", "defenseur")
+                : Set.of();
         List<String> residualTokens = new ArrayList<>();
         for (String tok : positiveTokens) {
             if (tok.matches("\\d+(?:[.,]\\d+)?(?:g|deg)?")) continue;
+            if (categoryTokens.contains(tok)) continue;
             if (!isCoveredByMatchedConcept(tok, matchedConceptMap.values())) {
                 residualTokens.add(tok);
             }

@@ -141,6 +141,9 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
         Map<UUID, List<ExpertReview>> reviewsByTarget = ids.isEmpty()
                 ? Map.of() : reviewRepository.findByTargets(targetType, ids);
 
+        // Detect if the user explicitly requested a known brand in the query
+        Set<String> requestedBrands = detectRequestedBrands(analyzed.residualTokens(), candidates);
+
         List<ScoredMatch> scored = new ArrayList<>(candidates.size());
         for (Equipment eq : candidates) {
             List<ExpertReview> reviews = ReviewSynchronizer.sortReviews(
@@ -150,7 +153,9 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             PlyMaterialResolver.ResolvedBladePlies resolvedPlies = eq instanceof Blade b
                     ? PlyMaterialResolver.resolveForBlade(b, reviews, plyCatalog)
                     : PlyMaterialResolver.ResolvedBladePlies.EMPTY;
-            scored.add(scoreEquipment(eq, reviews, analyzed, vectorSim, hasVectorSignal, resolvedPlies, queryPlies));
+            scored.add(scoreEquipment(
+                    eq, reviews, analyzed, vectorSim, hasVectorSignal, resolvedPlies, queryPlies, requestedBrands
+            ));
         }
 
         return scored.stream()
@@ -542,7 +547,8 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             Double vectorSimilarity,
             boolean hasVectorSignal,
             PlyMaterialResolver.ResolvedBladePlies resolvedPlies,
-            List<PlyMaterial> queryPlies
+            List<PlyMaterial> queryPlies,
+            Set<String> requestedBrands
     ) {
         LinkedHashSet<String> highlights = new LinkedHashSet<>();
 
@@ -587,6 +593,22 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
         double earned = 0.0;
         double possible = 0.0;
         double penalty = 0.0;
+        int missingHardCriteria = 0;
+
+        // --- 0. Explicit brand constraint (if query names a specific brand in catalog) ---
+        if (!requestedBrands.isEmpty()) {
+            possible += 24;
+            String eqNormBrand = TableTennisQueryAnalyzer.normalize(eq.brand());
+            boolean brandHit = requestedBrands.stream()
+                    .anyMatch(rb -> eqNormBrand.equals(rb) || eqNormBrand.contains(rb));
+            if (brandHit) {
+                earned += 24;
+                highlights.add(eq.brand());
+            } else {
+                penalty += 24;
+                missingHardCriteria++;
+            }
+        }
 
         // --- 1. Blade structured constraints (weight exact/range/bounds & construction + negations) ---
         if (eq instanceof Blade b) {
@@ -622,6 +644,7 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
                 possible += 20;
                 if (actualConstruction != null && analyzed.negatedConstructions().contains(actualConstruction)) {
                     penalty += 38;
+                    missingHardCriteria++;
                 } else if (actualConstruction == BladeConstruction.ALL_WOOD
                         || actualConstruction == BladeConstruction.ALL_WOOD_BALSA
                         || actualConstruction == BladeConstruction.SINGLE_PLY) {
@@ -629,27 +652,33 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
                     highlights.add("Sans carbone");
                 }
             } else if (analyzed.construction() != null) {
-                possible += 22;
+                possible += 24;
                 if (actualConstruction == analyzed.construction()) {
-                    earned += 22;
+                    earned += 24;
                     highlights.add(formatConstruction(actualConstruction));
                 } else if (analyzed.construction() == BladeConstruction.COMPOSITE
                         && (actualConstruction == BladeConstruction.INNER_COMPOSITE
                         || actualConstruction == BladeConstruction.OUTER_COMPOSITE)) {
-                    earned += 18;
+                    earned += 20;
                     highlights.add(formatConstruction(actualConstruction));
+                } else if (actualConstruction != null) {
+                    penalty += 18;
+                    missingHardCriteria++;
                 }
             }
 
-            // --- 1b. PlyMaterial knowledge base matching (aliases + mechanical properties: density, hardness, elasticity) ---
+            // --- 1b. PlyMaterial knowledge base matching (explicit ply is a primary criterion!) ---
             for (PlyMaterial requestedPly : queryPlies) {
-                possible += 20;
+                possible += 32;
                 if (resolvedPlies.hasOuter(requestedPly)) {
-                    earned += 20;
+                    earned += 32;
                     if (highlights.size() < 4) highlights.add("Pli ext. " + requestedPly.name());
                 } else if (resolvedPlies.hasAny(requestedPly)) {
-                    earned += 17;
+                    earned += 28;
                     if (highlights.size() < 4) highlights.add("Pli " + requestedPly.name());
+                } else {
+                    penalty += 26;
+                    missingHardCriteria++;
                 }
             }
             if (!resolvedPlies.isEmpty()) {
@@ -701,12 +730,13 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
         // --- 2. Rubber structured constraints (type, OX, hardness degrees, tacky negation) ---
         if (eq instanceof Rubber r) {
             if (analyzed.rubberType() != null) {
-                possible += 26;
+                possible += 28;
                 if (r.type() == analyzed.rubberType()) {
-                    earned += 26;
+                    earned += 28;
                     highlights.add(formatRubberType(r.type()));
                 } else {
-                    penalty += 18;
+                    penalty += 30;
+                    missingHardCriteria++;
                 }
             }
             if (analyzed.oxPreferred()) {
@@ -736,6 +766,7 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
                 possible += 16;
                 if (r.tacky()) {
                     penalty += 32;
+                    missingHardCriteria++;
                 } else {
                     earned += 16;
                     highlights.add("Non collant");
@@ -745,12 +776,17 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
 
         // --- 3. Category match & speed negation ---
         if (analyzed.category() != null) {
-            possible += 16;
+            possible += 18;
             if (eq.playStyleCategory() == analyzed.category()) {
-                earned += 16;
+                earned += 18;
                 highlights.add(formatCategory(analyzed.category()));
             } else if (isAdjacentCategory(eq.playStyleCategory(), analyzed.category())) {
-                earned += 8;
+                earned += 9;
+            } else if (eq.playStyleCategory() != null) {
+                int dist = Math.abs(eq.playStyleCategory().ordinal() - analyzed.category().ordinal());
+                if (dist >= 2) {
+                    penalty += Math.min(18, dist * 6.0);
+                }
             }
         }
         if (analyzed.negatedConcepts().contains("SPEED")) {
@@ -804,8 +840,9 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             }
         }
 
-        // --- 6. Level 1 residual tokens (brands, models, woods) with stemming & typo tolerance ---
+        // --- 6. Level 1 residual tokens (models, extra terms not already covered by ply/brand) ---
         for (String token : analyzed.residualTokens()) {
+            if (isTokenCoveredByPliesOrBrands(token, queryPlies, requestedBrands)) continue;
             possible += 11;
             boolean hitSpec = TableTennisQueryAnalyzer.fuzzyMatchesCorpus(token, normSpec, specWords);
             boolean hitRev = !hitSpec && TableTennisQueryAnalyzer.fuzzyMatchesCorpus(token, normRev, revWords);
@@ -821,13 +858,14 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
         // --- 7. Level 2 semantic vector similarity (ONNX E5 + pgvector cosine) ---
         double calibratedVec = 0.0;
         if (hasVectorSignal) {
-            double vectorWeight = 28.0;
+            double vectorWeight = 22.0;
             possible += vectorWeight;
             if (vectorSimilarity != null) {
                 // E5-small-v2 cosine similarities for real text pairs span roughly [0.72 .. 0.90]
                 calibratedVec = Math.max(0.0, Math.min(1.0, (vectorSimilarity - 0.72) / 0.18));
-                earned += calibratedVec * vectorWeight;
-                if (calibratedVec >= 0.58 && highlights.size() < 4) {
+                double vecDamping = missingHardCriteria > 0 ? 0.45 : 1.0;
+                earned += calibratedVec * vectorWeight * vecDamping;
+                if (missingHardCriteria == 0 && calibratedVec >= 0.58 && highlights.size() < 4) {
                     highlights.add("Pertinence sémantique");
                 }
             }
@@ -868,9 +906,52 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
         double netEarned = Math.max(0.0, earned - penalty);
         double ratio = possible > 0 ? (netEarned / possible) : 0.5;
         int pct = (int) Math.max(12, Math.min(99, Math.round(ratio * 100.0)));
-        double rankScore = (ratio * 100.0) + (netEarned * 0.06) + (calibratedVec * 3.0) + popularityRankBonus - (penalty * 0.4);
+        if (missingHardCriteria == 1) {
+            pct = Math.min(pct, 52);
+        } else if (missingHardCriteria >= 2) {
+            pct = Math.min(pct, 36);
+        }
+        double rankScore = (ratio * 100.0) + (netEarned * 0.06) + (calibratedVec * 3.0)
+                + popularityRankBonus - (penalty * 0.4) - (missingHardCriteria * 22.0);
 
         return new ScoredMatch(rankScore, new EquipmentCardMatch(eq, reviews, new MatchInfo(pct, new ArrayList<>(highlights))));
+    }
+
+    private static Set<String> detectRequestedBrands(List<String> residualTokens, List<Equipment> candidates) {
+        if (residualTokens == null || residualTokens.isEmpty() || candidates.isEmpty()) return Set.of();
+        Set<String> knownBrands = new LinkedHashSet<>();
+        for (Equipment eq : candidates) {
+            if (eq.brand() != null && !eq.brand().isBlank()) {
+                knownBrands.add(TableTennisQueryAnalyzer.normalize(eq.brand()));
+            }
+        }
+        Set<String> matched = new LinkedHashSet<>();
+        for (String tok : residualTokens) {
+            if (tok.length() < 3) continue;
+            for (String brand : knownBrands) {
+                if (brand.equals(tok) || (tok.length() >= 4 && brand.startsWith(tok + " "))) {
+                    matched.add(brand);
+                }
+            }
+        }
+        return matched;
+    }
+
+    private static boolean isTokenCoveredByPliesOrBrands(
+            String token,
+            List<PlyMaterial> queryPlies,
+            Set<String> requestedBrands
+    ) {
+        for (String rb : requestedBrands) {
+            if (rb.equals(token) || rb.startsWith(token + " ")) return true;
+        }
+        for (PlyMaterial ply : queryPlies) {
+            if (TableTennisQueryAnalyzer.normalize(ply.name()).equals(token)) return true;
+            for (String alias : ply.aliases()) {
+                if (TableTennisQueryAnalyzer.normalize(alias).contains(token)) return true;
+            }
+        }
+        return false;
     }
 
     private ScoredMatch scoreWithoutQuery(Equipment eq, List<ExpertReview> reviews, LinkedHashSet<String> highlights) {

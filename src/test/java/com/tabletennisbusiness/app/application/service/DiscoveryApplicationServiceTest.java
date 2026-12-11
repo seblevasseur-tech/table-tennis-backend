@@ -10,6 +10,9 @@ import com.tabletennisbusiness.app.domain.model.equipment.EquipmentCategory;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentRatings;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentTargetType;
 import com.tabletennisbusiness.app.domain.model.equipment.PageResult;
+import com.tabletennisbusiness.app.domain.model.ply.PlyMaterial;
+import com.tabletennisbusiness.app.domain.model.ply.PlyMaterialId;
+import com.tabletennisbusiness.app.domain.model.ply.PlyMaterialKind;
 import com.tabletennisbusiness.app.domain.model.review.ExpertReview;
 import com.tabletennisbusiness.app.domain.model.review.ReviewAuthorType;
 import com.tabletennisbusiness.app.domain.model.review.ReviewId;
@@ -20,6 +23,7 @@ import com.tabletennisbusiness.app.domain.port.in.DiscoverEquipmentCardsUseCase;
 import com.tabletennisbusiness.app.domain.port.out.BladeRepository;
 import com.tabletennisbusiness.app.domain.port.out.EquipmentVectorIndexPort;
 import com.tabletennisbusiness.app.domain.port.out.ExpertReviewRepository;
+import com.tabletennisbusiness.app.domain.port.out.PlyMaterialRepository;
 import com.tabletennisbusiness.app.domain.port.out.RubberRepository;
 import com.tabletennisbusiness.app.domain.port.out.TextEmbeddingPort;
 import org.junit.jupiter.api.Test;
@@ -275,6 +279,58 @@ class DiscoveryApplicationServiceTest {
         assertEquals("Zyre 03", cards.get(0).equipment().name());
         assertTrue(cards.get(0).matchInfo().matchPercentage() > cards.get(1).matchInfo().matchPercentage());
         assertTrue(cards.get(0).matchInfo().matchedHighlights().contains("Tendance 12m"));
+    }
+
+    @Test
+    void penalizesAndCapsBladesMissingExplicitlyRequestedPlyMaterial() {
+        PlyMaterial hinoki = new PlyMaterial(
+                PlyMaterialId.newId(), "hinoki", "Hinoki", List.of("Japanese Cypress", "Kiso Hinoki"),
+                PlyMaterialKind.WOOD, "Japanese cypress prized for soft feel and speed.", 0.43, null, null, 550
+        );
+        PlyMaterial limba = new PlyMaterial(
+                PlyMaterialId.newId(), "limba", "Limba", List.of("Korina"),
+                PlyMaterialKind.WOOD, "Classic European topspin wood.", 0.55, 2.4, 10490, 670
+        );
+        PlyMaterialRepository plyRepo = new PlyMaterialRepository() {
+            @Override public List<PlyMaterial> findAll() { return List.of(hinoki, limba); }
+            @Override public List<PlyMaterial> saveAll(List<PlyMaterial> m) { return m; }
+            @Override public long count() { return 2; }
+        };
+
+        Blade limbaAllround = new Blade(
+                BladeId.newId(), "joola-baseline-allround", "JOOLA", "JOOLA BASEline Allround",
+                "Shakehand", EquipmentCategory.ALL,
+                new BladeComposition(BladeConstruction.ALL_WOOD, 5, List.of("Limba", "Ayous", "Ayous", "Ayous", "Limba"), "5 Wood"),
+                new EquipmentRatings(75.0, null, 90.0, null), 83, new BigDecimal("6.5"),
+                List.of("Flared"), "/api/images/blades/joola.jpg",
+                Map.of("estimatedSales", "36000", "recentPopularity", "6.2")
+        );
+        Blade hinokiBlade = new Blade(
+                BladeId.newId(), "nittaku-hinoki-allplus", "Nittaku", "Nittaku Hinoki Allround",
+                "Shakehand", EquipmentCategory.ALL_PLUS,
+                new BladeComposition(BladeConstruction.ALL_WOOD, 5, List.of("Hinoki", "Ayous", "Ayous", "Ayous", "Hinoki"), "5 Wood"),
+                new EquipmentRatings(80.0, null, 88.0, null), 82, new BigDecimal("6.0"),
+                List.of("Flared"), "/api/images/blades/hinoki.jpg", Map.of()
+        );
+
+        DiscoveryApplicationService discovery = new DiscoveryApplicationService(
+                bladeRepo(List.of(limbaAllround, hinokiBlade)),
+                rubberRepo(List.of()),
+                reviewRepo(Map.of()),
+                plyRepo,
+                TextEmbeddingPort.disabled(),
+                EquipmentVectorIndexPort.noop()
+        );
+
+        List<EquipmentCardMatch> cards = discovery.discover(new DiscoverEquipmentCardsUseCase.DiscoverQuery(
+                "hinoki allround", EquipmentTargetType.BLADE, null, null, null, null, null, Set.of(), 10
+        ));
+
+        assertEquals("Nittaku Hinoki Allround", cards.get(0).equipment().name());
+        assertTrue(cards.get(0).matchInfo().matchPercentage() >= 75,
+                "Expected real Hinoki blade to score high, got " + cards.get(0).matchInfo().matchPercentage());
+        assertTrue(cards.get(1).matchInfo().matchPercentage() <= 52,
+                "Expected blade without Hinoki to be capped <= 52%, got " + cards.get(1).matchInfo().matchPercentage());
     }
 
     @Test
