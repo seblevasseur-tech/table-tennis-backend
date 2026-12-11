@@ -1,0 +1,102 @@
+package com.tabletennisbusiness.app.infrastructure.seed;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tabletennisbusiness.app.application.service.ProPlayerApplicationService;
+import com.tabletennisbusiness.app.domain.model.blade.Blade;
+import com.tabletennisbusiness.app.domain.model.blade.BladeComposition;
+import com.tabletennisbusiness.app.domain.model.blade.BladeConstruction;
+import com.tabletennisbusiness.app.domain.model.blade.BladeId;
+import com.tabletennisbusiness.app.domain.model.equipment.EquipmentCategory;
+import com.tabletennisbusiness.app.domain.model.equipment.EquipmentRatings;
+import com.tabletennisbusiness.app.domain.model.equipment.PageResult;
+import com.tabletennisbusiness.app.domain.model.player.ProGrip;
+import com.tabletennisbusiness.app.domain.model.player.ProPlayer;
+import com.tabletennisbusiness.app.domain.model.player.ProPlayerId;
+import com.tabletennisbusiness.app.domain.model.player.ProPlayingStyle;
+import com.tabletennisbusiness.app.domain.model.rubber.Rubber;
+import com.tabletennisbusiness.app.domain.model.rubber.RubberId;
+import com.tabletennisbusiness.app.domain.model.rubber.RubberType;
+import com.tabletennisbusiness.app.domain.port.in.ProPlayerQueryUseCase;
+import com.tabletennisbusiness.app.domain.port.out.BladeRepository;
+import com.tabletennisbusiness.app.domain.port.out.ProPlayerRepository;
+import com.tabletennisbusiness.app.domain.port.out.RubberRepository;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.DefaultApplicationArguments;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class ProPlayerDataSeederTest {
+
+    @Test
+    void seedsAllProPlayersAndResolvesCatalogEquipmentLinks() {
+        Blade viscaria = new Blade(
+                BladeId.newId(), "butterfly-viscaria-table-tennis-blade", "Butterfly", "Butterfly Viscaria",
+                "Shakehand", EquipmentCategory.OFF,
+                new BladeComposition(BladeConstruction.OUTER_COMPOSITE, 7, List.of("Koto", "ALC", "Limba", "Kiri", "Limba", "ALC", "Koto"), null),
+                new EquipmentRatings(90.0, null, 75.0, null), 88, new BigDecimal("5.8"),
+                List.of("Flared"), "/api/images/blades/viscaria.jpg", Map.of()
+        );
+        Rubber hybridK3 = new Rubber(
+                RubberId.newId(), "tibhar-hybrid-k3-table-tennis-rubber", "Tibhar", "Tibhar Hybrid K3",
+                RubberType.BACKSIDE, EquipmentCategory.OFF,
+                "53°", new EquipmentRatings(92.0, 95.0, 82.0, null), List.of("2.0", "MAX"), true,
+                "/api/images/rubbers/hybrid-k3.jpg", Map.of()
+        );
+
+        List<ProPlayer> stored = new ArrayList<>();
+        ProPlayerRepository playerRepo = new ProPlayerRepository() {
+            @Override public List<ProPlayer> saveAll(List<ProPlayer> players) { stored.addAll(players); return players; }
+            @Override public Optional<ProPlayer> findById(ProPlayerId id) { return stored.stream().filter(p -> p.id().equals(id)).findFirst(); }
+            @Override public Optional<ProPlayer> findBySlug(String slug) { return stored.stream().filter(p -> p.slug().equals(slug)).findFirst(); }
+            @Override public PageResult<ProPlayer> search(String q, ProPlayingStyle s, ProGrip g, String c, int p, int sz) { return new PageResult<>(stored, 0, sz, stored.size(), 1); }
+            @Override public List<String> findDistinctCountries() { return List.of(); }
+            @Override public List<ProPlayer> findByLinkedBladeId(BladeId id) { return List.of(); }
+            @Override public List<ProPlayer> findByLinkedRubberId(RubberId id) { return List.of(); }
+            @Override public long count() { return stored.size(); }
+        };
+
+        BladeRepository bladeRepo = new BladeRepository() {
+            @Override public Blade save(Blade b) { return b; }
+            @Override public Optional<Blade> findById(BladeId id) { return id.equals(viscaria.id()) ? Optional.of(viscaria) : Optional.empty(); }
+            @Override public Optional<Blade> findBySlug(String slug) { return slug.equals(viscaria.slug()) ? Optional.of(viscaria) : Optional.empty(); }
+            @Override public boolean existsBySlugAndIdNot(String s, BladeId id) { return false; }
+            @Override public PageResult<Blade> search(String q, String b, EquipmentCategory c, BladeConstruction co, Integer w, int p, int s) { return new PageResult<>(List.of(), 0, 20, 0, 0); }
+            @Override public List<Blade> findAll() { return List.of(viscaria); }
+            @Override public List<String> findDistinctBrands() { return List.of("Butterfly"); }
+            @Override public long count() { return 1; }
+        };
+
+        RubberRepository rubberRepo = new RubberRepository() {
+            @Override public Rubber save(Rubber r) { return r; }
+            @Override public Optional<Rubber> findById(RubberId id) { return id.equals(hybridK3.id()) ? Optional.of(hybridK3) : Optional.empty(); }
+            @Override public Optional<Rubber> findBySlug(String slug) { return slug.equals(hybridK3.slug()) ? Optional.of(hybridK3) : Optional.empty(); }
+            @Override public boolean existsBySlugAndIdNot(String s, RubberId id) { return false; }
+            @Override public PageResult<Rubber> search(String q, String b, RubberType t, EquipmentCategory c, int p, int s) { return new PageResult<>(List.of(), 0, 20, 0, 0); }
+            @Override public List<Rubber> findAll() { return List.of(hybridK3); }
+            @Override public List<String> findDistinctBrands() { return List.of("Tibhar"); }
+            @Override public long count() { return 1; }
+        };
+
+        ProPlayerDataSeeder seeder = new ProPlayerDataSeeder(playerRepo, bladeRepo, rubberRepo, new ObjectMapper());
+        seeder.run(new DefaultApplicationArguments());
+
+        assertTrue(stored.size() >= 450, "Expected >= 450 pro players seeded, got " + stored.size());
+
+        ProPlayerApplicationService service = new ProPlayerApplicationService(playerRepo, bladeRepo, rubberRepo);
+        ProPlayerQueryUseCase.ProPlayerDetail felix = service.getBySlug("felix-lebrun");
+        assertEquals("Felix Lebrun", felix.player().name());
+        assertEquals(ProGrip.PENHOLD, felix.player().grip());
+        assertNotNull(felix.player().imagePath());
+        assertTrue(felix.player().imagePath().startsWith("/api/images/players/"));
+        assertNotNull(felix.linkedForehandRubber());
+        assertEquals("tibhar-hybrid-k3-table-tennis-rubber", felix.linkedForehandRubber().slug());
+    }
+}

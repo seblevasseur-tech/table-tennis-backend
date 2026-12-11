@@ -5,12 +5,14 @@ import com.tabletennisbusiness.app.application.service.BladeApplicationService;
 import com.tabletennisbusiness.app.application.service.DiscoveryApplicationService;
 import com.tabletennisbusiness.app.application.service.EquipmentEmbeddingIndexer;
 import com.tabletennisbusiness.app.application.service.MatchHistoryApplicationService;
+import com.tabletennisbusiness.app.application.service.ProPlayerApplicationService;
 import com.tabletennisbusiness.app.application.service.RubberApplicationService;
 import com.tabletennisbusiness.app.application.service.UserAdminApplicationService;
 import com.tabletennisbusiness.app.domain.port.in.AuthUseCase;
 import com.tabletennisbusiness.app.domain.port.in.BladeAdminUseCase;
 import com.tabletennisbusiness.app.domain.port.in.DiscoverEquipmentCardsUseCase;
 import com.tabletennisbusiness.app.domain.port.in.MatchHistoryUseCase;
+import com.tabletennisbusiness.app.domain.port.in.ProPlayerQueryUseCase;
 import com.tabletennisbusiness.app.domain.port.in.RubberAdminUseCase;
 import com.tabletennisbusiness.app.domain.port.in.UserAdminUseCase;
 import com.tabletennisbusiness.app.domain.port.out.AuthTokenPort;
@@ -19,6 +21,7 @@ import com.tabletennisbusiness.app.domain.port.out.EquipmentVectorIndexPort;
 import com.tabletennisbusiness.app.domain.port.out.ExpertReviewRepository;
 import com.tabletennisbusiness.app.domain.port.out.PasswordHasherPort;
 import com.tabletennisbusiness.app.domain.port.out.PlyMaterialRepository;
+import com.tabletennisbusiness.app.domain.port.out.ProPlayerRepository;
 import com.tabletennisbusiness.app.domain.port.out.RubberRepository;
 import com.tabletennisbusiness.app.domain.port.out.SavedMatchRepository;
 import com.tabletennisbusiness.app.domain.port.out.TextEmbeddingPort;
@@ -99,5 +102,14 @@ public class BeanConfiguration {
         return new MatchHistoryApplicationService(
                 savedMatchRepository, bladeRepository, rubberRepository, expertReviewRepository
         );
+    }
+
+    @Bean
+    public ProPlayerQueryUseCase proPlayerQueryUseCase(
+            ProPlayerRepository proPlayerRepository,
+            BladeRepository bladeRepository,
+            RubberRepository rubberRepository
+    ) {
+        return new ProPlayerApplicationService(proPlayerRepository, bladeRepository, rubberRepository);
     }
 }

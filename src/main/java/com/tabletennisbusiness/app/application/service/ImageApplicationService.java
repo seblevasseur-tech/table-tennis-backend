@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
 
 public class ImageApplicationService implements GetImageUseCase {
 
-    private static final Set<String> ALLOWED_FOLDERS = Set.of("blades", "rubbers");
+    private static final Set<String> ALLOWED_FOLDERS = Set.of("blades", "rubbers", "players");
     private static final Pattern SAFE_FILENAME = Pattern.compile("^[a-zA-Z0-9._-]+$");
 
     private final ImageStoragePort imageStoragePort;
