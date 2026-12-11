@@ -28,3 +28,7 @@ target/
 *.iml
 .DS_Store
 .vscode/
+.env
+.env.*
+application-local.yml
+application-local.properties
