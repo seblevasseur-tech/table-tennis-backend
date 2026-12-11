@@ -1,0 +1,82 @@
+# Catalogue des Use Cases (Application Layer)
+
+> **Statut** : Catalogue consolidé avec matrice de rôles (`Public`, `USER`, `REVIEWER`, `ADMIN`).
+> Chaque Use Case correspond à **une interface dans `domain.port.in`** et à **une méthode dans un `ApplicationService`**.
+
+---
+
+## 1. Recherche Tinder & Consultation Catalogue *(Public — Connecté ou non — Lecture seule)*
+
+### `DiscoverEquipmentCardsUseCase` *(Query hybride : Embedding local hors TX + `TX READ_ONLY` — Public)*
+- **Entrée** : `TinderSearchQuery(optional queryText, targetType, optional brands, optional categories, optional construction, optional rubberTypes, optional maxWeightGrams, optional excludeIds, limit)`
+- **Déroulement** :
+  1. *(Hors TX — ONNX local CPU)* Calcule le vecteur de `queryText` localement en ~25 ms.
+  2. *(TX `READ_ONLY`)* Exécute la recherche hybride PostgreSQL (`pgvector` sur fiches + avis + filtres structurés simples) et hydrate les avis associés.
+- **Sortie** : `List<EquipmentCardMatch>` — chaque carte contient le matériel **dans son entièreté** (`Blade` ou `Rubber`), la **liste complète des avis** (constructeur & experts) et `matchInfo` (`matchPercentage` % + critères matchés).
+
+### `SearchBladesUseCase` & `GetBladeDetailUseCase` *(Queries — `READ_ONLY` — Public)*
+- **`SearchBladesUseCase`** : pagination configurable (`page`, `size` ex. `10 / 20 / 50 / 100`) + **filtres sobres** (`queryText`, `brand`, `category`, `construction`, `maxWeightGrams`) adaptés à l'écran mobile. Accessible à tous en lecture seule (y compris sur la vue d'administration).
+- **`GetBladeDetailUseCase`** : fiche complète d'un bois + toutes ses métadonnées + tous ses avis.
+
+### `SearchRubbersUseCase` & `GetRubberDetailUseCase` *(Queries — `READ_ONLY` — Public)*
+- **`SearchRubbersUseCase`** : pagination configurable + **filtres sobres** (`queryText`, `brand`, `type` `BACKSIDE`/`SHORT_PIPS`/`MEDIUM_PIPS`/`LONG_PIPS`/`ANTI_SPIN`, `category` `DEF`→`OFF+`). Accessible à tous en lecture seule.
+- **`GetRubberDetailUseCase`** : fiche complète d'un revêtement + toutes ses métadonnées + tous ses avis.
+
+---
+
+## 2. Historique des Matchs Utilisateur *(Connecté — Rôle `USER` minimum)*
+
+### `SaveMatchToHistoryUseCase` *(Command — Transaction `READ_WRITE` — Connecté)*
+- **Entrée** : `SaveMatchCommand(userId, searchQuery, targetType, targetId, matchPercentage, matchedHighlights)`
+- **Règles** : vérifie que le matériel existe, enregistre le match dans l'historique de l'utilisateur avec sa requête de recherche associée (idempotent si déjà enregistré pour la même requête).
+- **Sortie** : `SavedMatchId`
+
+### `ListUserMatchHistoryUseCase` *(Query — Transaction `READ_ONLY` — Connecté)*
+- **Entrée** : `(userId, page, size)`
+- **Sortie** : `PageResult<SavedMatchItem>` (matchs enregistrés triés par date décroissante, groupables/affichables avec la requête de recherche associée et le matériel résolu).
+
+### `DeleteSavedMatchUseCase` *(Command — Transaction `READ_WRITE` — Connecté)*
+- **Entrée** : `(userId, savedMatchId)`
+- **Règles** : vérifie que le match appartient bien à `userId`, puis le supprime de son historique.
+
+---
+
+## 3. Administration Catalogue, Métadonnées & Avis *(Droit `REVIEWER` exclusivement)*
+
+> **Règle de gestion stricte** : un visiteur non connecté ou un utilisateur `USER` (ou même un `ADMIN` sans le droit `REVIEWER`) peut **consulter** les listes et détails en **lecture seule**, mais **seul le droit `REVIEWER`** autorise les écritures ci-dessous.
+
+### `SaveBladeAdminUseCase` *(Command — Transaction `READ_WRITE` — Droit `REVIEWER`)*
+- **Entrée** : `SaveBladeAdminCommand(actorId, optional bladeId, slug, brand, name, playStyleCategory, composition, ratings, weightGrams, thicknessMm, availableHandles, imagePath, metadata, reviews)`
+- **Règles** :
+  - Vérifie que `actorId` possède le droit **`REVIEWER`** (`ForbiddenException` sinon).
+  - Crée ou met à jour le `Blade`, synchronise l'ensemble des `metadata` (ajouts/modifications/suppressions) et synchronise la liste des `ExpertReview` (édition/ajout de l'avis constructeur `MANUFACTURER`, ajout/édition d'avis experts, **suppression d'avis y compris ceux d'un autre `REVIEWER`**) **dans une seule transaction atomique**.
+  - Déclenche la mise à jour vectorielle `pgvector` après commit (`AFTER_COMMIT`).
+- **Sortie** : `BladeId`
+
+### `SaveRubberAdminUseCase` *(Command — Transaction `READ_WRITE` — Droit `REVIEWER`)*
+- Même fonctionnement atomique pour un revêtement (`Rubber` + `metadata` + `ExpertReview`), réservé au droit **`REVIEWER`**.
+
+### `DeleteExpertReviewUseCase` *(Command — Transaction `READ_WRITE` — Droit `REVIEWER`)*
+- **Entrée** : `(actorId, reviewId)`
+- **Règles** : vérifie que `actorId` possède le droit **`REVIEWER`** ; autorise explicitement la suppression de l'avis **même s'il a été rédigé par un autre `REVIEWER`**. Met à jour l'index `pgvector` après commit.
+
+---
+
+## 4. Comptes & Gestion des Rôles *(Auth + Page `ADMIN`)*
+
+### `RegisterUserUseCase` & `AuthenticateUserUseCase` *(Public)*
+- **`RegisterUserUseCase`** : `RegisterUserCommand(username, rawPassword, optional displayName)` → crée un compte avec mot de passe hashé et **le rôle `USER` par défaut uniquement**.
+- **`AuthenticateUserUseCase`** : vérifie `username` + `rawPassword` et retourne le token/session avec les rôles du compte.
+
+### `SearchUsersByUsernameUseCase` *(Query — Transaction `READ_ONLY` — Droit `ADMIN`)*
+- **Entrée** : `(adminId, optional usernameFilter, page, size)`
+- **Règles** : vérifie que `adminId` possède le droit **`ADMIN`** ; retourne la liste paginée des comptes filtrable par identifiant (`username`, recherche partielle insensible à la casse).
+- **Sortie** : `PageResult<UserAccountSummary>` (`id`, `username`, `displayName`, `credentials`, `roles`).
+
+### `UpdateUserRolesUseCase` *(Command — Transaction `READ_WRITE` — Droit `ADMIN`)*
+- **Entrée** : `UpdateUserRolesCommand(adminId, targetUserId, roles, optional credentials)`
+- **Règles** :
+  - Vérifie que `adminId` possède le droit **`ADMIN`**.
+  - Conserve toujours le rôle de base `USER` ; permet d'attribuer ou retirer **`REVIEWER`** et/ou **`ADMIN`** (et de renseigner les `credentials` affichés sur les avis d'expert).
+  - Empêche de retirer le rôle `ADMIN` au dernier administrateur du système.
+- **Sortie** : `UserAccountSummary`
