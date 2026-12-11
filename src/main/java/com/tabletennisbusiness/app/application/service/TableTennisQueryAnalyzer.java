@@ -233,7 +233,10 @@ public final class TableTennisQueryAnalyzer {
         boolean popularityPreferred = norm.contains("populaire") || norm.contains("best-seller")
                 || norm.contains("bestseller") || norm.contains("best seller")
                 || norm.contains("plus vendu") || norm.contains("valeur sure")
-                || norm.contains("incontournable") || norm.contains("popular");
+                || norm.contains("incontournable") || norm.contains("popular")
+                || norm.contains("tendance") || norm.contains("trending")
+                || norm.contains("en vogue") || norm.contains("nouveaute")
+                || norm.contains("recent");
 
         if (containsNegated(norm, "carbone", "carbon", "composite", "alc", "zlc", "fibre")) {
             negatedConstructions.add(BladeConstruction.COMPOSITE);

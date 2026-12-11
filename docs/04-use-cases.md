@@ -27,11 +27,11 @@
 
 ### `SearchBladesUseCase` & `GetBladeDetailUseCase` *(Queries — `READ_ONLY` — Public)*
 - **`SearchBladesUseCase`** : pagination configurable (`page`, `size` ex. `10 / 20 / 50 / 100`) + **filtres sobres** (`queryText`, `brand`, `category`, `construction`, `maxWeightGrams`) adaptés à l'écran mobile. Accessible à tous en lecture seule (y compris sur la vue d'administration).
-- **`GetBladeDetailUseCase`** : fiche complète d'un bois + toutes ses métadonnées + tous ses avis.
+- **`GetBladeDetailUseCase`** : fiche complète d'un bois par `id` ou par **`slug`** (`GET /api/equipment/blade/{slug}` pour le partage direct `/blade/:slug`) + toutes ses métadonnées + plis résolus + tous ses avis.
 
 ### `SearchRubbersUseCase` & `GetRubberDetailUseCase` *(Queries — `READ_ONLY` — Public)*
 - **`SearchRubbersUseCase`** : pagination configurable + **filtres sobres** (`queryText`, `brand`, `type` `BACKSIDE`/`SHORT_PIPS`/`MEDIUM_PIPS`/`LONG_PIPS`/`ANTI_SPIN`, `category` `DEF`→`OFF+`). Accessible à tous en lecture seule.
-- **`GetRubberDetailUseCase`** : fiche complète d'un revêtement + toutes ses métadonnées + tous ses avis.
+- **`GetRubberDetailUseCase`** : fiche complète d'un revêtement par `id` ou par **`slug`** (`GET /api/equipment/rubber/{slug}` pour le partage direct `/rubber/:slug`) + toutes ses métadonnées + tous ses avis.
 
 ---
 

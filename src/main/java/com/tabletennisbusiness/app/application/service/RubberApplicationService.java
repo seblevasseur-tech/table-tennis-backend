@@ -69,6 +69,16 @@ public class RubberApplicationService implements RubberAdminUseCase {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public RubberDetail getDetailBySlug(String slug) {
+        Rubber rubber = rubberRepository.findBySlug(slug)
+                .orElseThrow(() -> new ResourceNotFoundException("Rubber not found for slug: " + slug));
+        List<ExpertReview> reviews = ReviewSynchronizer.sortReviews(
+                reviewRepository.findByTarget(EquipmentTargetType.RUBBER, rubber.id().value()));
+        return new RubberDetail(rubber, reviews);
+    }
+
+    @Override
     @Transactional
     public RubberDetail save(SaveRubberCommand command) {
         boolean isUpdate = command.id() != null;

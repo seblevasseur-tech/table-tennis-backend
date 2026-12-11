@@ -70,6 +70,16 @@ public class BladeApplicationService implements BladeAdminUseCase {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public BladeDetail getDetailBySlug(String slug) {
+        Blade blade = bladeRepository.findBySlug(slug)
+                .orElseThrow(() -> new ResourceNotFoundException("Blade not found for slug: " + slug));
+        List<ExpertReview> reviews = ReviewSynchronizer.sortReviews(
+                reviewRepository.findByTarget(EquipmentTargetType.BLADE, blade.id().value()));
+        return new BladeDetail(blade, reviews);
+    }
+
+    @Override
     @Transactional
     public BladeDetail save(SaveBladeCommand command) {
         boolean isUpdate = command.id() != null;

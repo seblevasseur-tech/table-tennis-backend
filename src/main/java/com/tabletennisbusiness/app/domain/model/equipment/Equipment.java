@@ -6,6 +6,7 @@ import java.util.UUID;
 
 public interface Equipment {
     String METADATA_ESTIMATED_SALES = "estimatedSales";
+    String METADATA_RECENT_POPULARITY = "recentPopularity";
 
     UUID equipmentId();
     EquipmentTargetType targetType();
@@ -21,6 +22,29 @@ public interface Equipment {
         Map<String, String> meta = metadata();
         if (meta == null) return null;
         return parseEstimatedSales(meta.get(METADATA_ESTIMATED_SALES));
+    }
+
+    default Double recentPopularity() {
+        Map<String, String> meta = metadata();
+        if (meta == null) return null;
+        return parseRecentPopularity(meta.get(METADATA_RECENT_POPULARITY));
+    }
+
+    static Double parseRecentPopularity(String raw) {
+        if (raw == null || raw.isBlank()) return null;
+        String cleaned = raw.trim().toLowerCase(Locale.ROOT)
+                .replace("/10", "")
+                .replace(" ", "")
+                .replace(',', '.');
+        try {
+            double val = Double.parseDouble(cleaned);
+            if (Double.isNaN(val) || Double.isInfinite(val) || val < 0.0 || val > 10.0) {
+                return null;
+            }
+            return Math.round(val * 10.0) / 10.0;
+        } catch (NumberFormatException ignored) {
+            return null;
+        }
     }
 
     static Long parseEstimatedSales(String raw) {

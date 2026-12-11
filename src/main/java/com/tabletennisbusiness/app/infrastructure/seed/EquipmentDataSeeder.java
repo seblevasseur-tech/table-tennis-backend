@@ -37,6 +37,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -89,9 +90,9 @@ public class EquipmentDataSeeder implements ApplicationRunner {
                 int seeded = seedBlades(root.get("blades"), enrichedBladesBySlug);
                 log.info("Seeded {} blades with manufacturer reviews.", seeded);
             } else if (!needBlades && root.has("blades")) {
-                int backfilled = backfillBladeEstimatedSales(root.get("blades"));
+                int backfilled = backfillBladePopularityMetadata(root.get("blades"));
                 if (backfilled > 0) {
-                    log.info("Backfilled estimatedSales metadata on {} existing blades.", backfilled);
+                    log.info("Backfilled popularity metadata on {} existing blades.", backfilled);
                 }
             }
 
@@ -99,9 +100,9 @@ public class EquipmentDataSeeder implements ApplicationRunner {
                 int seeded = seedRubbers(root.get("rubbers"));
                 log.info("Seeded {} rubbers with manufacturer reviews.", seeded);
             } else if (!needRubbers && root.has("rubbers")) {
-                int backfilled = backfillRubberEstimatedSales(root.get("rubbers"));
+                int backfilled = backfillRubberPopularityMetadata(root.get("rubbers"));
                 if (backfilled > 0) {
-                    log.info("Backfilled estimatedSales metadata on {} existing rubbers.", backfilled);
+                    log.info("Backfilled popularity metadata on {} existing rubbers.", backfilled);
                 }
             }
         } catch (Exception e) {
@@ -109,16 +110,20 @@ public class EquipmentDataSeeder implements ApplicationRunner {
         }
     }
 
-    private int backfillBladeEstimatedSales(JsonNode bladesNode) {
+    private int backfillBladePopularityMetadata(JsonNode bladesNode) {
         Map<String, String> salesBySlug = extractEstimatedSalesBySlug(bladesNode);
-        if (salesBySlug.isEmpty()) return 0;
+        Map<String, String> recentBySlug = extractRecentPopularityBySlug(bladesNode);
+        if (salesBySlug.isEmpty() && recentBySlug.isEmpty()) return 0;
         int updated = 0;
         for (Blade existing : bladeRepository.findAll()) {
-            if (existing.metadata().containsKey(Equipment.METADATA_ESTIMATED_SALES)) continue;
-            String sales = salesBySlug.get(existing.slug());
-            if (sales == null) continue;
+            boolean needSales = !existing.metadata().containsKey(Equipment.METADATA_ESTIMATED_SALES)
+                    && salesBySlug.containsKey(existing.slug());
+            boolean needRecent = !existing.metadata().containsKey(Equipment.METADATA_RECENT_POPULARITY)
+                    && recentBySlug.containsKey(existing.slug());
+            if (!needSales && !needRecent) continue;
             Map<String, String> mergedMeta = new LinkedHashMap<>(existing.metadata());
-            mergedMeta.put(Equipment.METADATA_ESTIMATED_SALES, sales);
+            if (needSales) mergedMeta.put(Equipment.METADATA_ESTIMATED_SALES, salesBySlug.get(existing.slug()));
+            if (needRecent) mergedMeta.put(Equipment.METADATA_RECENT_POPULARITY, recentBySlug.get(existing.slug()));
             bladeRepository.save(new Blade(
                     existing.id(),
                     existing.slug(),
@@ -139,16 +144,20 @@ public class EquipmentDataSeeder implements ApplicationRunner {
         return updated;
     }
 
-    private int backfillRubberEstimatedSales(JsonNode rubbersNode) {
+    private int backfillRubberPopularityMetadata(JsonNode rubbersNode) {
         Map<String, String> salesBySlug = extractEstimatedSalesBySlug(rubbersNode);
-        if (salesBySlug.isEmpty()) return 0;
+        Map<String, String> recentBySlug = extractRecentPopularityBySlug(rubbersNode);
+        if (salesBySlug.isEmpty() && recentBySlug.isEmpty()) return 0;
         int updated = 0;
         for (Rubber existing : rubberRepository.findAll()) {
-            if (existing.metadata().containsKey(Equipment.METADATA_ESTIMATED_SALES)) continue;
-            String sales = salesBySlug.get(existing.slug());
-            if (sales == null) continue;
+            boolean needSales = !existing.metadata().containsKey(Equipment.METADATA_ESTIMATED_SALES)
+                    && salesBySlug.containsKey(existing.slug());
+            boolean needRecent = !existing.metadata().containsKey(Equipment.METADATA_RECENT_POPULARITY)
+                    && recentBySlug.containsKey(existing.slug());
+            if (!needSales && !needRecent) continue;
             Map<String, String> mergedMeta = new LinkedHashMap<>(existing.metadata());
-            mergedMeta.put(Equipment.METADATA_ESTIMATED_SALES, sales);
+            if (needSales) mergedMeta.put(Equipment.METADATA_ESTIMATED_SALES, salesBySlug.get(existing.slug()));
+            if (needRecent) mergedMeta.put(Equipment.METADATA_RECENT_POPULARITY, recentBySlug.get(existing.slug()));
             rubberRepository.save(new Rubber(
                     existing.id(),
                     existing.slug(),
@@ -181,6 +190,19 @@ public class EquipmentDataSeeder implements ApplicationRunner {
         return map;
     }
 
+    private static Map<String, String> extractRecentPopularityBySlug(JsonNode itemsNode) {
+        Map<String, String> map = new HashMap<>();
+        if (itemsNode == null || !itemsNode.isArray()) return map;
+        for (JsonNode node : itemsNode) {
+            String slug = textOrNull(node, "slug");
+            String recent = recentPopularityText(node);
+            if (slug != null && recent != null) {
+                map.put(slug.toLowerCase(), recent);
+            }
+        }
+        return map;
+    }
+
     private static String estimatedSalesText(JsonNode node) {
         if (node == null || !node.has(Equipment.METADATA_ESTIMATED_SALES)) return null;
         JsonNode salesNode = node.get(Equipment.METADATA_ESTIMATED_SALES);
@@ -191,6 +213,19 @@ public class EquipmentDataSeeder implements ApplicationRunner {
         }
         String raw = salesNode.asText("").trim();
         return raw.isEmpty() ? null : raw;
+    }
+
+    private static String recentPopularityText(JsonNode node) {
+        if (node == null || !node.has(Equipment.METADATA_RECENT_POPULARITY)) return null;
+        JsonNode popNode = node.get(Equipment.METADATA_RECENT_POPULARITY);
+        if (popNode == null || popNode.isNull()) return null;
+        if (popNode.isNumber()) {
+            double val = popNode.doubleValue();
+            if (val < 0.0 || val > 10.0) return null;
+            return String.format(Locale.ROOT, "%.1f", val);
+        }
+        Double parsed = Equipment.parseRecentPopularity(popNode.asText(""));
+        return parsed != null ? String.format(Locale.ROOT, "%.1f", parsed) : null;
     }
 
     private Map<String, JsonNode> loadEnrichedBlades() {
@@ -300,6 +335,10 @@ public class EquipmentDataSeeder implements ApplicationRunner {
             if (estimatedSales != null) {
                 metadata.put(Equipment.METADATA_ESTIMATED_SALES, estimatedSales);
             }
+            String recentPopularity = recentPopularityText(node);
+            if (recentPopularity != null) {
+                metadata.put(Equipment.METADATA_RECENT_POPULARITY, recentPopularity);
+            }
 
             BladeId id = BladeId.newId();
             Blade blade = new Blade(
@@ -402,6 +441,10 @@ public class EquipmentDataSeeder implements ApplicationRunner {
             String estimatedSales = estimatedSalesText(node);
             if (estimatedSales != null) {
                 metadata.put(Equipment.METADATA_ESTIMATED_SALES, estimatedSales);
+            }
+            String recentPopularity = recentPopularityText(node);
+            if (recentPopularity != null) {
+                metadata.put(Equipment.METADATA_RECENT_POPULARITY, recentPopularity);
             }
 
             RubberId id = RubberId.newId();

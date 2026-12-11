@@ -21,6 +21,8 @@ public interface BladeAdminUseCase {
 
     BladeDetail getDetail(BladeId id);
 
+    BladeDetail getDetailBySlug(String slug);
+
     BladeDetail save(SaveBladeCommand command);
 
     List<String> listBrands();

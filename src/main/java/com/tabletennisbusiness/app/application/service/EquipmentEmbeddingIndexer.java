@@ -216,7 +216,8 @@ public class EquipmentEmbeddingIndexer {
             eq.metadata().forEach((k, v) -> {
                 if (v != null && !v.isBlank()
                         && !k.toLowerCase().contains("url")
-                        && !Equipment.METADATA_ESTIMATED_SALES.equalsIgnoreCase(k)) {
+                        && !Equipment.METADATA_ESTIMATED_SALES.equalsIgnoreCase(k)
+                        && !Equipment.METADATA_RECENT_POPULARITY.equalsIgnoreCase(k)) {
                     sb.append(k).append(": ").append(v).append(". ");
                 }
             });

@@ -18,6 +18,8 @@ public interface RubberAdminUseCase {
 
     RubberDetail getDetail(RubberId id);
 
+    RubberDetail getDetailBySlug(String slug);
+
     RubberDetail save(SaveRubberCommand command);
 
     List<String> listBrands();

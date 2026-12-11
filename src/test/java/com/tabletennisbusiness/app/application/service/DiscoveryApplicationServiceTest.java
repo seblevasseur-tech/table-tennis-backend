@@ -247,6 +247,37 @@ class DiscoveryApplicationServiceTest {
     }
 
     @Test
+    void recentPopularityBoostsTrendingNewReleaseAboveDecliningLegacyClassic() {
+        Rubber zyre = new Rubber(
+                RubberId.newId(), "butterfly-zyre-03", "Butterfly", "Zyre 03",
+                RubberType.BACKSIDE, EquipmentCategory.OFF_PLUS, "44°",
+                new EquipmentRatings(94.0, 95.0, 80.0, null), List.of("2.5", "2.7"),
+                false, "/api/images/rubbers/zyre.jpg",
+                Map.of("estimatedSales", "460000", "recentPopularity", "9.4")
+        );
+        Rubber legacy = new Rubber(
+                RubberId.newId(), "butterfly-legacy-off", "Butterfly", "Legacy Classic",
+                RubberType.BACKSIDE, EquipmentCategory.OFF_PLUS, "44°",
+                new EquipmentRatings(94.0, 95.0, 80.0, null), List.of("2.5", "2.7"),
+                false, "/api/images/rubbers/legacy.jpg",
+                Map.of("estimatedSales", "12000000", "recentPopularity", "4.3")
+        );
+
+        DiscoveryApplicationService discovery = new DiscoveryApplicationService(
+                bladeRepo(List.of()),
+                rubberRepo(List.of(legacy, zyre)),
+                reviewRepo(Map.of())
+        );
+
+        List<EquipmentCardMatch> cards = discovery.discover(new DiscoverEquipmentCardsUseCase.DiscoverQuery(
+                "Backside OFF+ tendance Butterfly", EquipmentTargetType.RUBBER, null, null, null, null, null, Set.of(), 10
+        ));
+        assertEquals("Zyre 03", cards.get(0).equipment().name());
+        assertTrue(cards.get(0).matchInfo().matchPercentage() > cards.get(1).matchInfo().matchPercentage());
+        assertTrue(cards.get(0).matchInfo().matchedHighlights().contains("Tendance 12m"));
+    }
+
+    @Test
     void rejectsQueryWithoutExplicitExclusiveTargetType() {
         assertThrows(IllegalArgumentException.class, () -> new DiscoverEquipmentCardsUseCase.DiscoverQuery(
                 "carbone", null, null, null, null, null, null, Set.of(), 10

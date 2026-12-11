@@ -554,7 +554,8 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
         specCorpus.append(eq.brand()).append(' ').append(eq.name()).append(' ');
         if (eq.playStyleCategory() != null) specCorpus.append(eq.playStyleCategory().name()).append(' ');
         eq.metadata().forEach((k, v) -> {
-            if (!Equipment.METADATA_ESTIMATED_SALES.equalsIgnoreCase(k)) {
+            if (!Equipment.METADATA_ESTIMATED_SALES.equalsIgnoreCase(k)
+                    && !Equipment.METADATA_RECENT_POPULARITY.equalsIgnoreCase(k)) {
                 specCorpus.append(k).append(' ').append(v).append(' ');
             }
         });
@@ -840,21 +841,19 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
             highlights.add("Avis expert");
         }
 
-        // --- 8b. Estimated global sales popularity signal (log-scaled, damped if constraints violated) ---
-        Double popularityRatio = computePopularityRatio(eq);
+        // --- 8b. Combined popularity signal (cumulative estimated sales + last-12-month trend 0..10) ---
+        Double salesRatio = computeSalesRatio(eq);
+        Double recentRatio = computeRecentPopularityRatio(eq);
+        Double popularityRatio = combinePopularitySignals(salesRatio, recentRatio);
         double popularityRankBonus = 0.0;
         if (popularityRatio != null) {
-            double salesWeight = analyzed.popularityPreferred() ? 16.0 : 7.0;
+            double salesWeight = analyzed.popularityPreferred() ? 16.0 : 8.0;
             double penaltyDamping = penalty > 0.0 ? Math.max(0.15, 1.0 - (penalty / 30.0)) : 1.0;
             possible += salesWeight;
             earned += popularityRatio * salesWeight * penaltyDamping;
-            popularityRankBonus = popularityRatio * (analyzed.popularityPreferred() ? 10.0 : 5.0) * penaltyDamping;
+            popularityRankBonus = popularityRatio * (analyzed.popularityPreferred() ? 10.0 : 5.5) * penaltyDamping;
             if (penalty == 0.0) {
-                if (popularityRatio >= 0.84) {
-                    highlights.add("Best-seller");
-                } else if (popularityRatio >= 0.72) {
-                    highlights.add("Très populaire");
-                }
+                addPopularityHighlight(highlights, salesRatio, recentRatio, popularityRatio);
             }
         }
 
@@ -888,24 +887,56 @@ public class DiscoveryApplicationService implements DiscoverEquipmentCardsUseCas
         if (eq.playStyleCategory() != null) highlights.add(formatCategory(eq.playStyleCategory()));
         boolean hasExpert = reviews.stream().anyMatch(r -> r.authorType() != ReviewAuthorType.MANUFACTURER);
         if (hasExpert) { base += 7; highlights.add("Avis expert"); }
-        Double popularityRatio = computePopularityRatio(eq);
+        Double salesRatio = computeSalesRatio(eq);
+        Double recentRatio = computeRecentPopularityRatio(eq);
+        Double popularityRatio = combinePopularitySignals(salesRatio, recentRatio);
         if (popularityRatio != null) {
             base += popularityRatio * 8.0;
-            if (popularityRatio >= 0.84) {
-                highlights.add("Best-seller");
-            } else if (popularityRatio >= 0.72) {
-                highlights.add("Très populaire");
-            }
+            addPopularityHighlight(highlights, salesRatio, recentRatio, popularityRatio);
         }
         int pct = (int) Math.min(98, Math.round(base));
         return new ScoredMatch(base, new EquipmentCardMatch(eq, reviews, new MatchInfo(pct, new ArrayList<>(highlights))));
+    }
+
+    private static void addPopularityHighlight(
+            LinkedHashSet<String> highlights,
+            Double salesRatio,
+            Double recentRatio,
+            double combinedRatio
+    ) {
+        if (recentRatio != null && recentRatio >= 0.88 && (salesRatio == null || salesRatio < 0.84)) {
+            highlights.add("Tendance 12m");
+        } else if (combinedRatio >= 0.84 || (salesRatio != null && salesRatio >= 0.84)) {
+            highlights.add("Best-seller");
+        } else if (combinedRatio >= 0.72) {
+            highlights.add("Très populaire");
+        }
+    }
+
+    /**
+     * Combines cumulative estimated global sales (45%) with last-12-month popularity score (55%).
+     */
+    static Double combinePopularitySignals(Double salesRatio, Double recentRatio) {
+        if (salesRatio != null && recentRatio != null) {
+            return (0.45 * salesRatio) + (0.55 * recentRatio);
+        }
+        return recentRatio != null ? recentRatio : salesRatio;
+    }
+
+    /**
+     * Converts last-12-month popularity score (0.0 .. 10.0) into [0.0 .. 1.0].
+     */
+    static Double computeRecentPopularityRatio(Equipment eq) {
+        Double recent = eq.recentPopularity();
+        if (recent == null) return null;
+        return Math.max(0.0, Math.min(1.0, recent / 10.0));
     }
 
     /**
      * Converts cumulative estimated global sales into a normalized [0.0 .. 1.0] popularity score
      * using a logarithmic scale calibrated separately for blades (durables) and rubbers (consumables).
      */
-    static Double computePopularityRatio(Equipment eq) {
+    static Double computeSalesRatio(Equipment eq) {
         Long sales = eq.estimatedSales();
         if (sales == null || sales <= 0) return null;
         double minLog;

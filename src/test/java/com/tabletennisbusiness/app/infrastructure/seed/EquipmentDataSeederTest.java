@@ -82,14 +82,31 @@ class EquipmentDataSeederTest {
 
         long bladesWithSales = savedBlades.stream().filter(b -> b.estimatedSales() != null && b.estimatedSales() > 0).count();
         long rubbersWithSales = savedRubbers.stream().filter(r -> r.estimatedSales() != null && r.estimatedSales() > 0).count();
+        long bladesWithRecent = savedBlades.stream().filter(b -> b.recentPopularity() != null && b.recentPopularity() >= 0.0 && b.recentPopularity() <= 10.0).count();
+        long rubbersWithRecent = savedRubbers.stream().filter(r -> r.recentPopularity() != null && r.recentPopularity() >= 0.0 && r.recentPopularity() <= 10.0).count();
         assertEquals(649, bladesWithSales, "Every blade should have estimatedSales in metadata");
         assertEquals(602, rubbersWithSales, "Every rubber should have estimatedSales in metadata");
+        assertEquals(649, bladesWithRecent, "Every blade should have recentPopularity (0-10) in metadata");
+        assertEquals(602, rubbersWithRecent, "Every rubber should have recentPopularity (0-10) in metadata");
 
         Blade viscaria = savedBlades.stream()
                 .filter(b -> "butterfly-viscaria-table-tennis-blade".equals(b.slug()))
                 .findFirst()
                 .orElseThrow();
         assertTrue(viscaria.estimatedSales() >= 500_000L);
+        assertTrue(viscaria.recentPopularity() >= 9.0);
+
+        Rubber zyre03 = savedRubbers.stream()
+                .filter(r -> "butterfly-zyre-03-table-tennis-rubber".equals(r.slug()))
+                .findFirst()
+                .orElseThrow();
+        Rubber sriver = savedRubbers.stream()
+                .filter(r -> "butterfly-sriver".equals(r.slug()))
+                .findFirst()
+                .orElseThrow();
+        assertTrue(zyre03.recentPopularity() >= 9.0, "Butterfly Zyre 03 should have very high recent popularity");
+        assertTrue(zyre03.recentPopularity() > sriver.recentPopularity() + 3.0,
+                "Zyre 03 should be much higher than legacy Sriver on last-12-month popularity");
     }
 
     @Test
@@ -149,10 +166,15 @@ class EquipmentDataSeederTest {
         Rubber updatedRubber = rubberStore.get(existingRubber.id());
         assertNotNull(updatedBlade.estimatedSales());
         assertTrue(updatedBlade.estimatedSales() >= 500_000L);
+        assertNotNull(updatedBlade.recentPopularity());
+        assertTrue(updatedBlade.recentPopularity() >= 9.0);
         assertEquals("Arylate Carbon", updatedBlade.metadata().get("material"));
         assertTrue(updatedBlade.metadata().containsKey(Equipment.METADATA_ESTIMATED_SALES));
+        assertTrue(updatedBlade.metadata().containsKey(Equipment.METADATA_RECENT_POPULARITY));
         assertNotNull(updatedRubber.estimatedSales());
         assertTrue(updatedRubber.estimatedSales() >= 1_000_000L);
+        assertNotNull(updatedRubber.recentPopularity());
+        assertTrue(updatedRubber.recentPopularity() >= 9.0);
         assertEquals("Japan", updatedRubber.metadata().get("origin"));
     }
 }
