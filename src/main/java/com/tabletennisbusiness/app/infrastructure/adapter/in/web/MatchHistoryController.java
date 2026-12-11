@@ -1,8 +1,10 @@
 package com.tabletennisbusiness.app.infrastructure.adapter.in.web;
 
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentTargetType;
+import com.tabletennisbusiness.app.domain.model.ply.PlyMaterial;
 import com.tabletennisbusiness.app.domain.model.user.UserAccount;
 import com.tabletennisbusiness.app.domain.port.in.MatchHistoryUseCase;
+import com.tabletennisbusiness.app.domain.port.out.PlyMaterialRepository;
 import com.tabletennisbusiness.app.infrastructure.adapter.in.web.EquipmentWebDtos.EquipmentCardMatchResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
@@ -25,10 +27,16 @@ public class MatchHistoryController {
 
     private final MatchHistoryUseCase matchHistoryUseCase;
     private final AuthRequestContext authContext;
+    private final PlyMaterialRepository plyMaterialRepository;
 
-    public MatchHistoryController(MatchHistoryUseCase matchHistoryUseCase, AuthRequestContext authContext) {
+    public MatchHistoryController(
+            MatchHistoryUseCase matchHistoryUseCase,
+            AuthRequestContext authContext,
+            PlyMaterialRepository plyMaterialRepository
+    ) {
         this.matchHistoryUseCase = matchHistoryUseCase;
         this.authContext = authContext;
+        this.plyMaterialRepository = plyMaterialRepository;
     }
 
     public record SaveMatchRequest(
@@ -45,12 +53,12 @@ public class MatchHistoryController {
             Instant savedAt,
             EquipmentCardMatchResponse card
     ) {
-        static SavedMatchResponse from(MatchHistoryUseCase.SavedMatchView view) {
+        static SavedMatchResponse from(MatchHistoryUseCase.SavedMatchView view, List<PlyMaterial> plyCatalog) {
             return new SavedMatchResponse(
                     view.id(),
                     view.searchQuery(),
                     view.savedAt(),
-                    EquipmentCardMatchResponse.from(view.card())
+                    EquipmentCardMatchResponse.from(view.card(), plyCatalog)
             );
         }
     }
@@ -58,8 +66,9 @@ public class MatchHistoryController {
     @GetMapping
     public List<SavedMatchResponse> listMine(HttpServletRequest request) {
         UserAccount user = authContext.requireAuthenticated(request);
+        List<PlyMaterial> plyCatalog = plyMaterialRepository.findAll();
         return matchHistoryUseCase.listUserMatches(user.id()).stream()
-                .map(SavedMatchResponse::from)
+                .map(v -> SavedMatchResponse.from(v, plyCatalog))
                 .toList();
     }
 
@@ -77,7 +86,7 @@ public class MatchHistoryController {
                         body.matchedHighlights()
                 )
         );
-        return SavedMatchResponse.from(view);
+        return SavedMatchResponse.from(view, plyMaterialRepository.findAll());
     }
 
     @DeleteMapping("/{id}")

@@ -3,8 +3,10 @@ package com.tabletennisbusiness.app.infrastructure.adapter.in.web;
 import com.tabletennisbusiness.app.domain.model.blade.BladeConstruction;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentCategory;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentTargetType;
+import com.tabletennisbusiness.app.domain.model.ply.PlyMaterial;
 import com.tabletennisbusiness.app.domain.model.rubber.RubberType;
 import com.tabletennisbusiness.app.domain.port.in.DiscoverEquipmentCardsUseCase;
+import com.tabletennisbusiness.app.domain.port.out.PlyMaterialRepository;
 import com.tabletennisbusiness.app.infrastructure.adapter.in.web.EquipmentWebDtos.EquipmentCardMatchResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,9 +22,14 @@ import java.util.UUID;
 public class DiscoveryController {
 
     private final DiscoverEquipmentCardsUseCase discoverUseCase;
+    private final PlyMaterialRepository plyMaterialRepository;
 
-    public DiscoveryController(DiscoverEquipmentCardsUseCase discoverUseCase) {
+    public DiscoveryController(
+            DiscoverEquipmentCardsUseCase discoverUseCase,
+            PlyMaterialRepository plyMaterialRepository
+    ) {
         this.discoverUseCase = discoverUseCase;
+        this.plyMaterialRepository = plyMaterialRepository;
     }
 
     @GetMapping
@@ -37,6 +44,8 @@ public class DiscoveryController {
             @RequestParam(required = false) Set<UUID> excludeIds,
             @RequestParam(defaultValue = "20") int limit
     ) {
+        List<PlyMaterial> plyCatalog = targetType == EquipmentTargetType.BLADE
+                ? plyMaterialRepository.findAll() : List.of();
         return discoverUseCase.discover(new DiscoverEquipmentCardsUseCase.DiscoverQuery(
                         query,
                         targetType,
@@ -49,7 +58,7 @@ public class DiscoveryController {
                         limit
                 ))
                 .stream()
-                .map(EquipmentCardMatchResponse::from)
+                .map(card -> EquipmentCardMatchResponse.from(card, plyCatalog))
                 .toList();
     }
 }

@@ -1,5 +1,6 @@
 package com.tabletennisbusiness.app.infrastructure.adapter.in.web;
 
+import com.tabletennisbusiness.app.application.service.PlyMaterialResolver;
 import com.tabletennisbusiness.app.domain.model.blade.Blade;
 import com.tabletennisbusiness.app.domain.model.blade.BladeComposition;
 import com.tabletennisbusiness.app.domain.model.blade.BladeConstruction;
@@ -7,6 +8,7 @@ import com.tabletennisbusiness.app.domain.model.discovery.EquipmentCardMatch;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentCategory;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentRatings;
 import com.tabletennisbusiness.app.domain.model.equipment.EquipmentTargetType;
+import com.tabletennisbusiness.app.domain.model.ply.PlyMaterial;
 import com.tabletennisbusiness.app.domain.model.review.ExpertReview;
 import com.tabletennisbusiness.app.domain.model.review.ReviewAuthorType;
 import com.tabletennisbusiness.app.domain.model.rubber.Rubber;
@@ -39,10 +41,21 @@ public final class EquipmentWebDtos {
             BladeConstruction construction,
             Integer plyCount,
             List<String> plies,
+            List<String> detectedPlies,
             String pliesSummary
     ) {
         public static BladeCompositionDto from(BladeComposition c) {
-            return new BladeCompositionDto(c.construction(), c.plyCount(), c.plies(), c.pliesSummary());
+            return from(c, List.of());
+        }
+
+        public static BladeCompositionDto from(BladeComposition c, List<String> detectedPlies) {
+            return new BladeCompositionDto(
+                    c.construction(),
+                    c.plyCount(),
+                    c.plies(),
+                    detectedPlies == null ? List.of() : List.copyOf(detectedPlies),
+                    c.pliesSummary()
+            );
         }
 
         public BladeComposition toDomain() {
@@ -135,7 +148,12 @@ public final class EquipmentWebDtos {
             List<ReviewDto> reviews
     ) {
         public static BladeDetailResponse from(BladeAdminUseCase.BladeDetail detail) {
+            return from(detail, List.of());
+        }
+
+        public static BladeDetailResponse from(BladeAdminUseCase.BladeDetail detail, List<PlyMaterial> plyCatalog) {
             Blade b = detail.blade();
+            List<String> detected = resolvePlyNames(b, detail.reviews(), plyCatalog);
             return new BladeDetailResponse(
                     b.id().value(),
                     b.slug(),
@@ -143,7 +161,7 @@ public final class EquipmentWebDtos {
                     b.name(),
                     b.gripCategory(),
                     b.playStyleCategory(),
-                    BladeCompositionDto.from(b.composition()),
+                    BladeCompositionDto.from(b.composition(), detected),
                     RatingsDto.from(b.ratings()),
                     b.weightGrams(),
                     b.thicknessMm(),
@@ -152,6 +170,18 @@ public final class EquipmentWebDtos {
                     b.metadata(),
                     detail.reviews().stream().map(ReviewDto::from).toList()
             );
+        }
+
+        private static List<String> resolvePlyNames(Blade b, List<ExpertReview> reviews, List<PlyMaterial> plyCatalog) {
+            if (!b.composition().plies().isEmpty() || plyCatalog == null || plyCatalog.isEmpty()) {
+                return List.of();
+            }
+            PlyMaterialResolver.ResolvedBladePlies resolved = PlyMaterialResolver.resolveForBlade(b, reviews, plyCatalog);
+            if (resolved.isEmpty()) return List.of();
+            java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<>();
+            resolved.outerPlies().forEach(m -> names.add(m.name()));
+            resolved.allPlies().forEach(m -> names.add(m.name()));
+            return List.copyOf(names);
         }
     }
 
@@ -299,13 +329,19 @@ public final class EquipmentWebDtos {
             MatchInfoResponse matchInfo
     ) {
         public static EquipmentCardMatchResponse from(EquipmentCardMatch match) {
+            return from(match, List.of());
+        }
+
+        public static EquipmentCardMatchResponse from(EquipmentCardMatch match, List<PlyMaterial> plyCatalog) {
             List<ReviewDto> reviewDtos = match.reviews().stream().map(ReviewDto::from).toList();
             MatchInfoResponse info = new MatchInfoResponse(
                     match.matchInfo().matchPercentage(),
                     match.matchInfo().matchedHighlights()
             );
             if (match.equipment() instanceof Blade b) {
-                BladeDetailResponse bladeDto = BladeDetailResponse.from(new BladeAdminUseCase.BladeDetail(b, match.reviews()));
+                BladeDetailResponse bladeDto = BladeDetailResponse.from(
+                        new BladeAdminUseCase.BladeDetail(b, match.reviews()), plyCatalog
+                );
                 return new EquipmentCardMatchResponse(EquipmentTargetType.BLADE, bladeDto, null, reviewDtos, info);
             } else if (match.equipment() instanceof Rubber r) {
                 RubberDetailResponse rubberDto = RubberDetailResponse.from(new RubberAdminUseCase.RubberDetail(r, match.reviews()));
