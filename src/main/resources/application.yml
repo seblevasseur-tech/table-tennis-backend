@@ -24,3 +24,7 @@ storage:
     secret-key: ${STORAGE_S3_SECRET_KEY:${SECRET_ACCESS_KEY:}}
     region: ${STORAGE_S3_REGION:${REGION:auto}}
     path-style-access: ${STORAGE_S3_PATH_STYLE:false}
+
+app:
+  auth:
+    jwt-secret: ${APP_JWT_SECRET:pingmatch-dev-jwt-secret-key-please-override-in-prod-64chars!}

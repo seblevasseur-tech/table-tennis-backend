@@ -19,7 +19,11 @@ public class TableTennisApplication {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**")
-                        .allowedOrigins("https://table-tennis-frontend-production.up.railway.app")
+                        .allowedOrigins(
+                                "https://table-tennis-frontend-production.up.railway.app",
+                                "http://localhost:4200",
+                                "http://127.0.0.1:4200"
+                        )
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*")
                         .allowCredentials(true)
