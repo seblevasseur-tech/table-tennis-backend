@@ -72,13 +72,6 @@ public class ProPlayerDataSeeder implements ApplicationRunner {
                 return;
             }
 
-            if (proPlayerRepository.count() > 0) {
-                int synced = syncExistingPlayersFromJson(playersNode);
-                log.info("Pro player seed synced WTT rankings/genders/portraits on {} existing players (total: {}).",
-                        synced, proPlayerRepository.count());
-                return;
-            }
-
             Map<String, Blade> bladesBySlug = new HashMap<>();
             for (Blade b : bladeRepository.findAll()) {
                 bladesBySlug.put(b.slug(), b);
@@ -86,6 +79,13 @@ public class ProPlayerDataSeeder implements ApplicationRunner {
             Map<String, Rubber> rubbersBySlug = new HashMap<>();
             for (Rubber r : rubberRepository.findAll()) {
                 rubbersBySlug.put(r.slug(), r);
+            }
+
+            if (proPlayerRepository.count() > 0) {
+                int synced = syncExistingPlayersFromJson(playersNode, bladesBySlug, rubbersBySlug);
+                log.info("Pro player seed synced WTT rankings/equipment/tags/portraits on {} existing players (total: {}).",
+                        synced, proPlayerRepository.count());
+                return;
             }
 
             List<ProPlayer> toSave = new ArrayList<>();
@@ -143,7 +143,11 @@ public class ProPlayerDataSeeder implements ApplicationRunner {
         }
     }
 
-    private int syncExistingPlayersFromJson(JsonNode playersNode) {
+    private int syncExistingPlayersFromJson(
+            JsonNode playersNode,
+            Map<String, Blade> bladesBySlug,
+            Map<String, Rubber> rubbersBySlug
+    ) {
         Map<String, JsonNode> jsonBySlug = new HashMap<>();
         for (JsonNode node : playersNode) {
             String slug = textOrNull(node, "slug");
@@ -160,11 +164,27 @@ public class ProPlayerDataSeeder implements ApplicationRunner {
             Integer newBest = intOrNull(node, "bestWorldRanking");
             String imageFile = textOrNull(node, "imageFile");
             String newImagePath = imageFile != null ? "/api/images/players/" + imageFile : existing.imagePath();
+            ProPlayingStyle newStyle = ProPlayingStyle.fromStringOrNull(textOrNull(node, "playingStyle"));
+            List<String> newTags = readStringList(node.get("playStyleTags"));
+
+            JsonNode racket = node.path("racket");
+            ProEquipmentLink newBlade = buildBladeLink(racket.path("blade"), bladesBySlug);
+            ProEquipmentLink newFh = buildRubberLink(racket.path("forehandRubber"), rubbersBySlug);
+            ProEquipmentLink newBh = buildRubberLink(racket.path("backhandRubber"), rubbersBySlug);
+            String newConfidence = textOrNull(node.path("verification"), "confidence");
+            String newSummary = textOrNull(node.path("metadata"), "tacticalSummary");
 
             boolean changed = !java.util.Objects.equals(existing.gender(), newGender)
                     || !java.util.Objects.equals(existing.worldRanking(), newRank)
                     || !java.util.Objects.equals(existing.bestWorldRanking(), newBest)
-                    || !java.util.Objects.equals(existing.imagePath(), newImagePath);
+                    || !java.util.Objects.equals(existing.imagePath(), newImagePath)
+                    || !java.util.Objects.equals(existing.playingStyle(), newStyle)
+                    || !java.util.Objects.equals(existing.playStyleTags(), newTags)
+                    || !java.util.Objects.equals(existing.blade(), newBlade)
+                    || !java.util.Objects.equals(existing.forehandRubber(), newFh)
+                    || !java.util.Objects.equals(existing.backhandRubber(), newBh)
+                    || !java.util.Objects.equals(existing.verificationConfidence(), newConfidence)
+                    || !java.util.Objects.equals(existing.tacticalSummary(), newSummary);
             if (!changed) continue;
 
             updated.add(new ProPlayer(
@@ -176,18 +196,18 @@ public class ProPlayerDataSeeder implements ApplicationRunner {
                     existing.birthYear(),
                     existing.dominantHand(),
                     existing.grip(),
-                    existing.playingStyle(),
-                    existing.playStyleTags(),
+                    newStyle,
+                    newTags,
                     newRank,
                     newBest,
                     newImagePath,
-                    existing.blade(),
-                    existing.forehandRubber(),
-                    existing.backhandRubber(),
-                    existing.verificationConfidence(),
+                    newBlade,
+                    newFh,
+                    newBh,
+                    newConfidence,
                     existing.sourceCount(),
                     existing.sources(),
-                    existing.tacticalSummary()
+                    newSummary
             ));
         }
 

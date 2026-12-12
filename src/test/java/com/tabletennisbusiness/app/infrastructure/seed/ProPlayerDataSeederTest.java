@@ -44,12 +44,19 @@ class ProPlayerDataSeederTest {
                 new EquipmentRatings(90.0, null, 75.0, null), 88, new BigDecimal("5.8"),
                 List.of("Flared"), "/api/images/blades/viscaria.jpg", Map.of()
         );
-        Rubber hybridK3 = new Rubber(
-                RubberId.newId(), "tibhar-hybrid-k3-table-tennis-rubber", "Tibhar", "Tibhar Hybrid K3",
+        Rubber hybridK3Pro = new Rubber(
+                RubberId.newId(), "tibhar-hybrid-k3-pro", "Tibhar", "Tibhar Hybrid K3 Pro",
                 RubberType.BACKSIDE, EquipmentCategory.OFF,
-                "53°", new EquipmentRatings(92.0, 95.0, 82.0, null), List.of("2.0", "MAX"), true,
-                "/api/images/rubbers/hybrid-k3.jpg", Map.of()
+                "55°", new EquipmentRatings(94.0, 96.0, 80.0, null), List.of("2.0", "MAX"), true,
+                "/api/images/rubbers/hybrid-k3-pro.jpg", Map.of()
         );
+        Rubber abs3Pro = new Rubber(
+                RubberId.newId(), "dr-neubauer-rubber-a-b-s-3-pro", "Dr. Neubauer", "Dr. Neubauer Rubber A-B-S 3 Pro",
+                RubberType.ANTI_SPIN, EquipmentCategory.DEF,
+                null, new EquipmentRatings(40.0, 10.0, 92.0, null), List.of("1.3", "1.7"), false,
+                "/api/images/rubbers/dr-neubauer-rubber-a-b-s-3-pro.jpg", Map.of()
+        );
+        List<Rubber> stubRubbers = List.of(hybridK3Pro, abs3Pro);
 
         List<ProPlayer> stored = new ArrayList<>();
         ProPlayerRepository playerRepo = new ProPlayerRepository() {
@@ -77,13 +84,13 @@ class ProPlayerDataSeederTest {
 
         RubberRepository rubberRepo = new RubberRepository() {
             @Override public Rubber save(Rubber r) { return r; }
-            @Override public Optional<Rubber> findById(RubberId id) { return id.equals(hybridK3.id()) ? Optional.of(hybridK3) : Optional.empty(); }
-            @Override public Optional<Rubber> findBySlug(String slug) { return slug.equals(hybridK3.slug()) ? Optional.of(hybridK3) : Optional.empty(); }
+            @Override public Optional<Rubber> findById(RubberId id) { return stubRubbers.stream().filter(r -> r.id().equals(id)).findFirst(); }
+            @Override public Optional<Rubber> findBySlug(String slug) { return stubRubbers.stream().filter(r -> r.slug().equals(slug)).findFirst(); }
             @Override public boolean existsBySlugAndIdNot(String s, RubberId id) { return false; }
             @Override public PageResult<Rubber> search(String q, String b, RubberType t, EquipmentCategory c, int p, int s) { return new PageResult<>(List.of(), 0, 20, 0, 0); }
-            @Override public List<Rubber> findAll() { return List.of(hybridK3); }
-            @Override public List<String> findDistinctBrands() { return List.of("Tibhar"); }
-            @Override public long count() { return 1; }
+            @Override public List<Rubber> findAll() { return stubRubbers; }
+            @Override public List<String> findDistinctBrands() { return List.of("Tibhar", "Dr. Neubauer"); }
+            @Override public long count() { return stubRubbers.size(); }
         };
 
         ProPlayerDataSeeder seeder = new ProPlayerDataSeeder(playerRepo, bladeRepo, rubberRepo, new ObjectMapper());
@@ -95,9 +102,17 @@ class ProPlayerDataSeederTest {
         ProPlayerQueryUseCase.ProPlayerDetail felix = service.getBySlug("felix-lebrun");
         assertEquals("Felix Lebrun", felix.player().name());
         assertEquals(ProGrip.PENHOLD, felix.player().grip());
+        assertEquals(2, felix.player().bestWorldRanking());
         assertNotNull(felix.player().imagePath());
         assertTrue(felix.player().imagePath().startsWith("/api/images/players/"));
         assertNotNull(felix.linkedForehandRubber());
-        assertEquals("tibhar-hybrid-k3-table-tennis-rubber", felix.linkedForehandRubber().slug());
+        assertEquals("tibhar-hybrid-k3-pro", felix.linkedForehandRubber().slug());
+
+        ProPlayerQueryUseCase.ProPlayerDetail sabine = service.getBySlug("sabine-winter");
+        assertEquals(11, sabine.player().worldRanking());
+        assertEquals(8, sabine.player().bestWorldRanking());
+        assertNotNull(sabine.linkedBackhandRubber());
+        assertEquals("dr-neubauer-rubber-a-b-s-3-pro", sabine.linkedBackhandRubber().slug());
+        assertTrue(sabine.player().playStyleTags().contains("Antitop revers (Glanti)"));
     }
 }
