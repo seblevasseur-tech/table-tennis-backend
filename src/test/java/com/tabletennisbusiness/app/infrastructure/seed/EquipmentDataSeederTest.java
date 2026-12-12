@@ -74,9 +74,9 @@ class EquipmentDataSeederTest {
         EquipmentDataSeeder seeder = new EquipmentDataSeeder(bladeRepo, rubberRepo, reviewRepo, new ObjectMapper());
         seeder.run(new DefaultApplicationArguments());
 
-        assertEquals(649, savedBlades.size(), "All 649 blades should seed cleanly");
-        assertEquals(602, savedRubbers.size(), "All 602 rubbers should seed cleanly");
-        assertTrue(savedReviews.size() >= 1200, "Manufacturer reviews should be generated");
+        assertEquals(708, savedBlades.size(), "All 708 blades should seed cleanly");
+        assertEquals(636, savedRubbers.size(), "All 636 rubbers should seed cleanly");
+        assertTrue(savedReviews.size() >= 1300, "Manufacturer reviews should be generated");
         long withWeight = savedBlades.stream().filter(b -> b.weightGrams() != null).count();
         assertTrue(withWeight >= 350, "Blades should include weight specs from equipment.json");
 
@@ -84,10 +84,15 @@ class EquipmentDataSeederTest {
         long rubbersWithSales = savedRubbers.stream().filter(r -> r.estimatedSales() != null && r.estimatedSales() > 0).count();
         long bladesWithRecent = savedBlades.stream().filter(b -> b.recentPopularity() != null && b.recentPopularity() >= 0.0 && b.recentPopularity() <= 10.0).count();
         long rubbersWithRecent = savedRubbers.stream().filter(r -> r.recentPopularity() != null && r.recentPopularity() >= 0.0 && r.recentPopularity() <= 10.0).count();
-        assertEquals(649, bladesWithSales, "Every blade should have estimatedSales in metadata");
-        assertEquals(602, rubbersWithSales, "Every rubber should have estimatedSales in metadata");
-        assertEquals(649, bladesWithRecent, "Every blade should have recentPopularity (0-10) in metadata");
-        assertEquals(602, rubbersWithRecent, "Every rubber should have recentPopularity (0-10) in metadata");
+        assertEquals(708, bladesWithSales, "Every blade should have estimatedSales in metadata");
+        assertEquals(636, rubbersWithSales, "Every rubber should have estimatedSales in metadata");
+        assertEquals(708, bladesWithRecent, "Every blade should have recentPopularity (0-10) in metadata");
+        assertEquals(636, rubbersWithRecent, "Every rubber should have recentPopularity (0-10) in metadata");
+
+        assertTrue(savedBlades.stream().anyMatch(b -> "andro-novacell-off-s".equals(b.slug())),
+                "Newly enriched Andro Novacell OFF/S blade should be seeded");
+        assertTrue(savedRubbers.stream().anyMatch(r -> "donic-blue-star-a1".equals(r.slug())),
+                "Newly enriched Donic Blue Star A1 rubber should be seeded");
 
         Blade viscaria = savedBlades.stream()
                 .filter(b -> "butterfly-viscaria-table-tennis-blade".equals(b.slug()))
@@ -160,8 +165,8 @@ class EquipmentDataSeederTest {
         EquipmentDataSeeder seeder = new EquipmentDataSeeder(bladeRepo, rubberRepo, reviewRepo, new ObjectMapper());
         seeder.run(new DefaultApplicationArguments());
 
-        assertEquals(1, bladeStore.size());
-        assertEquals(1, rubberStore.size());
+        assertEquals(708, bladeStore.size(), "Existing blade preserved + all missing blades seeded idempotently");
+        assertEquals(636, rubberStore.size(), "Existing rubber preserved + all missing rubbers seeded idempotently");
         Blade updatedBlade = bladeStore.get(existingBlade.id());
         Rubber updatedRubber = rubberStore.get(existingRubber.id());
         assertNotNull(updatedBlade.estimatedSales());
@@ -176,5 +181,11 @@ class EquipmentDataSeederTest {
         assertNotNull(updatedRubber.recentPopularity());
         assertTrue(updatedRubber.recentPopularity() >= 9.0);
         assertEquals("Japan", updatedRubber.metadata().get("origin"));
+        assertEquals(1, bladeStore.values().stream()
+                .filter(b -> "butterfly-viscaria-table-tennis-blade".equals(b.slug())).count(),
+                "Existing Viscaria slug must not be duplicated");
+        assertEquals(1, rubberStore.values().stream()
+                .filter(r -> "butterfly-dignics-05".equals(r.slug())).count(),
+                "Existing Dignics 05 slug must not be duplicated");
     }
 }

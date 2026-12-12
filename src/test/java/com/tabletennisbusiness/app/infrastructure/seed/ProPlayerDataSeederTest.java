@@ -44,6 +44,14 @@ class ProPlayerDataSeederTest {
                 new EquipmentRatings(90.0, null, 75.0, null), 88, new BigDecimal("5.8"),
                 List.of("Flared"), "/api/images/blades/viscaria.jpg", Map.of()
         );
+        Blade novacell = new Blade(
+                BladeId.newId(), "andro-novacell-off-s", "Andro", "Andro Novacell OFF/S",
+                "Shakehand", EquipmentCategory.OFF_PLUS,
+                new BladeComposition(BladeConstruction.ALL_WOOD, 5, List.of(), "5"),
+                EquipmentRatings.empty(), null, null,
+                List.of("Flared", "Straight"), "/api/images/blades/andro-novacell-off-s.jpg", Map.of()
+        );
+        List<Blade> stubBlades = List.of(viscaria, novacell);
         Rubber hybridK3Pro = new Rubber(
                 RubberId.newId(), "tibhar-hybrid-k3-pro", "Tibhar", "Tibhar Hybrid K3 Pro",
                 RubberType.BACKSIDE, EquipmentCategory.OFF,
@@ -51,10 +59,10 @@ class ProPlayerDataSeederTest {
                 "/api/images/rubbers/hybrid-k3-pro.jpg", Map.of()
         );
         Rubber abs3Pro = new Rubber(
-                RubberId.newId(), "dr-neubauer-rubber-a-b-s-3-pro", "Dr. Neubauer", "Dr. Neubauer Rubber A-B-S 3 Pro",
+                RubberId.newId(), "dr-neubauer-abs-3-pro-anti-spin-rubber", "Dr. Neubauer", "Dr. Neubauer ABS 3 Pro - Anti Spin - Table Tennis Rubber",
                 RubberType.ANTI_SPIN, EquipmentCategory.DEF,
                 null, new EquipmentRatings(40.0, 10.0, 92.0, null), List.of("1.3", "1.7"), false,
-                "/api/images/rubbers/dr-neubauer-rubber-a-b-s-3-pro.jpg", Map.of()
+                "/api/images/rubbers/dr-neubauer-abs-3-pro-anti-spin-rubber.jpg", Map.of()
         );
         List<Rubber> stubRubbers = List.of(hybridK3Pro, abs3Pro);
 
@@ -73,13 +81,13 @@ class ProPlayerDataSeederTest {
 
         BladeRepository bladeRepo = new BladeRepository() {
             @Override public Blade save(Blade b) { return b; }
-            @Override public Optional<Blade> findById(BladeId id) { return id.equals(viscaria.id()) ? Optional.of(viscaria) : Optional.empty(); }
-            @Override public Optional<Blade> findBySlug(String slug) { return slug.equals(viscaria.slug()) ? Optional.of(viscaria) : Optional.empty(); }
+            @Override public Optional<Blade> findById(BladeId id) { return stubBlades.stream().filter(b -> b.id().equals(id)).findFirst(); }
+            @Override public Optional<Blade> findBySlug(String slug) { return stubBlades.stream().filter(b -> b.slug().equals(slug)).findFirst(); }
             @Override public boolean existsBySlugAndIdNot(String s, BladeId id) { return false; }
             @Override public PageResult<Blade> search(String q, String b, EquipmentCategory c, BladeConstruction co, Integer w, int p, int s) { return new PageResult<>(List.of(), 0, 20, 0, 0); }
-            @Override public List<Blade> findAll() { return List.of(viscaria); }
-            @Override public List<String> findDistinctBrands() { return List.of("Butterfly"); }
-            @Override public long count() { return 1; }
+            @Override public List<Blade> findAll() { return stubBlades; }
+            @Override public List<String> findDistinctBrands() { return List.of("Butterfly", "Andro"); }
+            @Override public long count() { return stubBlades.size(); }
         };
 
         RubberRepository rubberRepo = new RubberRepository() {
@@ -111,8 +119,10 @@ class ProPlayerDataSeederTest {
         ProPlayerQueryUseCase.ProPlayerDetail sabine = service.getBySlug("sabine-winter");
         assertEquals(11, sabine.player().worldRanking());
         assertEquals(8, sabine.player().bestWorldRanking());
+        assertNotNull(sabine.linkedBlade());
+        assertEquals("andro-novacell-off-s", sabine.linkedBlade().slug());
         assertNotNull(sabine.linkedBackhandRubber());
-        assertEquals("dr-neubauer-rubber-a-b-s-3-pro", sabine.linkedBackhandRubber().slug());
+        assertEquals("dr-neubauer-abs-3-pro-anti-spin-rubber", sabine.linkedBackhandRubber().slug());
         assertTrue(sabine.player().playStyleTags().contains("Antitop revers (Glanti)"));
     }
 }

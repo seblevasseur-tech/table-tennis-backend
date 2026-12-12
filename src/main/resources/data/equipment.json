@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T14:00:17.329Z",
+  "generatedAt": "2026-12-12T10:39:40.815Z",
   "sources": {
     "blades": "https://www.tabletennisstore.us/collections/blades",
     "rubbers": "https://www.tabletennisstore.us/collections/rubbers"
   },
   "summary": {
-    "totalCount": 1251,
-    "bladeCount": 649,
-    "rubberCount": 602,
+    "totalCount": 1344,
+    "bladeCount": 708,
+    "rubberCount": 636,
     "brandCount": 30,
     "bladeCategories": {
       "Shakehand": 502,
@@ -18877,6 +18877,1370 @@
       "originalImageUrl": "https://cdn.shopify.com/s/files/1/0718/0805/7645/files/yasaka-resonate-go-offensive-table-tennis-blade-flared-handle.jpg?v=1774196133",
       "estimatedSales": 48000,
       "recentPopularity": 6.3
+    },
+    {
+      "slug": "dhs-hurricane-long-5",
+      "name": "DHS Hurricane Long 5",
+      "brand": "DHS",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "strategy": "Off+",
+        "thickness": "5.9 mm",
+        "weight": "97",
+        "plies": "5+2",
+        "class": "Off+"
+      },
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Class: Off+",
+        "Plies: 5+2",
+        "Weight: 97",
+        "Thickness: 5.9 mm",
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "dhs-hurricane-long-5.jpg",
+      "imagePath": "/assets/blades/dhs-hurricane-long-5.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/935",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/935_1_450.jpg",
+      "estimatedSales": 250000,
+      "recentPopularity": 9.2
+    },
+    {
+      "slug": "dhs-w968",
+      "name": "DHS W968",
+      "brand": "DHS",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "DHS W968 — professional table tennis blade used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "dhs-w968.jpg",
+      "imagePath": "/assets/blades/dhs-w968.jpg",
+      "sourceUrl": "https://tabletennis.guide/goods/blade/dhs-w968",
+      "originalImageUrl": "https://tabletennis.guide/static/images/goods/small/th_blade-dhs-w968.jpg",
+      "estimatedSales": 165000,
+      "recentPopularity": 8.7
+    },
+    {
+      "slug": "stiga-rosewood-nct-v",
+      "name": "Stiga Rosewood NCT V",
+      "brand": "Stiga",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "OFF",
+        "plies": "5"
+      },
+      "description": "- Offensive 5-ply blade for the modern attacking game - Ideal for the offensive player who demands speed combined with control - Exceptional balance of speed, weight, control and trajectory - Beautiful hand selected Rosewood veneers of the highest quality",
+      "highlights": [
+        "Class: OFF",
+        "Plies: 5"
+      ],
+      "imageFile": "stiga-rosewood-nct-v.jpg",
+      "imagePath": "/assets/blades/stiga-rosewood-nct-v.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/stiga-rosewood-nct-v.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/1/0/1097_xx_cc7_nct_1b.jpg",
+      "estimatedSales": 140000,
+      "recentPopularity": 7.7
+    },
+    {
+      "slug": "stiga-ebenholz-nct-v",
+      "name": "Stiga Ebenholz NCT V",
+      "brand": "Stiga",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "OFF",
+        "plies": "5"
+      },
+      "description": "- Offensive 5-ply blade for the modern attacking game - A well-balanced state of the art blade, suitable for all playing strategies - Beautiful hand selected Ebenholz veneers of the highest quality - Used by Guo Yue",
+      "highlights": [
+        "Class: OFF",
+        "Plies: 5",
+        "- Offensive 5-ply blade for the modern attacking game - A well-balanced state of the art blade, suitable for all playing strategies - Beautiful hand selected Ebenholz veneers of the highest quality - Used by Guo Yue"
+      ],
+      "imageFile": "stiga-ebenholz-nct-v.jpg",
+      "imagePath": "/assets/blades/stiga-ebenholz-nct-v.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/stiga-ebenholz-nct-v.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/1/0/1079_xx_ebenholz_nct_v_master_3.jpg",
+      "estimatedSales": 140000,
+      "recentPopularity": 7.7
+    },
+    {
+      "slug": "butterfly-joo-sae-hyuk",
+      "name": "Butterfly Joo Sae-hyuk",
+      "brand": "Butterfly",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Spin and Speed are excellent.",
+      "highlights": [
+        "Community performance summary: Spin and Speed are excellent."
+      ],
+      "imageFile": "butterfly-joo-sae-hyuk.jpg",
+      "imagePath": "/assets/blades/butterfly-joo-sae-hyuk.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/37",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/37_1_450.jpg",
+      "estimatedSales": 240000,
+      "recentPopularity": 9.2
+    },
+    {
+      "slug": "butterfly-mizutani-jun",
+      "name": "Butterfly Mizutani Jun",
+      "brand": "Butterfly",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "butterfly-mizutani-jun.jpg",
+      "imagePath": "/assets/blades/butterfly-mizutani-jun.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/8",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/8_1_450.jpg",
+      "estimatedSales": 165000,
+      "recentPopularity": 8.7
+    },
+    {
+      "slug": "tibhar-nuytinck",
+      "name": "Tibhar Nuytinck",
+      "brand": "Tibhar",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "tibhar-nuytinck.jpg",
+      "imagePath": "/assets/blades/tibhar-nuytinck.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/1151",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/1151_1_450.jpg",
+      "estimatedSales": 90000,
+      "recentPopularity": 6.7
+    },
+    {
+      "slug": "joola-rosskopf-emotion",
+      "name": "JOOLA Rosskopf Emotion",
+      "brand": "JOOLA",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Control and Speed are excellent.",
+      "highlights": [
+        "Community performance summary: Control and Speed are excellent."
+      ],
+      "imageFile": "joola-rosskopf-emotion.jpg",
+      "imagePath": "/assets/blades/joola-rosskopf-emotion.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/330",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/330_1_450.jpg",
+      "estimatedSales": 65000,
+      "recentPopularity": 6.2
+    },
+    {
+      "slug": "nittaku-goriki-super-cut",
+      "name": "Nittaku Goriki Super Cut",
+      "brand": "Nittaku",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Control and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Control and Spin are excellent."
+      ],
+      "imageFile": "nittaku-goriki-super-cut.jpg",
+      "imagePath": "/assets/blades/nittaku-goriki-super-cut.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/551",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/551_1_450.jpg",
+      "estimatedSales": 115000,
+      "recentPopularity": 7.7
+    },
+    {
+      "slug": "nittaku-kim-kyung-ah",
+      "name": "Nittaku Kim Kyung Ah",
+      "brand": "Nittaku",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Control and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Control and Spin are excellent."
+      ],
+      "imageFile": "nittaku-kim-kyung-ah.jpg",
+      "imagePath": "/assets/blades/nittaku-kim-kyung-ah.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/71",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/71_1_450.jpg",
+      "estimatedSales": 65000,
+      "recentPopularity": 6.2
+    },
+    {
+      "slug": "stiga-clipper-cc",
+      "name": "Stiga Clipper CC",
+      "brand": "Stiga",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "stiga-clipper-cc.png",
+      "imagePath": "/assets/blades/stiga-clipper-cc.png",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/91",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/91_1_450.png",
+      "estimatedSales": 65000,
+      "recentPopularity": 6.2
+    },
+    {
+      "slug": "victas-koki-niwa-wood",
+      "name": "Victas Koki Niwa Wood",
+      "brand": "Victas",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "OFF+",
+        "plies": "7"
+      },
+      "description": "Koki Niwa Wood is a 7-ply premium off-blade for close-to-the-table attackers. The blade of Japanese superstar Koki Niwa perfectly combines excellent feel and high speed for topspin-to-topspin rallies. Koki Niwa Wood provides any offensive players relying on power and precision with all they need for creative and successful close-to-the-table playing. The 7 fine, carefully selected veneers harmonize perfectly with hard Off rubbers, such as V > 15 Extra, and leave nothing to be desired when it comes to active power and speed based playing. An absolute masterpiece of blade design!",
+      "highlights": [
+        "Class: OFF+",
+        "Plies: 7",
+        "Koki Niwa Wood is a 7-ply premium off-blade for close-to-the-table attackers.",
+        "The blade of Japanese superstar Koki Niwa perfectly combines excellent feel and high speed for topspin-to-topspin rallies.",
+        "Koki Niwa Wood provides any offensive players relying on power and precision with all they need for creative and successful close-to-the-table playing.",
+        "The 7 fine, carefully selected veneers harmonize perfectly with hard Off rubbers, such as V > 15 Extra, and leave nothing to be desired when it comes to active power and speed based playing."
+      ],
+      "imageFile": "victas-koki-niwa-wood.jpg",
+      "imagePath": "/assets/blades/victas-koki-niwa-wood.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/victas-koki-niwa-wood.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/k/o/koki_niwa_wood_2.jpg",
+      "estimatedSales": 65000,
+      "recentPopularity": 6.2
+    },
+    {
+      "slug": "butterfly-cypress-s",
+      "name": "Butterfly Cypress S",
+      "brand": "Butterfly",
+      "category": "Chinese Penhold",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "butterfly-cypress-s.jpg",
+      "imagePath": "/assets/blades/butterfly-cypress-s.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/47",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/47_1_450.jpg",
+      "estimatedSales": 65000,
+      "recentPopularity": 6.2
+    },
+    {
+      "slug": "andro-novacell-off-s",
+      "name": "Andro Novacell OFF/S",
+      "brand": "Andro",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "OFF+",
+        "plies": "5"
+      },
+      "description": "The proven CELL technology reduces vibrations from the ball impact and provides a clear impulse. React faster under time pressure and prepare yourself for the next blow! NOVACELL OFF/S • The speed version of the andro NOVACELL OFF. • Due to a harder and thicker core veneer, the NOVACELL OFF/S generates additional speed. • The CELL technology and the fnely crafted veneer combination guarantee that the NOVACELL OFF/S does not get out of control. You are the master of this blade. • The fastest NOVACELL for players with a fancy for an offensive play. Make your points with precise topspins and put your opponent under permanent time pressure!",
+      "highlights": [
+        "Class: OFF+",
+        "Plies: 5",
+        "The proven CELL technology reduces vibrations from the ball impact and provides a clear impulse.",
+        "React faster under time pressure and prepare yourself for the next blow!",
+        "The speed version of the andro NOVACELL OFF.",
+        "Due to a harder and thicker core veneer, the NOVACELL OFF/S generates additional speed."
+      ],
+      "imageFile": "andro-novacell-off-s.jpg",
+      "imagePath": "/assets/blades/andro-novacell-off-s.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/andro-novacell-off-s.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/n/o/novacell_off_s_01_2.jpg",
+      "estimatedSales": 90000,
+      "recentPopularity": 7.2
+    },
+    {
+      "slug": "tibhar-miyuu-kihara-bingo",
+      "name": "Tibhar Miyuu Kihara BINGO",
+      "brand": "Tibhar",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Tibhar Miyuu Kihara BINGO — professional table tennis blade used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "tibhar-miyuu-kihara-bingo.png",
+      "imagePath": "/assets/blades/tibhar-miyuu-kihara-bingo.png",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/1511",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/1511_1_450.png",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "tibhar-dynamic-jc",
+      "name": "Tibhar Dynamic JC",
+      "brand": "Tibhar",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "OFF",
+        "plies": "5+2"
+      },
+      "description": "The new blade by Darko Jorgic – Dynamic JC - uses the Dyneema carbon fibre. Consisting of 5 wood plies and 2 layers of Dyneema carbon fibres, Dynamic JC confers enormous power and penetrating force to your topspin strokes. Since the Dyneema carbon fibres do not lie directly underneath the top veneer, the touch feeling is not only determined by the Dyneema fibre. Power, control, flebixility are the main qualities of DJC but also of Darko's playing style!",
+      "highlights": [
+        "Class: OFF",
+        "Plies: 5+2",
+        "The new blade by Darko Jorgic – Dynamic JC - uses the Dyneema carbon fibre.",
+        "Consisting of 5 wood plies and 2 layers of Dyneema carbon fibres, Dynamic JC confers enormous power and penetrating force to your topspin strokes.",
+        "Since the Dyneema carbon fibres do not lie directly underneath the top veneer, the touch feeling is not only determined by the Dyneema fibre.",
+        "Power, control, flebixility are the main qualities of DJC but also of Darko's playing style!"
+      ],
+      "imageFile": "tibhar-dynamic-jc.jpg",
+      "imagePath": "/assets/blades/tibhar-dynamic-jc.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/tibhar-dynamic-jc.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/d/y/dynamic_jc_01_2.jpg",
+      "estimatedSales": 90000,
+      "recentPopularity": 7.2
+    },
+    {
+      "slug": "tibhar-szocs-signature",
+      "name": "Tibhar Szocs Signature",
+      "brand": "Tibhar",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Control and Speed are excellent.",
+      "highlights": [
+        "Community performance summary: Control and Speed are excellent."
+      ],
+      "imageFile": "tibhar-szocs-signature.png",
+      "imagePath": "/assets/blades/tibhar-szocs-signature.png",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/1156",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/1156_1_450.png",
+      "estimatedSales": 90000,
+      "recentPopularity": 7.2
+    },
+    {
+      "slug": "xiom-an-jaehyun-tmx-i",
+      "name": "XIOM An Jaehyun TMX i",
+      "brand": "XIOM",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Spin and Speed are excellent.",
+      "highlights": [
+        "Community performance summary: Spin and Speed are excellent."
+      ],
+      "imageFile": "xiom-an-jaehyun-tmx-i.jpg",
+      "imagePath": "/assets/blades/xiom-an-jaehyun-tmx-i.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/1258",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/1258_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "yasaka-alnade",
+      "name": "Yasaka Alnade",
+      "brand": "Yasaka",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Spin and Speed are excellent.",
+      "highlights": [
+        "Community performance summary: Spin and Speed are excellent."
+      ],
+      "imageFile": "yasaka-alnade.jpg",
+      "imagePath": "/assets/blades/yasaka-alnade.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/715",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/715_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "tibhar-iv-l-balsa",
+      "name": "Tibhar IV-L Balsa",
+      "brand": "Tibhar",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "ALL",
+        "plies": "6"
+      },
+      "description": "TIBHAR has made a superior Allround blade of the newest generation. This blade has principally been designed for players who are looking for good ball contact and plenty of control. The outer layers are made of the famously tried and tested Ayous wood, which is both soft and fast and enables a large variety of active and passive strokes. The essential heart of the blade is constructed with balsa and occumé wood making this blade very light with exceptional touch.",
+      "highlights": [
+        "Class: ALL",
+        "Plies: 6",
+        "TIBHAR has made a superior Allround blade of the newest generation.",
+        "This blade has principally been designed for players who are looking for good ball contact and plenty of control.",
+        "The outer layers are made of the famously tried and tested Ayous wood, which is both soft and fast and enables a large variety of active and passive strokes.",
+        "The essential heart of the blade is constructed with balsa and occumé wood making this blade very light with exceptional touch."
+      ],
+      "imageFile": "tibhar-iv-l-balsa.jpg",
+      "imagePath": "/assets/blades/tibhar-iv-l-balsa.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/tibhar-iv-l-balsa.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/i/v/iv-l_balsa_2.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "donic-persson-cfz",
+      "name": "Donic Persson CFZ",
+      "brand": "Donic",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Control are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Control are excellent."
+      ],
+      "imageFile": "donic-persson-cfz.jpg",
+      "imagePath": "/assets/blades/donic-persson-cfz.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/479",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/479_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "butterfly-innerforce-al",
+      "name": "Butterfly Innerforce AL",
+      "brand": "Butterfly",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Spin and Control are excellent.",
+      "highlights": [
+        "Community performance summary: Spin and Control are excellent."
+      ],
+      "imageFile": "butterfly-innerforce-al.jpg",
+      "imagePath": "/assets/blades/butterfly-innerforce-al.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/23",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/23_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "tibhar-shang-kun-hybrid-ac",
+      "name": "Tibhar Shang Kun Hybrid AC",
+      "brand": "Tibhar",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "strategy": "Off",
+        "weight": "65",
+        "plies": "5+2",
+        "speed": "80",
+        "control": "80",
+        "class": "Off"
+      },
+      "description": "Tibhar Shang Kun Hybrid AC — professional table tennis blade used on the WTT circuit.",
+      "highlights": [
+        "Class: Off",
+        "Plies: 5+2",
+        "Weight: 65"
+      ],
+      "imageFile": "tibhar-shang-kun-hybrid-ac.jpg",
+      "imagePath": "/assets/blades/tibhar-shang-kun-hybrid-ac.jpg",
+      "sourceUrl": "https://tabletennis.guide/goods/blade/tibhar-shang-kun-hybrid-ac",
+      "originalImageUrl": "https://tabletennis.guide/static/images/goods/small/th_blade-tibhar-shang-kun-hybrid-ac.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "victas-magnass",
+      "name": "Victas Magnass",
+      "brand": "Victas",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "OFF+",
+        "plies": "5+2"
+      },
+      "description": "MAGNASS is a premium offensive blade featuring the newly developed HAD carbon fiber. This innovative, extra-hardened aramid-carbon layer is positioned directly on the core veneer and gives MAGNASS tremendous stability and power. The blade develops its maximum power during explosive offensive strokes, where the HAD carbon fiber generates maximum energy that is transferred directly to the ball. Thanks to its 5+2 construction and perfectly matched wood veneers, the player receives precise and clear feedback and - considering its high speed - an outstanding ball feeling. This makes MAGNASS a highly modern offensive blade that combines powerful dynamics with excellent handling and harmonizes perfectly with grippy offensive rubbers.",
+      "highlights": [
+        "Class: OFF+",
+        "Plies: 5+2",
+        "MAGNASS is a premium offensive blade featuring the newly developed HAD carbon fiber.",
+        "This innovative, extra-hardened aramid-carbon layer is positioned directly on the core veneer and gives MAGNASS tremendous stability and power.",
+        "The blade develops its maximum power during explosive offensive strokes, where the HAD carbon fiber generates maximum energy that is transferred directly to the ball.",
+        "Thanks to its 5+2 construction and perfectly matched wood veneers, the player receives precise and clear feedback and - considering its high speed - an outstanding ball feeling."
+      ],
+      "imageFile": "victas-magnass.jpg",
+      "imagePath": "/assets/blades/victas-magnass.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/victas-magnass.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/m/a/magnass_01_1.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "stiga-intensity-nct",
+      "name": "Stiga Intensity NCT",
+      "brand": "Stiga",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "OFF",
+        "plies": "5"
+      },
+      "description": "- 5-ply offensive blade with great feeling and control - Great trajectory and speed with an outstanding balance - For the controlled attacker - The NCT allows you to hit the ball harder without sacrificing any control - Used by Xu Xin",
+      "highlights": [
+        "Class: OFF",
+        "Plies: 5"
+      ],
+      "imageFile": "stiga-intensity-nct.jpg",
+      "imagePath": "/assets/blades/stiga-intensity-nct.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/stiga-intensity-nct.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/1/0/1022_xx_intensity_nct_1.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "joola-aruna-off",
+      "name": "JOOLA Aruna OFF",
+      "brand": "JOOLA",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Spin and Control are excellent.",
+      "highlights": [
+        "Community performance summary: Spin and Control are excellent."
+      ],
+      "imageFile": "joola-aruna-off.jpg",
+      "imagePath": "/assets/blades/joola-aruna-off.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/835",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/835_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "victas-ni-xia-lian",
+      "name": "Victas Ni Xia Lian",
+      "brand": "Victas",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "victas-ni-xia-lian.jpg",
+      "imagePath": "/assets/blades/victas-ni-xia-lian.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/1333",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/1333_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "yasaka-masamune",
+      "name": "Yasaka Masamune",
+      "brand": "Yasaka",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "ALL+",
+        "plies": "3"
+      },
+      "description": "Designed by Satoshi Aida, whos innovative style of play combines cut and attack. Masamune demonstrates high stability and power, enabling powerful all-round play in offense and defense. Masamune is a Japanese-made, 3-ply Hinoki cypress all-round blade offering a mid-fast speed and medium feel, valued for its stability and power in both offensive and defensive strokes. Excels for versatile all-rounders who mix loops, chops and blocks, as well as attackers who appreciate extra dwell time for spin generation without sacrificing pace. Its balanced profile makes it accessible to advanced club players and tournament competitors alike. Masamune stands out as a finely tuned, Japanese-crafted all-wood blade—combining traditional Hinoki craftsmanship with modern performance demands for players seeking stability, power and versatility.",
+      "highlights": [
+        "Class: ALL+",
+        "Plies: 3",
+        "Designed by Satoshi Aida, whos innovative style of play combines cut and attack.",
+        "Masamune demonstrates high stability and power, enabling powerful all-round play in offense and defense.",
+        "Masamune is a Japanese-made, 3-ply Hinoki cypress all-round blade offering a mid-fast speed and medium feel, valued for its stability and power in both offensive and defensive strokes.",
+        "Excels for versatile all-rounders who mix loops, chops and blocks, as well as attackers who appreciate extra dwell time for spin generation without sacrificing pace."
+      ],
+      "imageFile": "yasaka-masamune.jpg",
+      "imagePath": "/assets/blades/yasaka-masamune.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/yasaka-masamune.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/m/a/masamune-01_2.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "victas-quartet-afc",
+      "name": "Victas Quartet AFC",
+      "brand": "Victas",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Control and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Control and Spin are excellent."
+      ],
+      "imageFile": "victas-quartet-afc.jpg",
+      "imagePath": "/assets/blades/victas-quartet-afc.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/291",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/291_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "donic-dyjas-ultra-power",
+      "name": "Donic Dyjas Ultra Power",
+      "brand": "Donic",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "donic-dyjas-ultra-power.jpg",
+      "imagePath": "/assets/blades/donic-dyjas-ultra-power.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/732",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/732_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "andro-treiber-q-off",
+      "name": "Andro Treiber Q OFF",
+      "brand": "Andro",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "andro-treiber-q-off.jpg",
+      "imagePath": "/assets/blades/andro-treiber-q-off.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/448",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/448_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "nittaku-ma-long-7",
+      "name": "Nittaku Ma Long 7",
+      "brand": "Nittaku",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": null,
+      "imagePath": null,
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/758",
+      "originalImageUrl": null,
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "butterfly-liu-shiwen-zlf",
+      "name": "Butterfly Liu Shiwen ZLF",
+      "brand": "Butterfly",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Spin and Control are excellent.",
+      "highlights": [
+        "Community performance summary: Spin and Control are excellent."
+      ],
+      "imageFile": "butterfly-liu-shiwen-zlf.jpg",
+      "imagePath": "/assets/blades/butterfly-liu-shiwen-zlf.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/726",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/726_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "dhs-hurricane-long-3",
+      "name": "DHS Hurricane Long 3",
+      "brand": "DHS",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "dhs-hurricane-long-3.png",
+      "imagePath": "/assets/blades/dhs-hurricane-long-3.png",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/123",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/123_1_450.png",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "stiga-carbonado-145",
+      "name": "Stiga Carbonado 145",
+      "brand": "Stiga",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "OFF+",
+        "plies": "5+2"
+      },
+      "description": "For the new Carbonado blades we have taken carbon blade manufacturing to a new level by using a made in Sweden carbon technology known as TeXtreme®. The blades are built with five layers of wood and two layers of lightweight TeXtreme® Spread Tow Carbon fibers. This unique and patented carbon is the first of its kind and has never before been experienced in Table Tennis. The special TeXtreme® Spread Tow Carbon is flexible in only one direction, either flexural or torsional, making it possible in the manufacturing process to adjust and improve the ball trajectory and speed to accommodate playing style. The two layers of carbon are applied in a 45 degree angle or a 90 degree angle. Carbonado 145 is constructed with Carbon layers in a 45 degree angle with torsional bendability which gives the blade more flexibility and increased stiffness. The high trajectory makes it a perfect choice for the offensive player who looks for good speed and stability combined with excellent control. The Carbonado blades offer the player a personalized Sweet Spot. The Carbonado 145 with torsional bendability gives a wider Sweet Spot.",
+      "highlights": [
+        "Class: OFF+",
+        "Plies: 5+2",
+        "For the new Carbonado blades we have taken carbon blade manufacturing to a new level by using a made in Sweden carbon technology known as TeXtreme®.",
+        "The blades are built with five layers of wood and two layers of lightweight TeXtreme® Spread Tow Carbon fibers.",
+        "This unique and patented carbon is the first of its kind and has never before been experienced in Table Tennis.",
+        "The two layers of carbon are applied in a 45 degree angle or a 90 degree angle."
+      ],
+      "imageFile": "stiga-carbonado-145.jpg",
+      "imagePath": "/assets/blades/stiga-carbonado-145.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/stiga-carbonado-145.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/1/0/1065-xx_carbonado_145_3.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "butterfly-hadraw-sr",
+      "name": "Butterfly Hadraw SR",
+      "brand": "Butterfly",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "butterfly-hadraw-sr.jpg",
+      "imagePath": "/assets/blades/butterfly-hadraw-sr.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/228",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/228_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "joola-greenline-fast",
+      "name": "JOOLA Greenline Fast",
+      "brand": "JOOLA",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Spin and Speed are excellent.",
+      "highlights": [
+        "Community performance summary: Spin and Speed are excellent."
+      ],
+      "imageFile": "joola-greenline-fast.jpg",
+      "imagePath": "/assets/blades/joola-greenline-fast.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/347",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/347_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "tibhar-e-lebesson",
+      "name": "Tibhar E. Lebesson",
+      "brand": "Tibhar",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Control and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Control and Spin are excellent."
+      ],
+      "imageFile": "tibhar-e-lebesson.jpg",
+      "imagePath": "/assets/blades/tibhar-e-lebesson.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/925",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/925_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "tibhar-yuto-def",
+      "name": "Tibhar Yuto DEF",
+      "brand": "Tibhar",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Tibhar Yuto DEF — professional table tennis blade used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "tibhar-yuto-def.png",
+      "imagePath": "/assets/blades/tibhar-yuto-def.png",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/1542",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/1542_1_450.png",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "donic-ovtcharov-senso-v1",
+      "name": "Donic Ovtcharov Senso V1",
+      "brand": "Donic",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Spin and Control are excellent.",
+      "highlights": [
+        "Community performance summary: Spin and Control are excellent."
+      ],
+      "imageFile": "donic-ovtcharov-senso-v1.jpg",
+      "imagePath": "/assets/blades/donic-ovtcharov-senso-v1.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/129",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/129_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "tibhar-defense-pro",
+      "name": "Tibhar Defense Pro",
+      "brand": "Tibhar",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "DEF",
+        "plies": "5"
+      },
+      "description": "The TIBHAR specialists for defensive play have developed a blade which makes life easier. This blade remains light although it features a bigger racket shape. A special combination of the plywood layers with two layers of balsa and the oversize blade deliver suffi cient braking effects when playing defensive spin. Consequently a dream-like ball feeling is sustained by good acceleration that makes your surprise attack possible.",
+      "highlights": [
+        "Class: DEF",
+        "Plies: 5",
+        "The TIBHAR specialists for defensive play have developed a blade which makes life easier.",
+        "This blade remains light although it features a bigger racket shape.",
+        "A special combination of the plywood layers with two layers of balsa and the oversize blade deliver suffi cient braking effects when playing defensive spin.",
+        "Consequently a dream-like ball feeling is sustained by good acceleration that makes your surprise attack possible."
+      ],
+      "imageFile": "tibhar-defense-pro.jpg",
+      "imagePath": "/assets/blades/tibhar-defense-pro.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/tibhar-defense-plus.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/d/e/defense_plus_2.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "tibhar-li-qian",
+      "name": "Tibhar Li Qian",
+      "brand": "Tibhar",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "DEF",
+        "plies": "5"
+      },
+      "description": "The blade of the 2018 European Champion. 5-ply high quality Japanese defensive blade characterized by extraordinary balance and perfect control. The 5-ply allround combination offers optimal ball security and is perfectly suited to aggressive counter rallies. Perfect for the defensive player who needs total control in all situations. Racket shape size : 165 x 156 mm",
+      "highlights": [
+        "Class: DEF",
+        "Plies: 5",
+        "The blade of the 2018 European Champion.",
+        "5-ply high quality Japanese defensive blade characterized by extraordinary balance and perfect control.",
+        "The 5-ply allround combination offers optimal ball security and is perfectly suited to aggressive counter rallies.",
+        "Perfect for the defensive player who needs total control in all situations."
+      ],
+      "imageFile": "tibhar-li-qian.jpg",
+      "imagePath": "/assets/blades/tibhar-li-qian.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/tibhar-li-qian-def.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/l/i/liqian_def_2.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "butterfly-yoshida-kaii-cs",
+      "name": "Butterfly Yoshida Kaii CS",
+      "brand": "Butterfly",
+      "category": "Chinese Penhold",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "butterfly-yoshida-kaii-cs.jpg",
+      "imagePath": "/assets/blades/butterfly-yoshida-kaii-cs.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/48",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/48_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "victas-athenes-wood",
+      "name": "Victas Athenes Wood",
+      "brand": "Victas",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Control are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Control are excellent."
+      ],
+      "imageFile": "victas-athenes-wood.jpg",
+      "imagePath": "/assets/blades/victas-athenes-wood.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/1491",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/1491_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "butterfly-defence-iii",
+      "name": "Butterfly Defence III",
+      "brand": "Butterfly",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "butterfly-defence-iii.jpg",
+      "imagePath": "/assets/blades/butterfly-defence-iii.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/36",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/36_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "andro-treiber-g-off",
+      "name": "Andro Treiber G OFF",
+      "brand": "Andro",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Control are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Control are excellent."
+      ],
+      "imageFile": "andro-treiber-g-off.jpg",
+      "imagePath": "/assets/blades/andro-treiber-g-off.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/447",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/447_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "joola-rossi-force",
+      "name": "JOOLA Rossi Force",
+      "brand": "JOOLA",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "joola-rossi-force.jpg",
+      "imagePath": "/assets/blades/joola-rossi-force.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/345",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/345_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "donic-baum-esprit",
+      "name": "Donic Baum Esprit",
+      "brand": "Donic",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "OFF",
+        "plies": "7"
+      },
+      "description": "For offensive players that focus on spin but still want to be able to attack dynamically. Fast, powerful penetration, great feel and control. Technology: 7 plies made of kiri (core ply), ayous (3+5), aramid-carbon (4+6) and koto (1+7, outer ply). POWER ON DEMAND It’s all in the mix: The combination of aramid-carbon and high-quality wood veneers provides incredibly accurate ball feedback and big power.",
+      "highlights": [
+        "Class: OFF",
+        "Plies: 7",
+        "For offensive players that focus on spin but still want to be able to attack dynamically.",
+        "Fast, powerful penetration, great feel and control.",
+        "Technology: 7 plies made of kiri (core ply), ayous (3+5), aramid-carbon (4+6) and koto (1+7, outer ply).",
+        "POWER ON DEMAND It’s all in the mix: The combination of aramid-carbon and high-quality wood veneers provides incredibly accurate ball feedback and big power."
+      ],
+      "imageFile": "donic-baum-esprit.jpg",
+      "imagePath": "/assets/blades/donic-baum-esprit.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/donic-baum-esprit.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/d/o/donic-blade-esprit-web_1.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "nittaku-ma-long-five",
+      "name": "Nittaku Ma Long Five",
+      "brand": "Nittaku",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Spin and Control are excellent.",
+      "highlights": [
+        "Community performance summary: Spin and Control are excellent."
+      ],
+      "imageFile": "nittaku-ma-long-five.jpg",
+      "imagePath": "/assets/blades/nittaku-ma-long-five.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/295",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/295_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "nittaku-latika-carbon",
+      "name": "Nittaku Latika Carbon",
+      "brand": "Nittaku",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "nittaku-latika-carbon.jpg",
+      "imagePath": "/assets/blades/nittaku-latika-carbon.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/258",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/258_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "butterfly-timo-boll-w5",
+      "name": "Butterfly Timo Boll W5",
+      "brand": "Butterfly",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Control and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Control and Spin are excellent."
+      ],
+      "imageFile": "butterfly-timo-boll-w5.jpg",
+      "imagePath": "/assets/blades/butterfly-timo-boll-w5.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/29",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/29_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "andro-treiber-k-off",
+      "name": "Andro Treiber K OFF",
+      "brand": "Andro",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "andro-treiber-k-off.jpg",
+      "imagePath": "/assets/blades/andro-treiber-k-off.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/446",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/446_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "donic-ovtcharov-carbospeed",
+      "name": "Donic Ovtcharov Carbospeed",
+      "brand": "Donic",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Spin are excellent."
+      ],
+      "imageFile": "donic-ovtcharov-carbospeed.jpg",
+      "imagePath": "/assets/blades/donic-ovtcharov-carbospeed.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/130",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/130_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "donic-persson-powerplay",
+      "name": "Donic Persson Powerplay",
+      "brand": "Donic",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "ALL+",
+        "plies": "7"
+      },
+      "description": "Fast 7-ply offensive blade made in Sweden that can be controlled even with normal training thanks to a special thin layer of foil.",
+      "highlights": [
+        "Class: ALL+",
+        "Plies: 7",
+        "Fast 7-ply offensive blade made in Sweden that can be controlled even with normal training thanks to a special thin layer of foil."
+      ],
+      "imageFile": "donic-persson-powerplay.jpg",
+      "imagePath": "/assets/blades/donic-persson-powerplay.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/donic-persson-powerplay.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/p/e/persson_powerplay_20140811_2071006503.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "cornilleau-aero-off",
+      "name": "Cornilleau Aero OFF",
+      "brand": "Cornilleau",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Control are excellent.",
+      "highlights": [
+        "Community performance summary: Speed and Control are excellent."
+      ],
+      "imageFile": "cornilleau-aero-off.jpg",
+      "imagePath": "/assets/blades/cornilleau-aero-off.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/357",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/357_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "stiga-defensive-classic",
+      "name": "Stiga Defensive Classic",
+      "brand": "Stiga",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Control and Spin are excellent.",
+      "highlights": [
+        "Community performance summary: Control and Spin are excellent."
+      ],
+      "imageFile": "stiga-defensive-classic.jpg",
+      "imagePath": "/assets/blades/stiga-defensive-classic.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/951",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/951_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "darker-c-hack",
+      "name": "Darker C-Hack",
+      "brand": "Darker",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Spin and Control are excellent.",
+      "highlights": [
+        "Community performance summary: Spin and Control are excellent."
+      ],
+      "imageFile": "darker-c-hack.jpg",
+      "imagePath": "/assets/blades/darker-c-hack.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/racket/detail/1274",
+      "originalImageUrl": "https://tabletennis-reference.com/images/racket/1274_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "tibhar-stratus-powerdefense",
+      "name": "Tibhar Stratus Powerdefense",
+      "brand": "Tibhar",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "ALL",
+        "plies": "5"
+      },
+      "description": "This relatively hard defense blade was built for a modern defensive game. The blade head is a little bit bigger than the norm. This light-weight blade will enable the player to react fast to almost his entire adversary‘s strokes, putting him under pressure, no matter where the player is situated at the table.",
+      "highlights": [
+        "Class: ALL",
+        "Plies: 5",
+        "This relatively hard defense blade was built for a modern defensive game.",
+        "The blade head is a little bit bigger than the norm.",
+        "This light-weight blade will enable the player to react fast to almost his entire adversary‘s strokes, putting him under pressure, no matter where the player is situated at the table."
+      ],
+      "imageFile": "tibhar-stratus-powerdefense.jpg",
+      "imagePath": "/assets/blades/tibhar-stratus-powerdefense.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/tibhar-stratus-powerdefense.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/s/t/stratus_powerdefense_2.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "stiga-offensive-cr-wrb",
+      "name": "Stiga Offensive CR WRB",
+      "brand": "Stiga",
+      "category": "Shakehand",
+      "handles": [
+        "Flared",
+        "Straight"
+      ],
+      "specs": {
+        "class": "OFF",
+        "plies": "5"
+      },
+      "description": "An attacking, lightweight blade. Offensive Classic CR is built to suite fast and technical attacking play. Increased speed with maintained “STIGA touch” because of the CR system.A little more quick and light comparing the Offensive CR due to the WRB system",
+      "highlights": [
+        "Class: OFF",
+        "Plies: 5",
+        "An attacking, lightweight blade.",
+        "Offensive Classic CR is built to suite fast and technical attacking play.",
+        "Increased speed with maintained “STIGA touch” because of the CR system.A little more quick and light comparing the Offensive CR due to the WRB system"
+      ],
+      "imageFile": "stiga-offensive-cr-wrb.jpg",
+      "imagePath": "/assets/blades/stiga-offensive-cr-wrb.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/stiga-offensive-cr-wrb.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/2/0/2035_xx_offensive_cr_1.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
     }
   ],
   "rubbers": [
@@ -37420,6 +38784,721 @@
       "originalImageUrl": "https://cdn.shopify.com/s/files/1/0718/0805/7645/products/yasaka-shining-dragon-inverted-table-tennis-rubber.jpg?v=1773421537",
       "estimatedSales": 275000,
       "recentPopularity": 6.8
+    },
+    {
+      "slug": "armstrong-attack-8",
+      "name": "Armstrong Attack 8",
+      "brand": "Armstrong",
+      "category": "Short Pips",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Armstrong Attack 8 — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "armstrong-attack-8.jpg",
+      "imagePath": "/assets/rubbers/armstrong-attack-8.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/8",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/8_1_450.jpg",
+      "estimatedSales": 115000,
+      "recentPopularity": 7.2
+    },
+    {
+      "slug": "butterfly-flarestorm-ii",
+      "name": "Butterfly Flarestorm II",
+      "brand": "Butterfly",
+      "category": "Short Pips",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Butterfly Flarestorm II — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "butterfly-flarestorm-ii.jpg",
+      "imagePath": "/assets/rubbers/butterfly-flarestorm-ii.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/22",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/22_1_450.jpg",
+      "estimatedSales": 140000,
+      "recentPopularity": 7.7
+    },
+    {
+      "slug": "stiga-mantra-h",
+      "name": "Stiga Mantra H",
+      "brand": "Stiga",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "The new STIGA Mantra is developed with the latest Japanese rubber technology and offers the perfect balance of synthetic and natural rubber. This new rubber mixture creates a tension between the surface and the sponge resulting in an incredible catapult effect. Microscopic air bubbles in the sponge (Oxygen Capsule System) provide great speed with a stable and consistent hit and touch. This rubber is perfect for players who require the highest in rubber quality and performance. Mantra is suitable for all types of players, with sponge variation ranging from soft to hard. - The hard sponge creates the classic feel with extreme attacking possibilities - Very high speed and effectiveness from short distance - Excellent blocking abilities in close to table action - Heavy rotation topspin in flicks and offensive returns",
+      "highlights": [
+        "The new STIGA Mantra is developed with the latest Japanese rubber technology and offers the perfect balance of synthetic and natural rubber.",
+        "This new rubber mixture creates a tension between the surface and the sponge resulting in an incredible catapult effect.",
+        "Microscopic air bubbles in the sponge (Oxygen Capsule System) provide great speed with a stable and consistent hit and touch.",
+        "This rubber is perfect for players who require the highest in rubber quality and performance."
+      ],
+      "imageFile": "stiga-mantra-h.jpg",
+      "imagePath": "/assets/rubbers/stiga-mantra-h.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/stiga-mantra-h.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/m/a/mantra_h1_2.jpg",
+      "estimatedSales": 90000,
+      "recentPopularity": 6.7
+    },
+    {
+      "slug": "stiga-calibra-lt-spin",
+      "name": "Stiga Calibra LT Spin",
+      "brand": "Stiga",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {
+        "speed": "136",
+        "spin": "126",
+        "control": "87"
+      },
+      "description": "Calibra LT has a medium hard sponge suitable for the highly skilled player - Uses the unique Long Trajectory technology specially developed for the CALIBRA-series - Built-in speed glue effect for maximum power",
+      "highlights": [
+        "Calibra LT has a medium hard sponge suitable for the highly skilled player - Uses the unique Long Trajectory technology specially developed for the CALIBRA-series - Built-in speed glue effect for maximum power"
+      ],
+      "imageFile": "stiga-calibra-lt-spin.jpg",
+      "imagePath": "/assets/rubbers/stiga-calibra-lt-spin.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/stiga-calibra-lt.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/c/a/calibra_lt.jpg",
+      "estimatedSales": 90000,
+      "recentPopularity": 6.7
+    },
+    {
+      "slug": "andro-rasant-grip",
+      "name": "Andro Rasant Grip",
+      "brand": "Andro",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {
+        "speed": "113",
+        "spin": "116",
+        "control": "84"
+      },
+      "description": "Andro Rasant Grip — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "andro-rasant-grip.jpg",
+      "imagePath": "/assets/rubbers/andro-rasant-grip.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/235",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/235_1_450.jpg",
+      "estimatedSales": 115000,
+      "recentPopularity": 7.2
+    },
+    {
+      "slug": "donic-blue-star-a1",
+      "name": "Donic Blue Star A1",
+      "brand": "Donic",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin to have excellent",
+      "highlights": [
+        "Community performance summary: Speed and Spin to have excellent"
+      ],
+      "imageFile": "donic-blue-star-a1.jpg",
+      "imagePath": "/assets/rubbers/donic-blue-star-a1.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/902",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/902_1_450.jpg",
+      "estimatedSales": 215000,
+      "recentPopularity": 9.2
+    },
+    {
+      "slug": "victas-superspinpips",
+      "name": "Victas Super Spinpips",
+      "brand": "Victas",
+      "category": "Short Pips",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Victas SuperSpinpips — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "victas-superspinpips.png",
+      "imagePath": "/assets/rubbers/victas-superspinpips.png",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/221",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/221_1_450.png",
+      "estimatedSales": 65000,
+      "recentPopularity": 6.2
+    },
+    {
+      "slug": "butterfly-spin-art",
+      "name": "Butterfly Spin Art",
+      "brand": "Butterfly",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Butterfly Spin Art — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "butterfly-spin-art.jpg",
+      "imagePath": "/assets/rubbers/butterfly-spin-art.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/7",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/7_1_450.jpg",
+      "estimatedSales": 65000,
+      "recentPopularity": 6.2
+    },
+    {
+      "slug": "andro-rasant",
+      "name": "Andro Rasant",
+      "brand": "Andro",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin to have excellent",
+      "highlights": [
+        "Community performance summary: Speed and Spin to have excellent"
+      ],
+      "imageFile": "andro-rasant.jpg",
+      "imagePath": "/assets/rubbers/andro-rasant.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/181",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/181_1_450.jpg",
+      "estimatedSales": 65000,
+      "recentPopularity": 6.2
+    },
+    {
+      "slug": "donic-coppa-jo-gold",
+      "name": "Donic Coppa JO Gold",
+      "brand": "Donic",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin to have excellent",
+      "highlights": [
+        "Community performance summary: Speed and Spin to have excellent"
+      ],
+      "imageFile": "donic-coppa-jo-gold.jpg",
+      "imagePath": "/assets/rubbers/donic-coppa-jo-gold.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/166",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/166_1_450.jpg",
+      "estimatedSales": 65000,
+      "recentPopularity": 6.2
+    },
+    {
+      "slug": "donic-coppa-jo-platinum",
+      "name": "Donic Coppa JO Platinum",
+      "brand": "Donic",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Donic Coppa JO Platinum — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "donic-coppa-jo-platinum.jpg",
+      "imagePath": "/assets/rubbers/donic-coppa-jo-platinum.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/167",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/167_1_450.jpg",
+      "estimatedSales": 65000,
+      "recentPopularity": 6.2
+    },
+    {
+      "slug": "nittaku-narucross-ex-hard",
+      "name": "Nittaku Narucross EX Hard",
+      "brand": "Nittaku",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin to have excellent",
+      "highlights": [
+        "Community performance summary: Speed and Spin to have excellent"
+      ],
+      "imageFile": "nittaku-narucross-ex-hard.jpg",
+      "imagePath": "/assets/rubbers/nittaku-narucross-ex-hard.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/49",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/49_1_450.jpg",
+      "estimatedSales": 65000,
+      "recentPopularity": 6.2
+    },
+    {
+      "slug": "cornilleau-target-pro-gt-h47",
+      "name": "Cornilleau Target Pro GT-H47",
+      "brand": "Cornilleau",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Cornilleau Target Pro GT-H47 — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "cornilleau-target-pro-gt-h47.jpg",
+      "imagePath": "/assets/rubbers/cornilleau-target-pro-gt-h47.jpg",
+      "sourceUrl": "https://tabletennis.guide/goods/rubber/cornilleau-target-pro-gt-h47",
+      "originalImageUrl": "https://tabletennis.guide/static/images/goods/small/th_rubber-cornilleau-target-pro-gt-h47.jpg",
+      "estimatedSales": 65000,
+      "recentPopularity": 6.2
+    },
+    {
+      "slug": "tibhar-hybrid-k2-pro",
+      "name": "Tibhar Hybrid K2 Pro",
+      "brand": "Tibhar",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Spin and Speed to have excellent",
+      "highlights": [
+        "Community performance summary: Spin and Speed to have excellent"
+      ],
+      "imageFile": "tibhar-hybrid-k2-pro.jpg",
+      "imagePath": "/assets/rubbers/tibhar-hybrid-k2-pro.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/950",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/950_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "xiom-omega-iv-elite",
+      "name": "XIOM Omega IV Elite",
+      "brand": "XIOM",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "WINNING TRAJECTORY Designed for modern allround pros Longer ball dragging at contact with softer feel Very precise and consistent control Higher ball trajectory with extra spin performance Balanced towards full \"speed-glue\" feel. New top sheet matched with upgraded soft CARBO SPONGE offers amazing spin performance and extra-ordinary feel properties. Feel at the ball contact fully assimilate the soft-but-solid clicking sensation generated by speed glues. OMEGA IV ELITE also makes a bigger window over the net with high spinning trajectory. Deeper and longer ball dragging at the surface of OMEGA IV ELITE promotes extra control at impact. Combination of extra spin capability, reliable precision, and amazing consistency benefit modern allround professionals.",
+      "highlights": [
+        "New top sheet matched with upgraded soft CARBO SPONGE offers amazing spin performance and extra-ordinary feel properties.",
+        "Feel at the ball contact fully assimilate the soft-but-solid clicking sensation generated by speed glues.",
+        "OMEGA IV ELITE also makes a bigger window over the net with high spinning trajectory.",
+        "Deeper and longer ball dragging at the surface of OMEGA IV ELITE promotes extra control at impact."
+      ],
+      "imageFile": "xiom-omega-iv-elite.jpg",
+      "imagePath": "/assets/rubbers/xiom-omega-iv-elite.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/xiom-omega-iv-elite.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/o/m/omegaiv_elite_2.jpg",
+      "estimatedSales": 65000,
+      "recentPopularity": 6.2
+    },
+    {
+      "slug": "andro-rasant-turbo",
+      "name": "Andro Rasant Turbo",
+      "brand": "Andro",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Speed and Spin to have excellent",
+      "highlights": [
+        "Community performance summary: Speed and Spin to have excellent"
+      ],
+      "imageFile": "andro-rasant-turbo.jpg",
+      "imagePath": "/assets/rubbers/andro-rasant-turbo.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/182",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/182_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "andro-rasant-powergrip",
+      "name": "Andro Rasant Powergrip",
+      "brand": "Andro",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Spin and Speed to have excellent",
+      "highlights": [
+        "Community performance summary: Spin and Speed to have excellent"
+      ],
+      "imageFile": "andro-rasant-powergrip.jpg",
+      "imagePath": "/assets/rubbers/andro-rasant-powergrip.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/209",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/209_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "victas-curl-p-h-ox",
+      "name": "Victas Curl P-H OX",
+      "brand": "Victas",
+      "category": "Long Pips",
+      "thicknesses": [
+        "OX",
+        "0.5",
+        "1.0"
+      ],
+      "specs": {},
+      "description": "Victas Curl P-H OX — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "victas-curl-p-h-ox.png",
+      "imagePath": "/assets/rubbers/victas-curl-p-h-ox.png",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/481",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/481_1_450.png",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "stiga-calibra-lt",
+      "name": "Stiga Calibra LT",
+      "brand": "Stiga",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Calibra LT has a medium hard sponge suitable for the highly skilled player - Uses the unique Long Trajectory technology specially developed for the CALIBRA-series - Built-in speed glue effect for maximum power",
+      "highlights": [
+        "Calibra LT has a medium hard sponge suitable for the highly skilled player - Uses the unique Long Trajectory technology specially developed for the CALIBRA-series - Built-in speed glue effect for maximum power"
+      ],
+      "imageFile": "stiga-calibra-lt.jpg",
+      "imagePath": "/assets/rubbers/stiga-calibra-lt.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/stiga-calibra-lt.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/c/a/calibra_lt.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "stiga-mantra-m",
+      "name": "Stiga Mantra M",
+      "brand": "Stiga",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "47-degree sponge hardness provides more feeling and control in every stroke Mantra Pro M = Medium – The perfect balance between speed and control A fast rubber with a unique geometry for offensive players Long-term durability due to the special combination of natural and synthetic rubber Oxygen Capsule System technology provides increased speed through steady, even strokes Developed in collaboration with leading Chinese players and Japanese precision Made in Japan, designed in Sweden Mantra Pro M has a unique geometry that has been specially developed for the aggressive player, who seeks a lot of power and spin. The rubber is adapted to suit a wide range of table tennis players and playing styles, from young talents to professional players who expect a world-class rubber of uncompromising quality. Suitable for players with a modern, offensive style, the Mantra Pro M is engineered with Japanese precision and distinction. It has also been designed and tested in collaboration with leading Chinese players. The result: a table tennis rubber for players who are keen to attack, play with a lot of power and seek a rubber that delivers in line with their expectations. The table tennis rubber is also equipped with OCS (Oxygen Capsule System) technology that, thanks to the enlarged sponge pores, generates a higher arc and catapult effect during loop play. It also contributes to a crisp, clear sound and more feeling in every stroke, as the contact between the rubber and the blade has been reinforced. Mantra Pro M has a medium hard, 47-degree sponge, which offers players the perfect balance of speed and control, either through safe play with a lot of spin or offensively, where duels are finished on the third ball. The rubber is also optimised for the ABS ball, and thanks to the special combination of natural and synthetic rubber, it is considerably more durable than previous generations of table tennis rubbers.",
+      "highlights": [
+        "The rubber is adapted to suit a wide range of table tennis players and playing styles, from young talents to professional players who expect a world-class rubber of uncompromising quality.",
+        "Suitable for players with a modern, offensive style, the Mantra Pro M is engineered with Japanese precision and distinction.",
+        "It has also been designed and tested in collaboration with leading Chinese players.",
+        "The result: a table tennis rubber for players who are keen to attack, play with a lot of power and seek a rubber that delivers in line with their expectations."
+      ],
+      "imageFile": "stiga-mantra-m.jpg",
+      "imagePath": "/assets/rubbers/stiga-mantra-m.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/stiga-mantra-pro-m.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/m/a/mantra-pro-m_01_2.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "tibhar-speedy-soft-my",
+      "name": "Tibhar Speedy Soft MY",
+      "brand": "Tibhar",
+      "category": "Short Pips",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "The Speedy Soft MY is a short pimple out rubber, which characterizes itself by its diversity. In the thinner sponge thicknesses, the rubber allows, thanks to an excellent control and a high spin potential, to play a defensive and controlled game. Like its homonym, one of the most famous defensive player in the world, Yuto Muramatsu, it is possible to realize extreme spin changes. In the thicker sponge thicknesses, the rubber is perfectly adapted to an offensive game in block and in counter, with the so typical pimple effect, thanks to the increased speed. Speedy Soft MY conveys a great sensation allowing a large variety of spin, from topspin to undercut.",
+      "highlights": [
+        "The Speedy Soft MY is a short pimple out rubber, which characterizes itself by its diversity.",
+        "In the thinner sponge thicknesses, the rubber allows, thanks to an excellent control and a high spin potential, to play a defensive and controlled game.",
+        "Like its homonym, one of the most famous defensive player in the world, Yuto Muramatsu, it is possible to realize extreme spin changes.",
+        "In the thicker sponge thicknesses, the rubber is perfectly adapted to an offensive game in block and in counter, with the so typical pimple effect, thanks to the increased speed."
+      ],
+      "imageFile": "tibhar-speedy-soft-my.jpg",
+      "imagePath": "/assets/rubbers/tibhar-speedy-soft-my.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/tibhar-speedy-soft-my.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/s/p/speedy_soft_my_2.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "donic-bluefire-jp-01",
+      "name": "Donic Bluefire JP 01",
+      "brand": "Donic",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Spin and Speed to have excellent",
+      "highlights": [
+        "Community performance summary: Spin and Speed to have excellent"
+      ],
+      "imageFile": "donic-bluefire-jp-01.jpg",
+      "imagePath": "/assets/rubbers/donic-bluefire-jp-01.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/170",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/170_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "stiga-boost-tc",
+      "name": "Stiga Boost TC",
+      "brand": "Stiga",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Stiga Boost Tc — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "stiga-boost-tc.png",
+      "imagePath": "/assets/rubbers/stiga-boost-tc.png",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/158",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/158_1_450.png",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "joola-topspin-c",
+      "name": "JOOLA Topspin C",
+      "brand": "JOOLA",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Community performance summary: Spin and Speed to have excellent",
+      "highlights": [
+        "Community performance summary: Spin and Speed to have excellent"
+      ],
+      "imageFile": "joola-topspin-c.jpg",
+      "imagePath": "/assets/rubbers/joola-topspin-c.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/310",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/310_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "nittaku-screw-soft",
+      "name": "Nittaku Screw Soft",
+      "brand": "Nittaku",
+      "category": "Long Pips",
+      "thicknesses": [
+        "OX",
+        "0.5",
+        "1.0"
+      ],
+      "specs": {},
+      "description": "Nittaku Screw soft — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "nittaku-screw-soft.jpg",
+      "imagePath": "/assets/rubbers/nittaku-screw-soft.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/71",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/71_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "joola-octopus",
+      "name": "JOOLA Octopus",
+      "brand": "JOOLA",
+      "category": "Long Pips",
+      "thicknesses": [
+        "OX",
+        "0.5",
+        "1.0"
+      ],
+      "specs": {},
+      "description": "JOOLA Octopus — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "joola-octopus.jpg",
+      "imagePath": "/assets/rubbers/joola-octopus.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/295",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/295_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "dr-neubauer-buffalo",
+      "name": "Dr. Neubauer Buffalo",
+      "brand": "Dr. Neubauer",
+      "category": "Anti-Spin",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "The new version of our famous Anti-Spin weapon for blocking close to the table with plastic balls Our Anti-Spin rubber BUFFALO has quickly become a benchmark as an extraordinary weapon for blocking close to the table with high spin reversal. This new version BUFFALO+ produces yet again a bit more spin reversal. BUFFALO+ will enable you to return the ball short and low including against fast topspin shots. The ball \"dives\" on the other side of the table. The rubber can still be used for aggressive pushing in order to put some pressure on your opponent. Also control could be slightly enhanced. Our Anti-Spin rubbers BUFFALO+, BISON+ and RHINO+ are renowned to be highly effective when used with celluloid and plastic balls. However they are probably the only rubbers currently on the market that also produce good spin reversal and a low bounce with the new ABS balls.",
+      "highlights": [
+        "This new version BUFFALO+ produces yet again a bit more spin reversal.",
+        "BUFFALO+ will enable you to return the ball short and low including against fast topspin shots.",
+        "The ball \"dives\" on the other side of the table.",
+        "The rubber can still be used for aggressive pushing in order to put some pressure on your opponent."
+      ],
+      "imageFile": "dr-neubauer-buffalo.jpg",
+      "imagePath": "/assets/rubbers/dr-neubauer-buffalo.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/dr-neubauer-buffalo-12530.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/d/r/drneubauer_buffalo__2.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "tsp-spectrum-21-sponge",
+      "name": "TSP Spectol 21",
+      "brand": "TSP",
+      "category": "Short Pips",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "TSP Spectrum · 21 sponge — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "tsp-spectrum-21-sponge.jpg",
+      "imagePath": "/assets/rubbers/tsp-spectrum-21-sponge.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/471",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/471_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "tsp-super-spinpips-21",
+      "name": "TSP Super Spinpips 21",
+      "brand": "TSP",
+      "category": "Short Pips",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "TSP Super Spinpips 21 — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "tsp-super-spinpips-21.jpg",
+      "imagePath": "/assets/rubbers/tsp-super-spinpips-21.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/222",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/222_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "xiom-omega-iv-euro",
+      "name": "XIOM Omega IV Euro",
+      "brand": "XIOM",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "For technical style keen on balanced aggression Deeper and longer ball dragging at the surface Extra power spins from high-density carbo sponge Newly integrated dynamics for reliable control HYPER ELASTO technology rubber upgraded by new chemical composition and new CARBO SPONGE. Solid ball-capturing at the surface and perfectly matching sponge hardness promote extra spins and superb control. OMEGA IV EUROPE produces significantly higher ball trajectory to make a bigger window over the net. OMEGA IV EUROPE stretches the ball from opponent's court aggressively as if launched from speed-glued rubber. Clicking sensation at the ball contact also reflects the maximized built-in tension simulating full speed-glue effect.",
+      "highlights": [
+        "Solid ball-capturing at the surface and perfectly matching sponge hardness promote extra spins and superb control.",
+        "OMEGA IV EUROPE produces significantly higher ball trajectory to make a bigger window over the net.",
+        "OMEGA IV EUROPE stretches the ball from opponent's court aggressively as if launched from speed-glued rubber.",
+        "Clicking sensation at the ball contact also reflects the maximized built-in tension simulating full speed-glue effect."
+      ],
+      "imageFile": "xiom-omega-iv-euro.jpg",
+      "imagePath": "/assets/rubbers/xiom-omega-iv-euro.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/xiom-omega-iv-euro.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/o/m/omega_iv_euro_cover_2.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "yasaka-wallie",
+      "name": "Yasaka Wallie",
+      "brand": "Yasaka",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Yasaka Wallie — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "yasaka-wallie.jpg",
+      "imagePath": "/assets/rubbers/yasaka-wallie.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/391",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/391_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "nittaku-pimple-slide",
+      "name": "Nittaku Pimple Slide",
+      "brand": "Nittaku",
+      "category": "Short Pips",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Nittaku Pimple Slide — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "nittaku-pimple-slide.jpg",
+      "imagePath": "/assets/rubbers/nittaku-pimple-slide.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/240",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/240_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "stiga-vertical-20",
+      "name": "Stiga Vertical 20",
+      "brand": "Stiga",
+      "category": "Long Pips",
+      "thicknesses": [
+        "OX",
+        "0.5",
+        "1.0"
+      ],
+      "specs": {},
+      "description": "STIGA Vertical and Horizontal are our latest long pimple rubbers, developed in close collaboration with former Japanese National Team player Masato Shino. The pimple structure of the Horizontal 20 and Horizontal 55 is placed in a horizontal angle providing more effective spin and a variety in your game. The pimple structure for Vertical 20 and Vertical 55 is placed in a vertical angle providing extra control and stability in your defensive strokes. The Vertical 20 and Horizontal 20 have an extra soft 20-degree hardness of the sponge while the Vertical 55 and Horizontal 55 have a 55-degree sponge, giving the player using the 20-degree more control and feeling for all kinds of defensive strokes. These rubbers are made in Japan and developed specially for the ABS-ball to increase the spin of the modern defensive game. Vertical pimple structure with 20-degree sponge hardness. • Vertical pimple structure. • 20-degree sponge hardness. • Extra control and stability for defensive strokes. • Best suited for players who play safely. • Developed for the ABS-ball.",
+      "highlights": [
+        "STIGA Vertical and Horizontal are our latest long pimple rubbers, developed in close collaboration with former Japanese National Team player Masato Shino.",
+        "The pimple structure of the Horizontal 20 and Horizontal 55 is placed in a horizontal angle providing more effective spin and a variety in your game.",
+        "The pimple structure for Vertical 20 and Vertical 55 is placed in a vertical angle providing extra control and stability in your defensive strokes.",
+        "These rubbers are made in Japan and developed specially for the ABS-ball to increase the spin of the modern defensive game."
+      ],
+      "imageFile": "stiga-vertical-20.jpg",
+      "imagePath": "/assets/rubbers/stiga-vertical-20.jpg",
+      "sourceUrl": "https://www.dandoy-sports.com/stiga-vertical-20.html",
+      "originalImageUrl": "https://www.dandoy-sports.com/media/catalog/product/cache/7800bb778a954cb4c97ef3c76a1a4610/v/e/vertical20_2.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
+    },
+    {
+      "slug": "butterfly-bryce-fx",
+      "name": "Butterfly Bryce-FX",
+      "brand": "Butterfly",
+      "category": "Inverted",
+      "thicknesses": [
+        "2.0",
+        "Max"
+      ],
+      "specs": {},
+      "description": "Butterfly Bryce-FX — professional table tennis rubber used on the WTT circuit.",
+      "highlights": [],
+      "imageFile": "butterfly-bryce-fx.jpg",
+      "imagePath": "/assets/rubbers/butterfly-bryce-fx.jpg",
+      "sourceUrl": "https://tabletennis-reference.com/rubber/detail/16",
+      "originalImageUrl": "https://tabletennis-reference.com/images/rubber/16_1_450.jpg",
+      "estimatedSales": 40000,
+      "recentPopularity": 5.7
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:22:15.803Z",
+  "generatedAt": "2026-12-12T10:39:40.816Z",
   "summary": {
     "totalPlayers": 479,
     "completeRackets": 379,
@@ -27,9 +27,9 @@
       "UNKNOWN": 44
     },
     "catalogLinks": {
-      "bladesLinked": 278,
-      "forehandRubbersLinked": 409,
-      "backhandRubbersLinked": 389
+      "bladesLinked": 391,
+      "forehandRubbersLinked": 455,
+      "backhandRubbersLinked": 436
     },
     "wttRankingWeek": "2026-W50 (2026-12-07)",
     "wttHeadshotsUpgraded": 289,
@@ -685,8 +685,8 @@
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-3-neo-national-blue-sponge-39-degree-offensive-table-tennis-rubber",
+          "catalogName": "DHS Hurricane 3 Neo National Blue Sponge 39 Degree - Table Tennis Rubber"
         },
         "backhandRubber": {
           "name": "Butterfly Dignics 05",
@@ -1029,8 +1029,8 @@
         },
         "forehandRubber": {
           "name": "JOOLA Trinity Hugo Calderano Charge",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "joola-trinity-charged-hugo-calderano-rubber",
+          "catalogName": "JOOLA Trinity Charged Hugo Calderano - Table Tennis Rubber"
         },
         "backhandRubber": {
           "name": "JOOLA Trinity Hugo Calderano Dynamic",
@@ -1112,8 +1112,8 @@
       "racket": {
         "blade": {
           "name": "DHS Hurricane Long 5",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-long-5",
+          "catalogName": "DHS Hurricane Long 5"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
@@ -1268,8 +1268,8 @@
       "racket": {
         "blade": {
           "name": "DHS W968",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-w968",
+          "catalogName": "DHS W968"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 Neo",
@@ -1434,8 +1434,8 @@
       "racket": {
         "blade": {
           "name": "Nittaku Goriki Super Cut",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "nittaku-goriki-super-cut",
+          "catalogName": "Nittaku Goriki Super Cut"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
@@ -1597,8 +1597,8 @@
       "racket": {
         "blade": {
           "name": "DHS Hurricane Long 5",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-long-5",
+          "catalogName": "DHS Hurricane Long 5"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
@@ -1767,8 +1767,8 @@
       "racket": {
         "blade": {
           "name": "Andro Novacell OFF/S",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-novacell-off-s",
+          "catalogName": "Andro Novacell OFF/S"
         },
         "forehandRubber": {
           "name": "Andro NUZN 55",
@@ -1777,8 +1777,8 @@
         },
         "backhandRubber": {
           "name": "Dr. Neubauer A-B-S 3 Pro",
-          "catalogSlug": "dr-neubauer-rubber-a-b-s-3-pro",
-          "catalogName": "Dr. Neubauer Rubber A-B-S 3 Pro"
+          "catalogSlug": "dr-neubauer-abs-3-pro-anti-spin-rubber",
+          "catalogName": "Dr. Neubauer ABS 3 Pro - Anti Spin - Table Tennis Rubber"
         }
       },
       "verification": {
@@ -2014,8 +2014,8 @@
       "racket": {
         "blade": {
           "name": "Nittaku Goriki Super Cut",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "nittaku-goriki-super-cut",
+          "catalogName": "Nittaku Goriki Super Cut"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
@@ -2180,8 +2180,8 @@
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-3-neo-national-blue-sponge-39-degree-offensive-table-tennis-rubber",
+          "catalogName": "DHS Hurricane 3 Neo National Blue Sponge 39 Degree - Table Tennis Rubber"
         },
         "backhandRubber": {
           "name": "Butterfly Dignics 09C",
@@ -2341,8 +2341,8 @@
       "racket": {
         "blade": {
           "name": "Dynamic Jc",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-dynamic-jc",
+          "catalogName": "Tibhar Dynamic Jc"
         },
         "forehandRubber": {
           "name": "Tibhar Hybrid K3 PRO",
@@ -2823,13 +2823,13 @@
         },
         "forehandRubber": {
           "name": "Donic BlueGrip C2",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-bluegrip-c2-offensive-table-tennis-rubber",
+          "catalogName": "Donic BlueGrip C2 - Table Tennis Rubber"
         },
         "backhandRubber": {
           "name": "Donic BlueGrip C2",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-bluegrip-c2-offensive-table-tennis-rubber",
+          "catalogName": "Donic BlueGrip C2 - Table Tennis Rubber"
         }
       },
       "verification": {
@@ -2898,8 +2898,8 @@
       "racket": {
         "blade": {
           "name": "Tibhar Szocs Signature",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-szocs-signature",
+          "catalogName": "Tibhar Szocs Signature"
         },
         "forehandRubber": {
           "name": "Tibhar Quantum X PRO",
@@ -2981,18 +2981,18 @@
       "racket": {
         "blade": {
           "name": "Butterfly Mizutani Jun",
-          "catalogSlug": "butterfly-mizutani-jun-zlc-blade",
-          "catalogName": "Butterfly Mizutani Jun ZLC Blade"
+          "catalogSlug": "butterfly-mizutani-jun",
+          "catalogName": "Butterfly Mizutani Jun"
         },
         "forehandRubber": {
           "name": "Donic BlueGrip C2",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-bluegrip-c2-offensive-table-tennis-rubber",
+          "catalogName": "Donic BlueGrip C2 - Table Tennis Rubber"
         },
         "backhandRubber": {
           "name": "Donic Blue Star A1",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-blue-star-a1",
+          "catalogName": "Donic Blue Star A1"
         }
       },
       "verification": {
@@ -3390,8 +3390,8 @@
       "racket": {
         "blade": {
           "name": "Andro Synteliac ZCO OFF/S",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-synteliac-zco-offensive-table-tennis-blade",
+          "catalogName": "Andro Synteliac ZCO Offensive - Table Tennis Blade"
         },
         "forehandRubber": {
           "name": "Andro NUZN 55",
@@ -3472,8 +3472,8 @@
       "racket": {
         "blade": {
           "name": "DHS Hurricane Long 5",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-long-5",
+          "catalogName": "DHS Hurricane Long 5"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
@@ -3636,13 +3636,13 @@
         },
         "forehandRubber": {
           "name": "Donic Blue Star A1",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-blue-star-a1",
+          "catalogName": "Donic Blue Star A1"
         },
         "backhandRubber": {
           "name": "Donic Blue Star A1",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-blue-star-a1",
+          "catalogName": "Donic Blue Star A1"
         }
       },
       "verification": {
@@ -3880,8 +3880,8 @@
       "racket": {
         "blade": {
           "name": "Butterfly Tomokazu Harimoto Innerforce ZLC",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-harimoto-innerforce-zlc-blade",
+          "catalogName": "Butterfly Harimoto Innerforce ZLC Blade"
         },
         "forehandRubber": {
           "name": "Butterfly Dignics 09C",
@@ -4251,8 +4251,8 @@
       "racket": {
         "blade": {
           "name": "Miyuu Kihara BINGO",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-miyuu-kihara-bingo",
+          "catalogName": "Tibhar Miyuu Kihara BINGO"
         },
         "forehandRubber": {
           "name": "Tibhar Hybrid K3 PRO",
@@ -4417,13 +4417,13 @@
       "racket": {
         "blade": {
           "name": "Nuytinck",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-nuytinck",
+          "catalogName": "Tibhar Nuytinck"
         },
         "forehandRubber": {
           "name": "Tibhar Hybrid K2 PRO",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-hybrid-k2-pro",
+          "catalogName": "Tibhar Hybrid K2 Pro"
         },
         "backhandRubber": {
           "name": "Tibhar Evolution MX-P",
@@ -4490,8 +4490,8 @@
       "racket": {
         "blade": {
           "name": "Yasaka Alnade",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "yasaka-alnade",
+          "catalogName": "Yasaka Alnade"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 Neo",
@@ -5078,13 +5078,13 @@
         },
         "forehandRubber": {
           "name": "Donic BlueGrip J1",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-bluegrip-j1",
+          "catalogName": "Donic BlueGrip J1 - Table Tennis Rubber"
         },
         "backhandRubber": {
           "name": "Donic Blue Star A1",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-blue-star-a1",
+          "catalogName": "Donic Blue Star A1"
         }
       },
       "verification": {
@@ -5490,8 +5490,8 @@
       "racket": {
         "blade": {
           "name": "DHS W968",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-w968",
+          "catalogName": "DHS W968"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 Neo",
@@ -5571,8 +5571,8 @@
       "racket": {
         "blade": {
           "name": "XIOM AN JAEHYUN TMX i",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "xiom-an-jaehyun-tmx-i",
+          "catalogName": "XIOM An Jaehyun TMX i"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 Neo",
@@ -6216,8 +6216,8 @@
       "racket": {
         "blade": {
           "name": "Iv-l Balsa",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-iv-l-balsa",
+          "catalogName": "Tibhar Iv-l Balsa"
         },
         "forehandRubber": {
           "name": "Tibhar Evolution EL-P",
@@ -6683,8 +6683,8 @@
       "racket": {
         "blade": {
           "name": "Butterfly Jun Mizutani",
-          "catalogSlug": "butterfly-mizutani-jun-zlc-blade",
-          "catalogName": "Butterfly Mizutani Jun ZLC Blade"
+          "catalogSlug": "butterfly-mizutani-jun",
+          "catalogName": "Butterfly Mizutani Jun"
         },
         "forehandRubber": {
           "name": "Tibhar Hybrid K3 PRO",
@@ -7239,8 +7239,8 @@
       "racket": {
         "blade": {
           "name": "Person CFZ",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-persson-cfz",
+          "catalogName": "Donic Persson CFZ"
         },
         "forehandRubber": {
           "name": "Donic Bluefire M3",
@@ -7249,8 +7249,8 @@
         },
         "backhandRubber": {
           "name": "Akuda S3",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-acuda-s3",
+          "catalogName": "Donic Acuda S3 - Table Tennis Rubber"
         }
       },
       "verification": {
@@ -7808,8 +7808,8 @@
       "racket": {
         "blade": {
           "name": "Nuytinck",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-nuytinck",
+          "catalogName": "Tibhar Nuytinck"
         },
         "forehandRubber": {
           "name": "Tibhar Hybrid K3 PRO",
@@ -7887,8 +7887,8 @@
         "blade": null,
         "forehandRubber": {
           "name": "Donic Blue Star A1",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-blue-star-a1",
+          "catalogName": "Donic Blue Star A1"
         },
         "backhandRubber": {
           "name": "Donic Bluestorm PRO",
@@ -8039,8 +8039,8 @@
       "racket": {
         "blade": {
           "name": "DHS Hurricane Long 5",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-long-5",
+          "catalogName": "DHS Hurricane Long 5"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
@@ -8049,8 +8049,8 @@
         },
         "backhandRubber": {
           "name": "DHS Hurricane8-80",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-8-80-table-tennis-rubber",
+          "catalogName": "DHS Hurricane 8-80 - Table Tennis Rubber"
         }
       },
       "verification": {
@@ -8498,8 +8498,8 @@
         },
         "forehandRubber": {
           "name": "Flarestorm II",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-flarestorm-ii",
+          "catalogName": "Butterfly Flarestorm II"
         },
         "backhandRubber": {
           "name": "Butterfly Dignics 09C",
@@ -8885,8 +8885,8 @@
       "racket": {
         "blade": {
           "name": "DHS Hurricane Long 5",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-long-5",
+          "catalogName": "DHS Hurricane Long 5"
         },
         "forehandRubber": {
           "name": "Donic Bluefire M3",
@@ -9445,8 +9445,8 @@
       "racket": {
         "blade": {
           "name": "Joo Saehyuk",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-joo-sae-hyuk",
+          "catalogName": "Butterfly Joo Sae-hyuk"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -9757,13 +9757,13 @@
         },
         "forehandRubber": {
           "name": "Donic Blue Star A1",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-blue-star-a1",
+          "catalogName": "Donic Blue Star A1"
         },
         "backhandRubber": {
           "name": "Donic BlueGrip C2",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-bluegrip-c2-offensive-table-tennis-rubber",
+          "catalogName": "Donic BlueGrip C2 - Table Tennis Rubber"
         }
       },
       "verification": {
@@ -9832,8 +9832,8 @@
       "racket": {
         "blade": {
           "name": "DHS Hurricane Long 5",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-long-5",
+          "catalogName": "DHS Hurricane Long 5"
         },
         "forehandRubber": {
           "name": "Victas V > 15 Extra",
@@ -10344,8 +10344,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Ebenholz NCT V",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-ebenholz-nct-v",
+          "catalogName": "Stiga Ebenholz NCT V"
         },
         "forehandRubber": {
           "name": "Tibhar Evolution MX-P",
@@ -10501,8 +10501,8 @@
       "racket": {
         "blade": {
           "name": "Tibhar Shang Kun Hybrid AC",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-shang-kun-hybrid-ac",
+          "catalogName": "Tibhar Shang Kun Hybrid AC"
         },
         "forehandRubber": {
           "name": "Tibhar Hybrid K3 PRO",
@@ -10718,8 +10718,8 @@
       "racket": {
         "blade": {
           "name": "JOOLA Rosskopf Emotion",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "joola-rosskopf-emotion",
+          "catalogName": "JOOLA Rosskopf Emotion"
         },
         "forehandRubber": {
           "name": "JOOLA Dynaryz Agr",
@@ -11116,8 +11116,8 @@
         },
         "backhandRubber": {
           "name": "SuperSpinpips",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-superspinpips",
+          "catalogName": "Victas SuperSpinpips"
         }
       },
       "verification": {
@@ -11193,8 +11193,8 @@
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-3-neo-national-blue-sponge-39-degree-offensive-table-tennis-rubber",
+          "catalogName": "DHS Hurricane 3 Neo National Blue Sponge 39 Degree - Table Tennis Rubber"
         },
         "backhandRubber": {
           "name": "Butterfly Dignics 09C",
@@ -11261,13 +11261,13 @@
       "racket": {
         "blade": {
           "name": "Butterfly Innerforce AL",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-innerforce-al",
+          "catalogName": "Butterfly Innerforce AL"
         },
         "forehandRubber": {
           "name": "Flarestorm II",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-flarestorm-ii",
+          "catalogName": "Butterfly Flarestorm II"
         },
         "backhandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -11419,13 +11419,13 @@
       "racket": {
         "blade": {
           "name": "Stiga NCT V",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-intensity-nct",
+          "catalogName": "Stiga Intensity NCT"
         },
         "forehandRubber": {
           "name": "Stiga Calibra Lt Spin",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-calibra-lt-spin",
+          "catalogName": "Stiga Calibra LT Spin"
         },
         "backhandRubber": {
           "name": "Stiga Royal",
@@ -11656,8 +11656,8 @@
       "racket": {
         "blade": {
           "name": "Andro Synteliac ZCO OFF/S",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-synteliac-zco-offensive-table-tennis-blade",
+          "catalogName": "Andro Synteliac ZCO Offensive - Table Tennis Blade"
         },
         "forehandRubber": {
           "name": "Andro NUZN 55",
@@ -11730,13 +11730,13 @@
         },
         "forehandRubber": {
           "name": "Super Spinpips Chop II",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tsp-super-spinpips-chop-2-sponge-table-tennis-rubber",
+          "catalogName": "TSP Super Spinpips Chop 2 Sponge"
         },
         "backhandRubber": {
           "name": "Carl P-1R OX",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-curl-p1v-long-pips-table-tennis-rubber",
+          "catalogName": "Victas Curl P1V - Long Pips"
         }
       },
       "verification": {
@@ -11882,8 +11882,8 @@
       "racket": {
         "blade": {
           "name": "Magnass",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-magnass",
+          "catalogName": "Victas Magnass"
         },
         "forehandRubber": {
           "name": "Victas VO＞102",
@@ -11957,8 +11957,8 @@
       "racket": {
         "blade": {
           "name": "DHS Hurricane Long 5",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-long-5",
+          "catalogName": "DHS Hurricane Long 5"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -12424,13 +12424,13 @@
         },
         "forehandRubber": {
           "name": "Donic BlueGrip C2",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-bluegrip-c2-offensive-table-tennis-rubber",
+          "catalogName": "Donic BlueGrip C2 - Table Tennis Rubber"
         },
         "backhandRubber": {
           "name": "Donic BlueGrip C2",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-bluegrip-c2-offensive-table-tennis-rubber",
+          "catalogName": "Donic BlueGrip C2 - Table Tennis Rubber"
         }
       },
       "verification": {
@@ -12581,13 +12581,13 @@
       "racket": {
         "blade": {
           "name": "NI XIA LIAN The LNI XIA LIAN",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-ni-xia-lian",
+          "catalogName": "Victas Ni Xia Lian"
         },
         "forehandRubber": {
           "name": "Carl P-1R OX",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-curl-p1v-long-pips-table-tennis-rubber",
+          "catalogName": "Victas Curl P1V - Long Pips"
         },
         "backhandRubber": {
           "name": "Victas VO＞102",
@@ -12986,8 +12986,8 @@
         },
         "backhandRubber": {
           "name": "TSP Curl P1 R",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-curl-p1v-long-pips-table-tennis-rubber",
+          "catalogName": "Victas Curl P1V - Long Pips"
         }
       },
       "verification": {
@@ -13057,8 +13057,8 @@
       "racket": {
         "blade": {
           "name": "JOOLA Aruna OFF",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "joola-aruna-off",
+          "catalogName": "JOOLA Aruna OFF"
         },
         "forehandRubber": {
           "name": "GEWO Nexxus EL Pro 53 Hard",
@@ -13361,8 +13361,8 @@
       "racket": {
         "blade": {
           "name": "Butterfly Tomokazu Harimoto Innerforce ALC",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-harimoto-innerforce-alc-blade",
+          "catalogName": "Butterfly Harimoto Innerforce ALC Blade"
         },
         "forehandRubber": {
           "name": "Butterfly Dignics 09C",
@@ -13817,13 +13817,13 @@
         },
         "forehandRubber": {
           "name": "Donic BlueGrip J1",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-bluegrip-j1",
+          "catalogName": "Donic BlueGrip J1 - Table Tennis Rubber"
         },
         "backhandRubber": {
           "name": "Dr. Neubauer A-B-S 3 Anti-Spin",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dr-neubauer-abs-3-anti-spin-table-tennis-rubber",
+          "catalogName": "Dr. Neubauer ABS 3 - Anti Spin"
         }
       },
       "verification": {
@@ -14131,8 +14131,8 @@
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-3-neo-national-blue-sponge-39-degree-offensive-table-tennis-rubber",
+          "catalogName": "DHS Hurricane 3 Neo National Blue Sponge 39 Degree - Table Tennis Rubber"
         },
         "backhandRubber": {
           "name": "Butterfly Dignics 05",
@@ -14753,8 +14753,8 @@
         },
         "forehandRubber": {
           "name": "Andro Rasant Grip",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-rasant-grip",
+          "catalogName": "Andro Rasant Grip"
         },
         "backhandRubber": {
           "name": "Xiom Vega Japan",
@@ -14902,8 +14902,8 @@
       "racket": {
         "blade": {
           "name": "Andro Treiber Fo OFF/S",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-treiber-fo-offensive-s-table-tennis-blade",
+          "catalogName": "Andro Treiber FO Offensive S – Table Tennis Blade"
         },
         "forehandRubber": {
           "name": "Andro Rasanter R53",
@@ -15283,8 +15283,8 @@
       "racket": {
         "blade": {
           "name": "Nuytinck",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-nuytinck",
+          "catalogName": "Tibhar Nuytinck"
         },
         "forehandRubber": {
           "name": "Tibhar Hybrid K3",
@@ -15359,13 +15359,13 @@
         },
         "forehandRubber": {
           "name": "Andro Rasant",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-rasant",
+          "catalogName": "Andro Rasant"
         },
         "backhandRubber": {
           "name": "Andro Rasant Turbo",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-rasant-turbo",
+          "catalogName": "Andro Rasant Turbo"
         }
       },
       "verification": {
@@ -15435,8 +15435,8 @@
       "racket": {
         "blade": {
           "name": "JOOLA Rosskopf Emotion",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "joola-rosskopf-emotion",
+          "catalogName": "JOOLA Rosskopf Emotion"
         },
         "forehandRubber": {
           "name": "JOOLA Rhyzm-p",
@@ -15832,8 +15832,8 @@
       "racket": {
         "blade": {
           "name": "Victas Quartet AFC",
-          "catalogSlug": "victas-quartet-afc-super-fast-offensive-table-tennis-blade",
-          "catalogName": "Victas Quartet AFC  - Super Fast Offensive+ Table Tennis Blade"
+          "catalogSlug": "victas-quartet-afc",
+          "catalogName": "Victas Quartet AFC"
         },
         "forehandRubber": {
           "name": "Victas V>15 Sticky",
@@ -15914,8 +15914,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Clipper Cc",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-clipper-cc",
+          "catalogName": "Stiga Clipper CC"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -16005,8 +16005,8 @@
         },
         "backhandRubber": {
           "name": "Andro Rasant Grip",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-rasant-grip",
+          "catalogName": "Andro Rasant Grip"
         }
       },
       "verification": {
@@ -16138,8 +16138,8 @@
       "racket": {
         "blade": {
           "name": "Butterfly Mizutani Jun",
-          "catalogSlug": "butterfly-mizutani-jun-zlc-blade",
-          "catalogName": "Butterfly Mizutani Jun ZLC Blade"
+          "catalogSlug": "butterfly-mizutani-jun",
+          "catalogName": "Butterfly Mizutani Jun"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -16213,8 +16213,8 @@
       "racket": {
         "blade": {
           "name": "DHS Hurricane Long 5",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-long-5",
+          "catalogName": "DHS Hurricane Long 5"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
@@ -16361,8 +16361,8 @@
       "racket": {
         "blade": {
           "name": "Butterfly Tomokazu Harimoto Innerforce ALC",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-harimoto-innerforce-alc-blade",
+          "catalogName": "Butterfly Harimoto Innerforce ALC Blade"
         },
         "forehandRubber": {
           "name": "Butterfly Zyre-03",
@@ -16733,8 +16733,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Ebenholz NCT V",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-ebenholz-nct-v",
+          "catalogName": "Stiga Ebenholz NCT V"
         },
         "forehandRubber": {
           "name": "Butterfly Dignics 09C",
@@ -16972,8 +16972,8 @@
       "racket": {
         "blade": {
           "name": "Masamune",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "yasaka-masamune",
+          "catalogName": "Yasaka Masamune"
         },
         "forehandRubber": {
           "name": "Yasaka Rakza Z Extra Hard",
@@ -17040,8 +17040,8 @@
       "racket": {
         "blade": {
           "name": "Dyjas Ultra Power",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-dyjas-ultra-power",
+          "catalogName": "Donic Dyjas Ultra Power"
         },
         "forehandRubber": {
           "name": "Donic Bluefire M1",
@@ -17202,8 +17202,8 @@
       "racket": {
         "blade": {
           "name": "DHS Hurricane LONG 5 National (W968)",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-long-5",
+          "catalogName": "DHS Hurricane Long 5"
         },
         "forehandRubber": {
           "name": "Butterfly Dignics 09C",
@@ -17439,8 +17439,8 @@
         },
         "forehandRubber": {
           "name": "Stiga Mantra H",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-mantra-h",
+          "catalogName": "Stiga Mantra H"
         },
         "backhandRubber": {
           "name": "Donic Acuda Blue P2",
@@ -17503,18 +17503,18 @@
       "racket": {
         "blade": {
           "name": "Tray bar queue off",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-treiber-q-off",
+          "catalogName": "Andro Treiber Q OFF"
         },
         "forehandRubber": {
           "name": "Andro Rasant Powergrip",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-rasant-powergrip",
+          "catalogName": "Andro Rasant Powergrip"
         },
         "backhandRubber": {
           "name": "Andro Rasant Grip",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-rasant-grip",
+          "catalogName": "Andro Rasant Grip"
         }
       },
       "verification": {
@@ -17661,8 +17661,8 @@
         },
         "backhandRubber": {
           "name": "Stiga Calibra LT",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-calibra-lt",
+          "catalogName": "Stiga Calibra LT"
         }
       },
       "verification": {
@@ -17796,8 +17796,8 @@
       "racket": {
         "blade": {
           "name": "Andro Synteliac ZCO OFF/S",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-synteliac-zco-offensive-table-tennis-blade",
+          "catalogName": "Andro Synteliac ZCO Offensive - Table Tennis Blade"
         },
         "forehandRubber": {
           "name": "Andro Rasanter C53",
@@ -18247,8 +18247,8 @@
       "racket": {
         "blade": {
           "name": "DHS W968",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-w968",
+          "catalogName": "DHS W968"
         },
         "forehandRubber": {
           "name": "Tibhar Hybrid K3",
@@ -18533,8 +18533,8 @@
       "racket": {
         "blade": {
           "name": "Ma Long 7",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "nittaku-ma-long-7",
+          "catalogName": "Nittaku Ma Long 7"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 Neo",
@@ -18612,8 +18612,8 @@
       "racket": {
         "blade": {
           "name": "DHS Hurricane Long 5",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-long-5",
+          "catalogName": "DHS Hurricane Long 5"
         },
         "forehandRubber": {
           "name": "Nittaku Genextion V2C",
@@ -19193,8 +19193,8 @@
         },
         "backhandRubber": {
           "name": "DHS Hurricane8-80",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-8-80-table-tennis-rubber",
+          "catalogName": "DHS Hurricane 8-80 - Table Tennis Rubber"
         }
       },
       "verification": {
@@ -19260,8 +19260,8 @@
         },
         "backhandRubber": {
           "name": "Victas Curl P-H OX",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-curl-p-h-ox",
+          "catalogName": "Victas Curl P-H OX"
         }
       },
       "verification": {
@@ -19543,8 +19543,8 @@
         },
         "backhandRubber": {
           "name": "Carl P-1R OX",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-curl-p1v-long-pips-table-tennis-rubber",
+          "catalogName": "Victas Curl P1V - Long Pips"
         }
       },
       "verification": {
@@ -19606,13 +19606,13 @@
         },
         "forehandRubber": {
           "name": "Stiga Mantra H",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-mantra-h",
+          "catalogName": "Stiga Mantra H"
         },
         "backhandRubber": {
           "name": "Stiga Mantra H",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-mantra-h",
+          "catalogName": "Stiga Mantra H"
         }
       },
       "verification": {
@@ -20039,8 +20039,8 @@
         },
         "backhandRubber": {
           "name": "Carl P-1R OX",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-curl-p1v-long-pips-table-tennis-rubber",
+          "catalogName": "Victas Curl P1V - Long Pips"
         }
       },
       "verification": {
@@ -20507,8 +20507,8 @@
       "racket": {
         "blade": {
           "name": "Butterfly Tomokazu Harimoto Innerforce ZLC",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-harimoto-innerforce-zlc-blade",
+          "catalogName": "Butterfly Harimoto Innerforce ZLC Blade"
         },
         "forehandRubber": {
           "name": "Butterfly Dignics 05",
@@ -20653,8 +20653,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Ebenholz NCT V",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-ebenholz-nct-v",
+          "catalogName": "Stiga Ebenholz NCT V"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
@@ -20803,8 +20803,8 @@
       "racket": {
         "blade": {
           "name": "LIU Shiwen ZLF",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-liu-shiwen-zlf",
+          "catalogName": "Butterfly LIU Shiwen ZLF"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -20813,8 +20813,8 @@
         },
         "backhandRubber": {
           "name": "Butterfly Spin Art",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-spin-art",
+          "catalogName": "Butterfly Spin Art"
         }
       },
       "verification": {
@@ -20875,8 +20875,8 @@
       "racket": {
         "blade": {
           "name": "DHS W968",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-w968",
+          "catalogName": "DHS W968"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
@@ -21037,8 +21037,8 @@
       "racket": {
         "blade": {
           "name": "Intensity NCT",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-intensity-nct",
+          "catalogName": "Stiga Intensity NCT"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
@@ -21117,8 +21117,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Carbonado 145",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-carbonado-145",
+          "catalogName": "Stiga Carbonado 145"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 Neo",
@@ -21195,8 +21195,8 @@
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-3-neo-national-blue-sponge-39-degree-offensive-table-tennis-rubber",
+          "catalogName": "DHS Hurricane 3 Neo National Blue Sponge 39 Degree - Table Tennis Rubber"
         },
         "backhandRubber": {
           "name": "Butterfly Dignics 09C",
@@ -21263,8 +21263,8 @@
       "racket": {
         "blade": {
           "name": "DHS Hurricane Long 3",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-long-3",
+          "catalogName": "DHS Hurricane Long 3"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 Neo",
@@ -21475,13 +21475,13 @@
         "blade": null,
         "forehandRubber": {
           "name": "Butterfly Spin Art",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-spin-art",
+          "catalogName": "Butterfly Spin Art"
         },
         "backhandRubber": {
           "name": "Attack 8",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "armstrong-attack-8",
+          "catalogName": "Armstrong Attack 8"
         }
       },
       "verification": {
@@ -21619,8 +21619,8 @@
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 National (Blue Sponge)",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-3-neo-national-blue-sponge-39-degree-offensive-table-tennis-rubber",
+          "catalogName": "DHS Hurricane 3 Neo National Blue Sponge 39 Degree - Table Tennis Rubber"
         },
         "backhandRubber": {
           "name": "Butterfly Dignics 09C",
@@ -22194,8 +22194,8 @@
       "racket": {
         "blade": {
           "name": "Joo Saehyuk",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-joo-sae-hyuk",
+          "catalogName": "Butterfly Joo Sae-hyuk"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 64",
@@ -22204,8 +22204,8 @@
         },
         "backhandRubber": {
           "name": "Carl P-1R OX",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-curl-p1v-long-pips-table-tennis-rubber",
+          "catalogName": "Victas Curl P1V - Long Pips"
         }
       },
       "verification": {
@@ -22506,8 +22506,8 @@
       "racket": {
         "blade": {
           "name": "Butterfly Hadraw Sr",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-hadraw-sr",
+          "catalogName": "Butterfly Hadraw SR"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -22729,8 +22729,8 @@
       "racket": {
         "blade": {
           "name": "DHS Hurricane Long 5",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-long-5",
+          "catalogName": "DHS Hurricane Long 5"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 Neo",
@@ -22801,8 +22801,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Rosewood NCT V",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-rosewood-nct-v",
+          "catalogName": "Stiga Rosewood NCT V"
         },
         "forehandRubber": {
           "name": "DHS Skyline 3 NEO",
@@ -22946,8 +22946,8 @@
         "forehandRubber": null,
         "backhandRubber": {
           "name": "Flarestorm II",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-flarestorm-ii",
+          "catalogName": "Butterfly Flarestorm II"
         }
       },
       "verification": {
@@ -23071,8 +23071,8 @@
       "racket": {
         "blade": {
           "name": "Joo Saehyuk",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-joo-sae-hyuk",
+          "catalogName": "Butterfly Joo Sae-hyuk"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -23138,8 +23138,8 @@
       "racket": {
         "blade": {
           "name": "Butterfly Tomokazu Harimoto Innerforce ZLC",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-harimoto-innerforce-zlc-blade",
+          "catalogName": "Butterfly Harimoto Innerforce ZLC Blade"
         },
         "forehandRubber": {
           "name": "Butterfly Dignics 05",
@@ -23283,8 +23283,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Rosewood NCT V",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-rosewood-nct-v",
+          "catalogName": "Stiga Rosewood NCT V"
         },
         "forehandRubber": {
           "name": "XIOM Vega Pro",
@@ -23352,8 +23352,8 @@
       "racket": {
         "blade": {
           "name": "JOOLA Greenline Fast",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "joola-greenline-fast",
+          "catalogName": "JOOLA Greenline Fast"
         },
         "forehandRubber": {
           "name": "JOOLA Rhyzm",
@@ -23562,8 +23562,8 @@
       "racket": {
         "blade": {
           "name": "Defense Pro",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-defense-pro",
+          "catalogName": "Tibhar Defense Pro"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -24143,8 +24143,8 @@
       "racket": {
         "blade": {
           "name": "Joo Saehyuk",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-joo-sae-hyuk",
+          "catalogName": "Butterfly Joo Sae-hyuk"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05 Hard",
@@ -24358,8 +24358,8 @@
       "racket": {
         "blade": {
           "name": "Kim Kyung Ah",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "nittaku-kim-kyung-ah",
+          "catalogName": "Nittaku Kim Kyung Ah"
         },
         "forehandRubber": null,
         "backhandRubber": {
@@ -24428,8 +24428,8 @@
         },
         "forehandRubber": {
           "name": "Stiga Mantra M",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-mantra-m",
+          "catalogName": "Stiga Mantra M"
         },
         "backhandRubber": null
       },
@@ -24491,8 +24491,8 @@
       "racket": {
         "blade": {
           "name": "E. Lebesson",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-e-lebesson",
+          "catalogName": "Tibhar E. Lebesson"
         },
         "forehandRubber": {
           "name": "Tibhar Hybrid K3",
@@ -24561,8 +24561,8 @@
       "racket": {
         "blade": {
           "name": "Joo Saehyuk",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-joo-sae-hyuk",
+          "catalogName": "Butterfly Joo Sae-hyuk"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -24771,8 +24771,8 @@
       "racket": {
         "blade": {
           "name": "Yuto DEF",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-yuto-def",
+          "catalogName": "Tibhar Yuto DEF"
         },
         "forehandRubber": {
           "name": "Tibhar Hybrid Mk",
@@ -24781,8 +24781,8 @@
         },
         "backhandRubber": {
           "name": "Speedy soft MY",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-speedy-soft-my",
+          "catalogName": "Tibhar Speedy soft MY"
         }
       },
       "verification": {
@@ -25062,13 +25062,13 @@
       "racket": {
         "blade": {
           "name": "Def play Senzo",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-defplay-senso",
+          "catalogName": "Donic Defplay Senso"
         },
         "forehandRubber": {
           "name": "Donic Bluefire JP 01",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-bluefire-jp-01",
+          "catalogName": "Donic Bluefire JP 01"
         },
         "backhandRubber": null
       },
@@ -25211,8 +25211,8 @@
       "racket": {
         "blade": {
           "name": "Li Qian",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-li-qian",
+          "catalogName": "Tibhar Li Qian"
         },
         "forehandRubber": {
           "name": "Tibhar Evolution MX-P",
@@ -25283,8 +25283,8 @@
       "racket": {
         "blade": {
           "name": "Victas Koki Niwa Wood",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-koki-niwa-wood",
+          "catalogName": "Victas Koki Niwa Wood"
         },
         "forehandRubber": {
           "name": "Victas V＞15 Extra",
@@ -25353,8 +25353,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Clipper Cr Wrb",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-clipper-cr-offensive-table-tennis-blade",
+          "catalogName": "Stiga Clipper CR Offensive Table Tennis Blade"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -25421,18 +25421,18 @@
       "racket": {
         "blade": {
           "name": "Ovtcharov Senso V1",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-ovtcharov-senso-v1",
+          "catalogName": "Donic Ovtcharov Senso V1"
         },
         "forehandRubber": {
           "name": "Donic Coppa JO Gold",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-coppa-jo-gold",
+          "catalogName": "Donic Coppa JO Gold"
         },
         "backhandRubber": {
           "name": "Donic Coppa JO Platinum",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-coppa-jo-platinum",
+          "catalogName": "Donic Coppa JO Platinum"
         }
       },
       "verification": {
@@ -25495,13 +25495,13 @@
         },
         "forehandRubber": {
           "name": "Stiga Calibra Lt",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-calibra-lt",
+          "catalogName": "Stiga Calibra LT"
         },
         "backhandRubber": {
           "name": "Boost Tc",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-boost-tc",
+          "catalogName": "Stiga Boost Tc"
         }
       },
       "verification": {
@@ -25764,8 +25764,8 @@
       "racket": {
         "blade": {
           "name": "athenes wood",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-athenes-wood",
+          "catalogName": "Victas athenes wood"
         },
         "forehandRubber": {
           "name": "Victas V>22 Double Extra",
@@ -25774,8 +25774,8 @@
         },
         "backhandRubber": {
           "name": "Attack 8",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "armstrong-attack-8",
+          "catalogName": "Armstrong Attack 8"
         }
       },
       "verification": {
@@ -25971,8 +25971,8 @@
       "racket": {
         "blade": {
           "name": "Yoshida Kaii CS",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-yoshida-kaii-cs",
+          "catalogName": "Butterfly Yoshida Kaii CS"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 64",
@@ -26036,8 +26036,8 @@
       "racket": {
         "blade": {
           "name": "Joo Saehyuk",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-joo-sae-hyuk",
+          "catalogName": "Butterfly Joo Sae-hyuk"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -26404,8 +26404,8 @@
       "racket": {
         "blade": {
           "name": "Defence III",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-defence-iii",
+          "catalogName": "Butterfly Defence III"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -26604,18 +26604,18 @@
       "racket": {
         "blade": {
           "name": "Kim Kyung Ah",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "nittaku-kim-kyung-ah",
+          "catalogName": "Nittaku Kim Kyung Ah"
         },
         "forehandRubber": {
           "name": "Narucross EX Hard",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "nittaku-narucross-ex-hard",
+          "catalogName": "Nittaku Narucross EX Hard"
         },
         "backhandRubber": {
           "name": "Screw soft",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "nittaku-screw-soft",
+          "catalogName": "Nittaku Screw soft"
         }
       },
       "verification": {
@@ -26744,8 +26744,8 @@
       "racket": {
         "blade": {
           "name": "Victas Koki Niwa Wood",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-koki-niwa-wood",
+          "catalogName": "Victas Koki Niwa Wood"
         },
         "forehandRubber": {
           "name": "Victas V＞15 Extra",
@@ -26884,8 +26884,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Clipper Wood Wrb",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-clipper-cr-offensive-table-tennis-blade",
+          "catalogName": "Stiga Clipper CR Offensive Table Tennis Blade"
         },
         "forehandRubber": null,
         "backhandRubber": {
@@ -27029,8 +27029,8 @@
         },
         "backhandRubber": {
           "name": "Carl P-1R OX",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-curl-p1v-long-pips-table-tennis-rubber",
+          "catalogName": "Victas Curl P1V - Long Pips"
         }
       },
       "verification": {
@@ -27093,13 +27093,13 @@
         },
         "forehandRubber": {
           "name": "Yola topspin C",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "joola-topspin-c",
+          "catalogName": "JOOLA Topspin C"
         },
         "backhandRubber": {
           "name": "JOOLA Octopus",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "joola-octopus",
+          "catalogName": "JOOLA Octopus"
         }
       },
       "verification": {
@@ -27438,18 +27438,18 @@
       "racket": {
         "blade": {
           "name": "Stiga Ebenholz NCT V",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-ebenholz-nct-v",
+          "catalogName": "Stiga Ebenholz NCT V"
         },
         "forehandRubber": {
           "name": "Stiga Calibra Lt Spin",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-calibra-lt-spin",
+          "catalogName": "Stiga Calibra LT Spin"
         },
         "backhandRubber": {
           "name": "Stiga Calibra Lt Spin",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-calibra-lt-spin",
+          "catalogName": "Stiga Calibra LT Spin"
         }
       },
       "verification": {
@@ -27520,13 +27520,13 @@
       "racket": {
         "blade": {
           "name": "JOOLA Rossi Force",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "joola-rossi-force",
+          "catalogName": "JOOLA Rossi Force"
         },
         "forehandRubber": {
           "name": "Buffalo",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dr-neubauer-buffalo",
+          "catalogName": "Dr. Neubauer Buffalo"
         },
         "backhandRubber": {
           "name": "Dr. Neubauer Killer",
@@ -27739,8 +27739,8 @@
       "racket": {
         "blade": {
           "name": "Butterfly Mizutani Jun",
-          "catalogSlug": "butterfly-mizutani-jun-zlc-blade",
-          "catalogName": "Butterfly Mizutani Jun ZLC Blade"
+          "catalogSlug": "butterfly-mizutani-jun",
+          "catalogName": "Butterfly Mizutani Jun"
         },
         "forehandRubber": null,
         "backhandRubber": null
@@ -27801,8 +27801,8 @@
       "racket": {
         "blade": {
           "name": "Andro Treiber Co OFF/S",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-treiber-co-offensive-table-tennis-blade",
+          "catalogName": "Andro Treiber CO Offensive - Table Tennis Blade"
         },
         "forehandRubber": {
           "name": "Andro Rasanter C53",
@@ -28090,8 +28090,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Clipper Wood",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-clipper-classic-shakehand-blade",
+          "catalogName": "Stiga Clipper Classic Shakehand Blade"
         },
         "forehandRubber": {
           "name": "Nittaku Fastarc G-1",
@@ -28223,8 +28223,8 @@
       "racket": {
         "blade": {
           "name": "Joo Saehyuk",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-joo-sae-hyuk",
+          "catalogName": "Butterfly Joo Sae-hyuk"
         },
         "forehandRubber": {
           "name": "Butterfly Tackiness Chop",
@@ -28513,8 +28513,8 @@
       "racket": {
         "blade": {
           "name": "Tray bar Gee off",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-treiber-g-off",
+          "catalogName": "Andro Treiber G OFF"
         },
         "forehandRubber": {
           "name": "Andro NUZN 50",
@@ -28585,13 +28585,13 @@
       "racket": {
         "blade": {
           "name": "Stiga Clipper Cr Wrb",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-clipper-cr-offensive-table-tennis-blade",
+          "catalogName": "Stiga Clipper CR Offensive Table Tennis Blade"
         },
         "forehandRubber": {
           "name": "Flarestorm II",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-flarestorm-ii",
+          "catalogName": "Butterfly Flarestorm II"
         },
         "backhandRubber": {
           "name": "Butterfly Tenergy 05 FX",
@@ -28927,8 +28927,8 @@
       "racket": {
         "blade": {
           "name": "Joo Saehyuk",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-joo-sae-hyuk",
+          "catalogName": "Butterfly Joo Sae-hyuk"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -28999,8 +28999,8 @@
       "racket": {
         "blade": {
           "name": "DHS Hurricane Long 5",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "dhs-hurricane-long-5",
+          "catalogName": "DHS Hurricane Long 5"
         },
         "forehandRubber": {
           "name": "Donic BlueGrip C2",
@@ -29142,8 +29142,8 @@
         "blade": null,
         "forehandRubber": {
           "name": "Super Spinpips 21",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tsp-super-spinpips-21",
+          "catalogName": "TSP Super Spinpips 21"
         },
         "backhandRubber": null
       },
@@ -29480,13 +29480,13 @@
         "blade": null,
         "forehandRubber": {
           "name": "Cornilleau Target Pro GT-H47",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "cornilleau-target-pro-gt-h47",
+          "catalogName": "Cornilleau Target Pro GT-H47"
         },
         "backhandRubber": {
           "name": "Cornilleau Target Pro GT-H47",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "cornilleau-target-pro-gt-h47",
+          "catalogName": "Cornilleau Target Pro GT-H47"
         }
       },
       "verification": {
@@ -29551,13 +29551,13 @@
         },
         "forehandRubber": {
           "name": "XIOM Omega IV Euro",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "xiom-omega-iv-euro",
+          "catalogName": "XIOM Omega IV Euro"
         },
         "backhandRubber": {
           "name": "Carl P-3 software",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-curl-p3v-long-pips-table-tennis-rubber",
+          "catalogName": "Victas Curl P3V - Long Pips"
         }
       },
       "verification": {
@@ -30042,8 +30042,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Ebenholz NCT V",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-ebenholz-nct-v",
+          "catalogName": "Stiga Ebenholz NCT V"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 Neo",
@@ -30180,8 +30180,8 @@
       "racket": {
         "blade": {
           "name": "Donic Baum Esprit",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-baum-esprit",
+          "catalogName": "Donic Baum Esprit"
         },
         "forehandRubber": null,
         "backhandRubber": null
@@ -30245,8 +30245,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Clipper CC",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-clipper-cc",
+          "catalogName": "Stiga Clipper CC"
         },
         "forehandRubber": {
           "name": "Tibhar Evolution MX-P",
@@ -30455,8 +30455,8 @@
       "racket": {
         "blade": {
           "name": "Ma Long Five",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "nittaku-ma-long-five",
+          "catalogName": "Nittaku Ma Long Five"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 Neo",
@@ -30525,8 +30525,8 @@
       "racket": {
         "blade": {
           "name": "Latika Carbon",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "nittaku-latika-carbon",
+          "catalogName": "Nittaku Latika Carbon"
         },
         "forehandRubber": {
           "name": "Nittaku Fastarc G-1",
@@ -30535,8 +30535,8 @@
         },
         "backhandRubber": {
           "name": "Narucross EX Hard",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "nittaku-narucross-ex-hard",
+          "catalogName": "Nittaku Narucross EX Hard"
         }
       },
       "verification": {
@@ -30751,8 +30751,8 @@
         },
         "backhandRubber": {
           "name": "Super Spinpips Chop II",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tsp-super-spinpips-chop-2-sponge-table-tennis-rubber",
+          "catalogName": "TSP Super Spinpips Chop 2 Sponge"
         }
       },
       "verification": {
@@ -30884,8 +30884,8 @@
       "racket": {
         "blade": {
           "name": "Butterfly Timo Boll W5",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-timo-boll-w5",
+          "catalogName": "Butterfly Timo Boll W5"
         },
         "forehandRubber": null,
         "backhandRubber": null
@@ -31081,8 +31081,8 @@
       "racket": {
         "blade": {
           "name": "Def play Senzo",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-defplay-senso",
+          "catalogName": "Donic Defplay Senso"
         },
         "forehandRubber": null,
         "backhandRubber": {
@@ -31148,13 +31148,13 @@
       "racket": {
         "blade": {
           "name": "Amurutato",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-amultart-zl-carbon-blade",
+          "catalogName": "Butterfly Amultart ZL Carbon Blade"
         },
         "forehandRubber": {
           "name": "Flarestorm II",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-flarestorm-ii",
+          "catalogName": "Butterfly Flarestorm II"
         },
         "backhandRubber": {
           "name": "Butterfly Tenergy 05 FX",
@@ -31348,8 +31348,8 @@
       "racket": {
         "blade": {
           "name": "Butterfly Mizutani Jun",
-          "catalogSlug": "butterfly-mizutani-jun-zlc-blade",
-          "catalogName": "Butterfly Mizutani Jun ZLC Blade"
+          "catalogSlug": "butterfly-mizutani-jun",
+          "catalogName": "Butterfly Mizutani Jun"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -31559,13 +31559,13 @@
       "racket": {
         "blade": {
           "name": "Andro Treiber K OFF",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-treiber-k-off",
+          "catalogName": "Andro Treiber K OFF"
         },
         "forehandRubber": {
           "name": "Andro Rasant",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-rasant",
+          "catalogName": "Andro Rasant"
         },
         "backhandRubber": null
       },
@@ -31761,8 +31761,8 @@
       "racket": {
         "blade": {
           "name": "Joo Saehyuk",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-joo-sae-hyuk",
+          "catalogName": "Butterfly Joo Sae-hyuk"
         },
         "forehandRubber": {
           "name": "Butterfly Feint Long II",
@@ -32379,8 +32379,8 @@
         },
         "backhandRubber": {
           "name": "Spectrum · 21 sponge",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tsp-spectrum-21-sponge",
+          "catalogName": "TSP Spectrum · 21 sponge"
         }
       },
       "verification": {
@@ -32510,8 +32510,8 @@
       "racket": {
         "blade": {
           "name": "Ovtcharov Carbospeed",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-ovtcharov-carbospeed",
+          "catalogName": "Donic Ovtcharov Carbospeed"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 Neo",
@@ -32583,8 +32583,8 @@
         },
         "forehandRubber": {
           "name": "Wallie",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "yasaka-wallie",
+          "catalogName": "Yasaka Wallie"
         },
         "backhandRubber": {
           "name": "閃霊(baptism)",
@@ -32854,8 +32854,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Rosewood NCT V",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-rosewood-nct-v",
+          "catalogName": "Stiga Rosewood NCT V"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -32989,8 +32989,8 @@
       "racket": {
         "blade": {
           "name": "Donic Persson Powerplay",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-persson-powerplay",
+          "catalogName": "Donic Persson Powerplay"
         },
         "forehandRubber": null,
         "backhandRubber": null
@@ -33129,8 +33129,8 @@
         },
         "backhandRubber": {
           "name": "Victas Curl P2",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-curl-p2v-long-pips-table-tennis-rubber",
+          "catalogName": "Victas Curl P2V - Long Pips"
         }
       },
       "verification": {
@@ -33198,8 +33198,8 @@
         },
         "backhandRubber": {
           "name": "Pin pull slide",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "nittaku-pimple-slide",
+          "catalogName": "Nittaku Pimple Slide"
         }
       },
       "verification": {
@@ -33266,8 +33266,8 @@
         },
         "backhandRubber": {
           "name": "Vertical 20",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-vertical-20",
+          "catalogName": "Stiga Vertical 20"
         }
       },
       "verification": {
@@ -33329,8 +33329,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Rosewood NCT V",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-rosewood-nct-v",
+          "catalogName": "Stiga Rosewood NCT V"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3 Neo",
@@ -33603,13 +33603,13 @@
         "blade": null,
         "forehandRubber": {
           "name": "Attack 8",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "armstrong-attack-8",
+          "catalogName": "Armstrong Attack 8"
         },
         "backhandRubber": {
           "name": "Attack 8",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "armstrong-attack-8",
+          "catalogName": "Armstrong Attack 8"
         }
       },
       "verification": {
@@ -33814,8 +33814,8 @@
       "racket": {
         "blade": {
           "name": "Stiga Rosewood NCT V",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-rosewood-nct-v",
+          "catalogName": "Stiga Rosewood NCT V"
         },
         "forehandRubber": {
           "name": "DHS Hurricane 3",
@@ -34168,13 +34168,13 @@
         },
         "forehandRubber": {
           "name": "XIOM Omega IV Elite",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "xiom-omega-iv-elite",
+          "catalogName": "XIOM Omega IV Elite"
         },
         "backhandRubber": {
           "name": "XIOM Omega IV Elite",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "xiom-omega-iv-elite",
+          "catalogName": "XIOM Omega IV Elite"
         }
       },
       "verification": {
@@ -34304,8 +34304,8 @@
         "blade": null,
         "forehandRubber": {
           "name": "Andro Rasant Grip",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-rasant-grip",
+          "catalogName": "Andro Rasant Grip"
         },
         "backhandRubber": null
       },
@@ -34367,8 +34367,8 @@
       "racket": {
         "blade": {
           "name": "Aero OFF",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "cornilleau-aero-off",
+          "catalogName": "Cornilleau Aero OFF"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -34601,8 +34601,8 @@
         },
         "backhandRubber": {
           "name": "SuperSpinpips",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-superspinpips",
+          "catalogName": "Victas SuperSpinpips"
         }
       },
       "verification": {
@@ -34801,8 +34801,8 @@
       "racket": {
         "blade": {
           "name": "C-Hack",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "darker-c-hack",
+          "catalogName": "Darker C-Hack"
         },
         "forehandRubber": {
           "name": "XIOM OMEGA VII China Ying",
@@ -34872,8 +34872,8 @@
       "racket": {
         "blade": {
           "name": "Andro Synteliac ZCO OFF/S",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "andro-synteliac-zco-offensive-table-tennis-blade",
+          "catalogName": "Andro Synteliac ZCO Offensive - Table Tennis Blade"
         },
         "forehandRubber": {
           "name": "Andro Rasanter C53",
@@ -34941,8 +34941,8 @@
       "racket": {
         "blade": {
           "name": "Butterfly Cypress -s",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-cypress-s",
+          "catalogName": "Butterfly Cypress S"
         },
         "forehandRubber": {
           "name": "Butterfly Bryce Speed",
@@ -35016,8 +35016,8 @@
         },
         "backhandRubber": {
           "name": "Carl P-4 OX",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "victas-curl-p4v-long-pips-table-tennis-rubber",
+          "catalogName": "Victas Curl P4V - Long Pips"
         }
       },
       "verification": {
@@ -35074,8 +35074,8 @@
       "racket": {
         "blade": {
           "name": "Butterfly Cypress -s",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-cypress-s",
+          "catalogName": "Butterfly Cypress S"
         },
         "forehandRubber": {
           "name": "Butterfly Sriver",
@@ -35280,8 +35280,8 @@
       "racket": {
         "blade": {
           "name": "Tibhar Stratus Powerdefense",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "tibhar-stratus-powerdefense",
+          "catalogName": "Tibhar Stratus Powerdefense"
         },
         "forehandRubber": null,
         "backhandRubber": {
@@ -35422,8 +35422,8 @@
       "racket": {
         "blade": {
           "name": "Butterfly Timo Boll",
-          "catalogSlug": "butterfly-timo-boll-alc-offensive-table-tennis-blade",
-          "catalogName": "Butterfly Timo Boll ALC - Offensive Table Tennis Blade"
+          "catalogSlug": "butterfly-timo-boll-w5",
+          "catalogName": "Butterfly Timo Boll W5"
         },
         "forehandRubber": {
           "name": "Butterfly Tenergy 05",
@@ -35497,13 +35497,13 @@
         },
         "forehandRubber": {
           "name": "Donic Coppa JO Gold",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-coppa-jo-gold",
+          "catalogName": "Donic Coppa JO Gold"
         },
         "backhandRubber": {
           "name": "Donic Coppa JO Platinum",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "donic-coppa-jo-platinum",
+          "catalogName": "Donic Coppa JO Platinum"
         }
       },
       "verification": {
@@ -35630,8 +35630,8 @@
       "racket": {
         "blade": {
           "name": "Offensive Cr Wrb",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "stiga-offensive-cr-wrb",
+          "catalogName": "Stiga Offensive Cr Wrb"
         },
         "forehandRubber": {
           "name": "DHS Skyline 2 NEO",
@@ -35640,8 +35640,8 @@
         },
         "backhandRubber": {
           "name": "Butterfly Bryce-FX",
-          "catalogSlug": null,
-          "catalogName": null
+          "catalogSlug": "butterfly-bryce-fx",
+          "catalogName": "Butterfly Bryce-FX"
         }
       },
       "verification": {

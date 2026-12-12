@@ -34,11 +34,13 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -70,9 +72,6 @@ public class EquipmentDataSeeder implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
-        boolean needBlades = bladeRepository.count() == 0;
-        boolean needRubbers = rubberRepository.count() == 0;
-
         ClassPathResource equipmentResource = new ClassPathResource("data/equipment.json");
         if (!equipmentResource.exists()) {
             log.warn("data/equipment.json not found on classpath; skipping initial seed.");
@@ -85,24 +84,48 @@ public class EquipmentDataSeeder implements ApplicationRunner {
                 root = objectMapper.readTree(is);
             }
 
-            if (needBlades && root.has("blades")) {
-                Map<String, JsonNode> enrichedBladesBySlug = loadEnrichedBlades();
-                int seeded = seedBlades(root.get("blades"), enrichedBladesBySlug);
-                log.info("Seeded {} blades with manufacturer reviews.", seeded);
-            } else if (!needBlades && root.has("blades")) {
-                int backfilled = backfillBladePopularityMetadata(root.get("blades"));
-                if (backfilled > 0) {
-                    log.info("Backfilled popularity metadata on {} existing blades.", backfilled);
+            if (root.has("blades")) {
+                List<Blade> existingBlades = bladeRepository.findAll();
+                Set<String> existingBladeSlugs = new HashSet<>();
+                for (Blade b : existingBlades) {
+                    if (b.slug() != null) existingBladeSlugs.add(b.slug().toLowerCase(Locale.ROOT));
+                }
+
+                if (!existingBlades.isEmpty()) {
+                    int backfilled = backfillBladePopularityMetadata(root.get("blades"), existingBlades);
+                    if (backfilled > 0) {
+                        log.info("Backfilled popularity metadata on {} existing blades.", backfilled);
+                    }
+                }
+
+                if (hasMissingSlugs(root.get("blades"), existingBladeSlugs)) {
+                    Map<String, JsonNode> enrichedBladesBySlug = loadEnrichedBlades();
+                    int seeded = seedBlades(root.get("blades"), enrichedBladesBySlug, existingBladeSlugs);
+                    if (seeded > 0) {
+                        log.info("Seeded {} new blades with manufacturer reviews.", seeded);
+                    }
                 }
             }
 
-            if (needRubbers && root.has("rubbers")) {
-                int seeded = seedRubbers(root.get("rubbers"));
-                log.info("Seeded {} rubbers with manufacturer reviews.", seeded);
-            } else if (!needRubbers && root.has("rubbers")) {
-                int backfilled = backfillRubberPopularityMetadata(root.get("rubbers"));
-                if (backfilled > 0) {
-                    log.info("Backfilled popularity metadata on {} existing rubbers.", backfilled);
+            if (root.has("rubbers")) {
+                List<Rubber> existingRubbers = rubberRepository.findAll();
+                Set<String> existingRubberSlugs = new HashSet<>();
+                for (Rubber r : existingRubbers) {
+                    if (r.slug() != null) existingRubberSlugs.add(r.slug().toLowerCase(Locale.ROOT));
+                }
+
+                if (!existingRubbers.isEmpty()) {
+                    int backfilled = backfillRubberPopularityMetadata(root.get("rubbers"), existingRubbers);
+                    if (backfilled > 0) {
+                        log.info("Backfilled popularity metadata on {} existing rubbers.", backfilled);
+                    }
+                }
+
+                if (hasMissingSlugs(root.get("rubbers"), existingRubberSlugs)) {
+                    int seeded = seedRubbers(root.get("rubbers"), existingRubberSlugs);
+                    if (seeded > 0) {
+                        log.info("Seeded {} new rubbers with manufacturer reviews.", seeded);
+                    }
                 }
             }
         } catch (Exception e) {
@@ -110,12 +133,23 @@ public class EquipmentDataSeeder implements ApplicationRunner {
         }
     }
 
-    private int backfillBladePopularityMetadata(JsonNode bladesNode) {
+    private static boolean hasMissingSlugs(JsonNode itemsNode, Set<String> existingSlugs) {
+        if (itemsNode == null || !itemsNode.isArray()) return false;
+        for (JsonNode node : itemsNode) {
+            String slug = textOrNull(node, "slug");
+            if (slug != null && !existingSlugs.contains(slug.toLowerCase(Locale.ROOT))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private int backfillBladePopularityMetadata(JsonNode bladesNode, List<Blade> existingBlades) {
         Map<String, String> salesBySlug = extractEstimatedSalesBySlug(bladesNode);
         Map<String, String> recentBySlug = extractRecentPopularityBySlug(bladesNode);
         if (salesBySlug.isEmpty() && recentBySlug.isEmpty()) return 0;
         int updated = 0;
-        for (Blade existing : bladeRepository.findAll()) {
+        for (Blade existing : existingBlades) {
             boolean needSales = !existing.metadata().containsKey(Equipment.METADATA_ESTIMATED_SALES)
                     && salesBySlug.containsKey(existing.slug());
             boolean needRecent = !existing.metadata().containsKey(Equipment.METADATA_RECENT_POPULARITY)
@@ -144,12 +178,12 @@ public class EquipmentDataSeeder implements ApplicationRunner {
         return updated;
     }
 
-    private int backfillRubberPopularityMetadata(JsonNode rubbersNode) {
+    private int backfillRubberPopularityMetadata(JsonNode rubbersNode, List<Rubber> existingRubbers) {
         Map<String, String> salesBySlug = extractEstimatedSalesBySlug(rubbersNode);
         Map<String, String> recentBySlug = extractRecentPopularityBySlug(rubbersNode);
         if (salesBySlug.isEmpty() && recentBySlug.isEmpty()) return 0;
         int updated = 0;
-        for (Rubber existing : rubberRepository.findAll()) {
+        for (Rubber existing : existingRubbers) {
             boolean needSales = !existing.metadata().containsKey(Equipment.METADATA_ESTIMATED_SALES)
                     && salesBySlug.containsKey(existing.slug());
             boolean needRecent = !existing.metadata().containsKey(Equipment.METADATA_RECENT_POPULARITY)
@@ -251,7 +285,7 @@ public class EquipmentDataSeeder implements ApplicationRunner {
         return map;
     }
 
-    private int seedBlades(JsonNode bladesNode, Map<String, JsonNode> enrichedBySlug) {
+    private int seedBlades(JsonNode bladesNode, Map<String, JsonNode> enrichedBySlug, Set<String> existingSlugs) {
         int count = 0;
         List<ExpertReview> reviewsToSave = new ArrayList<>();
         Instant now = Instant.now();
@@ -261,6 +295,8 @@ public class EquipmentDataSeeder implements ApplicationRunner {
             String brand = textOrNull(node, "brand");
             String name = textOrNull(node, "name");
             if (slug == null || brand == null || name == null) continue;
+            String normalizedSlug = slug.toLowerCase(Locale.ROOT);
+            if (existingSlugs.contains(normalizedSlug)) continue;
 
             JsonNode enriched = enrichedBySlug.get(slug);
             JsonNode specs = node.get("specs");
@@ -286,7 +322,8 @@ public class EquipmentDataSeeder implements ApplicationRunner {
             BladeConstruction construction = parseConstruction(
                     enriched != null ? textOrNull(enriched, "construction") : null,
                     specs != null ? textOrNull(specs, "material") : null,
-                    pliesSummary
+                    pliesSummary,
+                    name
             );
 
             Integer weightGrams = intOrNull(enriched != null ? enriched.get("weightGrams") : null);
@@ -298,6 +335,9 @@ public class EquipmentDataSeeder implements ApplicationRunner {
             }
 
             BigDecimal thicknessMm = decimalOrNull(enriched != null ? enriched.get("thicknessMm") : null);
+            if (thicknessMm == null && specs != null) {
+                thicknessMm = parseThickness(textOrNull(specs, "thickness"));
+            }
             if (thicknessMm != null && (thicknessMm.doubleValue() < 2.5 || thicknessMm.doubleValue() > 20.0)) {
                 thicknessMm = null;
             }
@@ -357,6 +397,7 @@ public class EquipmentDataSeeder implements ApplicationRunner {
                     metadata
             );
             bladeRepository.save(blade);
+            existingSlugs.add(normalizedSlug);
 
             String manufacturerContent = buildManufacturerBulletReview(node);
             if (manufacturerContent != null) {
@@ -382,7 +423,7 @@ public class EquipmentDataSeeder implements ApplicationRunner {
         return count;
     }
 
-    private int seedRubbers(JsonNode rubbersNode) {
+    private int seedRubbers(JsonNode rubbersNode, Set<String> existingSlugs) {
         int count = 0;
         List<ExpertReview> reviewsToSave = new ArrayList<>();
         Instant now = Instant.now();
@@ -392,6 +433,8 @@ public class EquipmentDataSeeder implements ApplicationRunner {
             String brand = textOrNull(node, "brand");
             String name = textOrNull(node, "name");
             if (slug == null || brand == null || name == null) continue;
+            String normalizedSlug = slug.toLowerCase(Locale.ROOT);
+            if (existingSlugs.contains(normalizedSlug)) continue;
 
             JsonNode specs = node.get("specs");
             RubberType type = RubberType.fromStringOrDefault(textOrNull(node, "category"));
@@ -463,6 +506,7 @@ public class EquipmentDataSeeder implements ApplicationRunner {
                     metadata
             );
             rubberRepository.save(rubber);
+            existingSlugs.add(normalizedSlug);
 
             String manufacturerContent = buildManufacturerBulletReview(node);
             if (manufacturerContent != null) {
@@ -516,19 +560,34 @@ public class EquipmentDataSeeder implements ApplicationRunner {
         return s.length() <= max ? s : s.substring(0, max - 3) + "...";
     }
 
-    private static BladeConstruction parseConstruction(String enriched, String material, String pliesSummary) {
+    private static BladeConstruction parseConstruction(String enriched, String material, String pliesSummary, String name) {
         if (enriched != null) {
             try { return BladeConstruction.valueOf(enriched); } catch (IllegalArgumentException ignored) {}
         }
-        String combined = ((material == null ? "" : material) + " " + (pliesSummary == null ? "" : pliesSummary)).toLowerCase();
+        String combined = ((material == null ? "" : material) + " "
+                + (pliesSummary == null ? "" : pliesSummary) + " "
+                + (name == null ? "" : name)).toLowerCase(Locale.ROOT);
         if (combined.contains("balsa") && !combined.contains("carbon")) return BladeConstruction.ALL_WOOD_BALSA;
         if (combined.contains("inner")) return BladeConstruction.INNER_COMPOSITE;
         if (combined.contains("outer")) return BladeConstruction.OUTER_COMPOSITE;
         if (combined.contains("carbon") || combined.contains("alc") || combined.contains("zlc")
+                || combined.contains("zlf") || combined.contains("tmx") || combined.contains("cfz")
+                || combined.contains("afc") || combined.contains("sal") || combined.contains("hybrid ac")
                 || combined.contains("fiber") || combined.contains("composite") || combined.contains("+")) {
             return BladeConstruction.COMPOSITE;
         }
-        if (combined.contains("wood") || combined.contains("w")) return BladeConstruction.ALL_WOOD;
+        if (combined.contains("wood") || (pliesSummary != null && pliesSummary.toLowerCase(Locale.ROOT).contains("w"))) {
+            return BladeConstruction.ALL_WOOD;
+        }
+        return null;
+    }
+
+    private static BigDecimal parseThickness(String raw) {
+        if (raw == null) return null;
+        Matcher m = NUMBER_PATTERN.matcher(raw);
+        if (m.find()) {
+            try { return new BigDecimal(m.group(1)); } catch (NumberFormatException ignored) {}
+        }
         return null;
     }
 
