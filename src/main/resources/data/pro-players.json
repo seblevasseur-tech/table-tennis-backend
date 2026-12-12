@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:03:09.680Z",
+  "generatedAt": "2026-12-12T10:22:15.803Z",
   "summary": {
     "totalPlayers": 479,
     "completeRackets": 379,
@@ -41,7 +41,8 @@
     "currentlyRankedWtt": {
       "MALE": 164,
       "FEMALE": 100
-    }
+    },
+    "playersWithAnecdote": 210
   },
   "sources": [
     {
@@ -143,7 +144,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Prodige japonais gaucher issu d'une famille de pongistes, il s'est révélé dès les catégories jeunes avant d'exploser sur le circuit WTT jusqu'à atteindre la place de n°1 mondial. Son jeu repose sur un toucher de balle précoce, un contre-topspin ultra-rapide et un revers redoutable au rebond.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -206,7 +207,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Championne du monde en simple 2021 et double championne olympique par équipes (Tokyo 2020, Paris 2024). Grande et puissante, elle s'appuie sur un revers lourd et une couverture de table exceptionnelle qui l'ont portée au rang de n°1 mondiale.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -286,7 +287,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Championne du monde en simple 2023, championne olympique en double mixte et par équipes à Paris 2024, et longtemps n°1 mondiale. Surnommée « ShaSha », elle impressionne par sa vitesse d'exécution, son coup droit tranchant et sa sérénité en finale.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -377,7 +378,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": "Harimoto represents the modern Dignics generation — Dignics 05 forehand for fast direct attacking, Dignics 09C backhand for heavy spin character on banana flicks and counter-loops. His Innerforce Layer ALC blade has inner-carbon construction that produces slightly softer feel than the more familiar Viscaria. The combined setup supports his explosive close-table aggression with the precise contact feel his brushing strokes require. The configuration has become the consensus elite men's standard in 2026, replacing the previous Tenergy + T05 FX pairing.",
+        "tacticalSummary": "Enfant prodige japonais, il est devenu le plus jeune vainqueur de l'histoire sur le World Tour à seulement 14 ans (Open du Japon 2018). Son style électrique près de la table mise sur un revers éclair pris très tôt au rebond et une intensité mentale hors norme.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -466,7 +467,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": "Wang Chuqin's setup mirrors Fan Zhendong's — Hurricane 3 National forehand, Tenergy 05 backhand, Hurricane Long 5X blade — but his playing style emphasises particularly aggressive close-table attacking and an explosive backhand that wins points outright. The Tenergy 05 backhand supports this active attacking emphasis better than commercial Hurricane alternatives would, and his forehand swing speed extracts heavy spin character that distinguishes his shots even by Chinese national team standards. This is the modern Chinese configuration executed at the highest current level.",
+        "tacticalSummary": "Gaucher chinois champion olympique par équipes et en double mixte à Paris 2024 et ancien n°1 mondial. Il incarne l'école chinoise moderne ultra-explosive : service-remise redoutable, banane revers dévastatrice et topspin coup droit lourd avec sa plaque collante DHS Hurricane 3.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -551,7 +552,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Sœur cadette de Tomokazu Harimoto et médaillée d'argent olympique par équipes à Paris 2024 à seulement 16 ans. Considérée comme l'un des plus grands talents mondiaux, elle déploie un jeu offensif moderne ultra-rapide des deux côtés.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -636,7 +637,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Prodige montpelliérain et médaillé de bronze olympique en simple à Paris 2024 à seulement 17 ans (plus jeune médaillé individuel de l'histoire). Fait rarissime chez un Européen, il a adopté la prise porte-plume dès l'enfance, inspiré par les champions chinois, avec un revers porte-plume (RPB) foudroyant.",
         "ttrStyleRaw": "Penholder",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -720,7 +721,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Gauchère chinoise de la nouvelle génération qui s'est hissée dans le Top 5 mondial WTT. Très rapide sur les premières balles, elle excelle en double mixte (avec Lin Shidong) comme en simple grâce à son toucher et son rythme soutenu.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -811,7 +812,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": "Lin Yun-ju's setup blends Chinese national team forehand (Hurricane 3 National) with European-style backhand (Tenergy 05) — the Taiwanese national team configuration that captures the best of both philosophies. His Joola Dynaryz Carbon blade is European-engineered with character that pairs well with the asymmetric rubber setup. His playing style emphasises versatile attacking that adapts to opponents — sometimes mid-distance, sometimes close-table, with the equipment to support both ranges.",
+        "tacticalSummary": "Surnommé « The Silent Assassin » pour son calme imperturbable à la table, ce gaucher taïwanais est l'un des meilleurs spécialistes mondiaux du flip banane revers et du jeu court. Il a décroché le bronze en double mixte aux JO de Tokyo 2020 et battu à plusieurs reprises les meilleurs Chinois.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -900,7 +901,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": "Truls runs the full Stiga sponsorship setup: DNA Platinum XH (55° sponge) on both wings paired with the Cybershape Carbon CWT — the unique hexagonal blade shape that extends the sweet spot toward the corners. The matched extra-hard rubber configuration supports his symmetric two-winged attacking style, and the Cybershape's distinctive geometry suits his off-centre contact tendencies on explosive close-table strokes. A modern Swedish elite configuration anchored entirely in the Stiga catalogue.",
+        "tacticalSummary": "Vice-champion olympique en simple à Paris 2024 et vice-champion du monde 2021, le Suédois a popularisé dans le monde entier le bois hexagonal Stiga Cybershape. Joueur extrêmement créatif et imprévisible, il varie les rythmes, les blocs coupés et les coups spectaculaires.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -984,7 +985,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Gauchère japonaise médaillée de bronze olympique en simple à Paris 2024 et médaillée mondiale 2023. Elle développe un jeu offensif puissant à forte rotation, s'appuyant sur un grand levier en coup droit et une grande combativité.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -1071,7 +1072,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": "Calderano joined Joola in January 2026 after years at Xiom. His current configuration is the signature Trinity line: Trinity Charged Hugo Calderano (57° sponge) on the forehand for uncompromising power, Trinity Dynamic Hugo Calderano (52.5° sponge) on the backhand for a friendlier release while keeping flagship character. He plays the Hugo Calderano KL-c Inner blade — KL-c (Aramid-Carbon) inner layers with Limba outer veneers, designed specifically to balance the power of Charged with two-winged loop dwell.",
+        "tacticalSummary": "Considéré comme le plus grand pongiste de l'histoire des Amériques, le Brésilien a atteint la 2e place mondiale en 2026. Polyglotte et passionné de Rubik's Cube (qu'il résout en quelques secondes), il combine qualités athlétiques exceptionnelles et puissance des deux côtés.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -1145,7 +1146,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Membre incontournable de l'équipe nationale chinoise et multiple vainqueure sur le circuit WTT. Joueuse très solide et complète, elle excelle dans la régularité en rallye et les blocs actifs face aux plus grosses frappeuses.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -1227,7 +1228,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Jeune attaquante chinoise au gabarit longiligne ayant percé dans le Top 10 mondial WTT. Son allonge lui permet de générer des angles redoutables en contre-topspin des deux côtés.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -1308,7 +1309,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pilier de l'équipe de Corée du Sud, il est réputé pour son jeu de jambes explosif et son pivot coup droit ravageur. Il a marqué l'histoire en réalisant un triplé rare (simple, double messieurs et double mixte) lors de l'Open de Corée 2018.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -1391,7 +1392,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Fer de lance de la nouvelle génération chinoise, champion du monde jeunes avant de s'imposer sur le circuit WTT Senior. Son revers ultra-puissant et sa capacité à contre-topspiner en force des deux côtés en font l'un des attaquants les plus complets du circuit.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -1474,7 +1475,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "L'une des meilleures défenseuses modernes du monde et pilier du circuit WTT. Avec sa coupe ultra-chargée en revers et son endurance en rallye, elle prouve que le style défenseur reste redoutable au plus haut niveau mondial.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -1557,7 +1558,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Frère aîné de Félix Lebrun, champion d'Europe en simple 2024 et médaillé de bronze olympique par équipes à Paris 2024. Attaquant droitier très agressif, il affectionne les variations de services, la prise d'initiative immédiate et les échanges à haute intensité.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -1630,7 +1631,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Révélation japonaise du circuit WTT (vainqueure du WTT Champions de Montpellier 2024) ayant grimpé jusqu'au Top 10 mondial. Elle mise sur un jeu d'attaque compact, une énorme vitesse de bras et un revers percutant.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -1720,7 +1721,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": "Franziska switched to Butterfly's new Zyre 03 release on the forehand while keeping Dignics 09C on the backhand — a hybrid setup that gives him the maximum mid-distance power of the 2025 flagship rubber on the FH paired with the well-known spin-shaped Dignics 09C tackiness on the BH. His signature Franziska Innerforce ZLC blade uses inner-fibre ZLC construction for slightly more dwell than outer-fibre platforms (Viscaria), suiting his mid-distance attacking style.",
+        "tacticalSummary": "Pilier de la sélection allemande, médaillé olympique par équipes à Tokyo 2020 et vainqueur de nombreux top mondiaux sur le circuit WTT. Son jeu allie toucher fin en jeu court, blocs actifs et topspins lourds à mi-distance.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -1887,7 +1888,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Ancienne n°1 mondiale et vainqueure de la Coupe du monde 2017, elle a signé un retour remarquable sur le circuit WTT après plusieurs années d'absence pour raisons de santé, retrouvant le Top 15 mondial sous les couleurs de Macao.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -1971,7 +1972,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Multiple champion du Japon en simple, il développe un jeu d'attaque direct et très rapide près de la table, porté par un coup droit explosif et un engagement physique constant sur chaque remise de service.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -2054,7 +2055,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Défenseuse japonaise au style spectaculaire, capable d'enchaîner des coupes rasantes à mi-distance puis de surprendre par des contre-attaques sèches. Avec Hitomi Sato, elle forme une paire de double mondialement redoutée.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -2215,7 +2216,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Star du tennis de table sud-coréen et double médaillée de bronze aux JO de Paris 2024 (double mixte et par équipes). Surnommée « Ppiyak » en Corée, elle allie vivacité près de la table et grande solidité en contre-topspin.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -2298,13 +2299,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Wen Ruibo, né en 2007, est un pongiste chinois.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
           "https://tabletennis.guide/player/ruibo-wen",
-          "https://tabletennis-reference.com/player/detail/14168"
+          "https://tabletennis-reference.com/player/detail/14168",
+          "https://fr.wikipedia.org/wiki/Wen_Ruibo"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "203067"
@@ -2380,7 +2382,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Triple vainqueur consécutif du Top 16 Européen (2022, 2023, 2024) et porte-drapeau du tennis de table slovène. Son jeu repose sur l'un des meilleurs revers d'Europe, capable d'enchaîner des contre-attaques fulgurantes près de la table.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -2443,7 +2445,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Championne du monde juniors 2016 intégrée à l'élite chinoise sur le circuit WTT. Attaquant droitier très agressif à la table, elle impose un rythme soutenu dès la remise de service.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -2525,7 +2527,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Défenseuse allemande d'origine chinoise, vice-championne olympique par équipes 2016 et double vainqueure du Top 16 Européen. Elle est l'une des spécialistes mondiales du picot court en défense, redoutable pour casser le rythme.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -2609,7 +2611,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Champion d'Europe en simple 2022 et figure de l'équipe d'Allemagne, il est — comme Félix Lebrun — l'un des très rares joueurs européens de haut niveau à évoluer en prise porte-plume, avec un revers moderne (RPB) très régulier et une grande maîtrise tactique.",
         "ttrStyleRaw": "Penholder",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -2691,7 +2693,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Gauchère japonaise championne du monde juniors 2019 (première non-Chinoise titrée dans l'épreuve). Son jeu offensif fluide et son excellent placement en revers l'installent durablement dans le Top 20 mondial.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -2857,7 +2859,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Gaucher danois au style atypique et spectaculaire, revenu au plus haut niveau mondial après un grave accident de la route en 2021 (fracture de deux vertèbres). Quart-de-finaliste des Mondiaux 2023, il surprend par sa créativité et ses remises inhabituelles.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -2937,7 +2939,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Star roumaine, championne des Jeux Européens 2023 et vainqueure du Top 16 Européen 2018. Elle est célèbre pour son style offensif agressif, son service tomahawk caractéristique et ses victoires face aux meilleures joueuses chinoises.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -3104,7 +3106,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Première joueuse portoricaine de l'histoire à intégrer le Top 10 mondial et porte-drapeau de Porto Rico aux JO. Issue d'une famille entièrement dédiée au ping, elle joue un style vif, créatif et très offensif en coup droit.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -3188,13 +3190,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Hiroto Shinozuka (篠塚 大登, Shinozuka Hiroto), né le 23 décembre 2003 à Tōkai, dans la préfecture d'Aichi, est un pongiste japonais.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/hiroto-shinozuka",
-          "https://tabletennis-reference.com/player/detail/5043"
+          "https://tabletennis-reference.com/player/detail/5043",
+          "https://fr.wikipedia.org/wiki/Hiroto_Shinozuka"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "134442"
@@ -3279,7 +3282,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": "Ovtcharov uses the Tibhar Evolution series — MX-P forehand for aggressive direct attacking, MX-S backhand for slightly more forgiving character. His Donic signature blade is engineered specifically for his close-table aggressive style. The Tibhar ecosystem represents the European alternative to Butterfly dominance — proven competitive at world-tier level by Ovtcharov's results. His playing style emphasises explosive attacking with European-style mechanics: direct, fast, low-arc.",
+        "tacticalSummary": "Légende du ping allemand et l'un des pongistes les plus médaillés aux Jeux olympiques (6 médailles dont 2 en bronze en simple). Il est célèbre dans le monde entier pour son service revers marteau (« Ovtcharov backhand serve ») et son revers surpuissant.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -3343,12 +3346,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Hana Goda, née le 12 décembre 2007, est une pongiste égyptienne.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1860"
+          "https://tabletennis-reference.com/player/detail/1860",
+          "https://fr.wikipedia.org/wiki/Hana_Goda"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "131335"
@@ -3427,7 +3431,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Jeune espoir montant du tennis de table français, régulièrement présent dans le Top 25 mondial WTT. Attaquant complet évoluant sous contrat Andro (Synteliac ZCO / NUZN 55), il se distingue par sa régularité en contre-topspin et sa solidité tactique.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -3585,7 +3589,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "À 16 ans, elle est devenue la plus jeune vainqueure de l'histoire de la Coupe du monde féminine (2016), puis championne d'Asie 2017 en battant trois Chinoises consécutives. Double médaillée olympique par équipes avec le Japon.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -3668,7 +3672,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Champion du monde U15 2022 et grand espoir du ping français, il a rapidement percé sur le circuit WTT Senior. Attaquant dynamique proche de la table, il s'appuie sur un jeu rapide des deux côtés et une excellente lecture du service.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -3835,7 +3839,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Multiple champion des États-Unis et olympien dès ses 16 ans à Rio 2016 (plus jeune pongiste américain de l'histoire aux JO). Formé en Europe en Bundesliga, il privilégie un jeu propre, tactique et très agressif en revers.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -3974,12 +3978,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Elias Ranefur, né le 29 juin 1996 est un pongiste international suédois. Il joue depuis 2022 dans le club français de Roanne LTT et fait partie de l'équipe nationale de Suède.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1875"
+          "https://tabletennis-reference.com/player/detail/1875",
+          "https://fr.wikipedia.org/wiki/Elias_Ranefur"
         ],
         "photoSource": "tabletennis-reference.com",
         "ittfId": "114410"
@@ -4036,12 +4041,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Nina Mittelham (née le 23 novembre 1996) est une pongiste allemande. Elle se distingue par un jeu agressif parmi les plus puissants du circuit et une excellente stratégie de placement.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1176"
+          "https://tabletennis-reference.com/player/detail/1176",
+          "https://fr.wikipedia.org/wiki/Nina_Mittelham"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "114726"
@@ -4118,13 +4124,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Tomislav Pucar, né le 26 janvier 1996 à Pula, est un pongiste croate.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/tomislav-pucar",
-          "https://tabletennis-reference.com/player/detail/178"
+          "https://tabletennis-reference.com/player/detail/178",
+          "https://fr.wikipedia.org/wiki/Tomislav_Pucar"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "116532"
@@ -4201,7 +4208,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Vice-champion olympique par équipes avec la Suède à Paris 2024 et pilier du club de Düsseldorf en Bundesliga. Joueur athlétique et très explosif, il excelle dans les démarrages coup droit et les blocs rapides.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -4285,13 +4292,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Miyuu Kihara (木原 美悠, Kihara Miyū) née le 3 août 2004 à Akashi est une pongiste japonaise. En 2023, elle a remporté une médaille de bronze aux championnats du monde de tennis de table 2023 dans la catégorie double dames. En 2023, elle a remporté deux médailles aux Jeux asiatiques de 2023 dans la catégorie par équipes et double femmes avec Miyu Nagasaki.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/miyuu-kihara",
-          "https://tabletennis-reference.com/player/detail/1222"
+          "https://tabletennis-reference.com/player/detail/1222",
+          "https://fr.wikipedia.org/wiki/Miyuu_Kihara"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "131036"
@@ -4369,13 +4377,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Omar Assar (né le 2 juillet 1991 à Dessouk) est un pongiste égyptien. Son jeu est basé sur la variation de rythme et une grande puissance, notamment en revers. Il est sponsorisé par l'équipementier de tennis de table Butterfly et joue en double mixte avec sa compatriote Dina Meshref.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/omar-assar",
-          "https://tabletennis-reference.com/player/detail/116"
+          "https://tabletennis-reference.com/player/detail/116",
+          "https://fr.wikipedia.org/wiki/Omar_Assar"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "100696"
@@ -4442,12 +4451,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Annett Kaufmann, née le 23 juin 2006, est une pongiste allemande.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/5861"
+          "https://tabletennis-reference.com/player/detail/5861",
+          "https://fr.wikipedia.org/wiki/Annett_Kaufmann"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "135493"
@@ -4521,7 +4531,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Surnommé « Big Fatty » par ses fans chinois, il est célèbre pour sa puissance physique brute et sa solidité dans les duels de topspin à mi-distance. Multiple médaillé mondial en simple, il reste l'un des joueurs les plus difficiles à déborder en rallye.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -4605,7 +4615,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Numéro 1 brésilienne et figure de proue du ping sud-américain féminin, présente dans le Top 20 mondial WTT grâce à un jeu offensif athlétique et très régulier en contre-attaque.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -4688,13 +4698,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Dina Meshref, née le 10 mars 1994 à Québec, est une pongiste égyptienne.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
           "https://tabletennis.guide/player/dina-meshref",
-          "https://tabletennis-reference.com/player/detail/1150"
+          "https://tabletennis-reference.com/player/detail/1150",
+          "https://fr.wikipedia.org/wiki/Dina_Meshref"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "111656"
@@ -4852,13 +4863,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Lim Jong-hoon, né le 21 janvier 1997 à Séoul, est un pongiste sud-coréen.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/jonghoon-lim",
-          "https://tabletennis-reference.com/player/detail/184"
+          "https://tabletennis-reference.com/player/detail/184",
+          "https://fr.wikipedia.org/wiki/Lim_Jong-hoon"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "117357"
@@ -4932,13 +4944,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Lily Zhang, née le 16 juin 1996 à Redwood City, est une pongiste américaine.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/lily-zhang",
-          "https://tabletennis-reference.com/player/detail/1155"
+          "https://tabletennis-reference.com/player/detail/1155",
+          "https://fr.wikipedia.org/wiki/Lily_Zhang"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "112221"
@@ -5016,13 +5029,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Cheng I-ching, née le 15 février 1992 dans le district de Guiren à Tainan, est une pongiste taïwanaise. Elle remporte la médaille de bronze du double mixte avec son compatriote Lin Yun-ju lors des Jeux olympiques d'été de 2020. Elle est actuellement également étudiante à la maîtrise au Département d'éducation physique de l'Université catholique Fu Jen.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/i-ching-cheng",
-          "https://tabletennis-reference.com/player/detail/1084"
+          "https://tabletennis-reference.com/player/detail/1084",
+          "https://fr.wikipedia.org/wiki/Cheng_I-ching"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "110797"
@@ -5184,7 +5198,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Championne olympique en double mixte et médaillée de bronze en simple à Tokyo 2020. Célèbre pour son picot court en revers et ses services ultra-variés, elle impose un jeu ultra-rapide et déroutant collé à la table.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -5268,13 +5282,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Yukiya Uda (宇田 幸矢, Uda Yukiya), né le 6 août 2001 à Chōfu dans la préfecture de Tokyo, est un pongiste japonais. Il est champion du Japon en simple en 2020.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/yukiya-uda",
-          "https://tabletennis-reference.com/player/detail/264"
+          "https://tabletennis-reference.com/player/detail/264",
+          "https://fr.wikipedia.org/wiki/Yukiya_Uda"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "122777"
@@ -5352,7 +5367,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Double champion de France, vice-champion d'Europe en simple 2016 et médaillé de bronze olympique par équipes à Paris 2024. Surnommé l'artiste du ping français, il est célèbre pour son sens tactique, ses défenses hautes spectaculaires et son toucher exceptionnel.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -5433,7 +5448,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Figure majeure du tennis de table français et multiple championne de France. Elle est célèbre sur tout le circuit mondial pour son service lancer très haut (« high toss serve ») couplé à un picot court en coup droit qui déstabilise les meilleures mondiales.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -5516,13 +5531,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Xiang Peng, né le 7 mars 2003 à Wenling, est un pongiste chinois.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/peng-xiang",
-          "https://tabletennis-reference.com/player/detail/7047"
+          "https://tabletennis-reference.com/player/detail/7047",
+          "https://fr.wikipedia.org/wiki/Xiang_Peng"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "135888"
@@ -5596,13 +5612,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "An Jae-hyun, né le 25 décembre 1999, est un pongiste coréen.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/jaehyun-an",
-          "https://tabletennis-reference.com/player/detail/1877"
+          "https://tabletennis-reference.com/player/detail/1877",
+          "https://fr.wikipedia.org/wiki/An_Jae-hyun"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "121514"
@@ -5680,7 +5697,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Meilleure espoir du ping français, gauchère olympienne dès 16 ans à Tokyo 2020 puis à Paris 2024. Son jeu très agressif et sa frappe sèche des deux côtés l'ont propulsée dans le Top 20 mondial.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -5835,12 +5852,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Anna Hursey (née le 22 juin 2006) est une joueuse de tennis de table galloise. Elle est considérée comme la plus jeune personne à avoir représenté le Pays de Galles au niveau senior, tous sports confondus. Elle n'avait que 10 ans lorsqu'elle a disputé un match de qualification pour le Championnat d'Europe contre le Kosovo en 2017.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/5215"
+          "https://tabletennis-reference.com/player/detail/5215",
+          "https://fr.wikipedia.org/wiki/Anna_Hursey"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "131480"
@@ -5990,7 +6008,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Gaucher allemand passé dans le gratin mondial après son parcours remarqué aux Championnats d'Europe 2024 (vice-champion d'Europe en simple). Son jeu très propre combine services piégeux, placement précis et contre-attaques puissantes.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -6076,13 +6094,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Yangzi Liu, née le 6 juin 2002 dans la province du Henan en Chine, est une pongiste australienne d'origine chinoise.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
           "https://tabletennis.guide/player/yangzi-liu",
-          "https://tabletennis-reference.com/player/detail/8945"
+          "https://tabletennis-reference.com/player/detail/8945",
+          "https://fr.wikipedia.org/wiki/Yangzi_Liu"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "137627"
@@ -6160,13 +6179,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "João Geraldo, né le 29 septembre 1995 à Mirandela, est un pongiste portugais. Il est notamment double champion du Portugal en simple. Son jeu est caractérisé par des frappes puissantes avec beaucoup de rotation.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/joao-geraldo",
-          "https://tabletennis-reference.com/player/detail/131"
+          "https://tabletennis-reference.com/player/detail/131",
+          "https://fr.wikipedia.org/wiki/Jo%C3%A3o_Geraldo"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "115396"
@@ -6230,12 +6250,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Margaryta Volodymyrivna Pesotska est une pongiste ukrainienne. Elle se classe 83e joueuse mondiale en février 2024.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/83"
+          "https://tabletennis-reference.com/player/detail/83",
+          "https://fr.wikipedia.org/wiki/Margaryta_Pesotska"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "107321"
@@ -6312,7 +6333,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Figure de proue du tennis de table de Hong Kong et ancien Top 10 mondial. Comme Félix Lebrun et Dang Qiu, il évolue en prise porte-plume avec un revers RPB très percutant qui lui a permis de remporter le bronze à la Coupe du monde 2016.",
         "ttrStyleRaw": "Penholder",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -6394,13 +6415,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Elizabeta Samara (née le 15 avril 1989 à Constanţa) est une pongiste roumaine. Elle est n°1 dans son pays, n°5 en Europe, et n°28 mondiale en 2014. Elle a remporté à trois reprises le championnat d'Europe en double.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/elizabeta-samara",
-          "https://tabletennis-reference.com/player/detail/67"
+          "https://tabletennis-reference.com/player/detail/67",
+          "https://fr.wikipedia.org/wiki/Elizabeta_Samara"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "108226"
@@ -6478,13 +6500,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Lubomír Jančařík (né le 17 août 1987) est un pongiste tchèque. Il participe aux Jeux olymiques de 2016 et de 2020.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
           "https://tabletennis.guide/player/lubomir-jancarik",
-          "https://tabletennis-reference.com/player/detail/136"
+          "https://tabletennis-reference.com/player/detail/136",
+          "https://fr.wikipedia.org/wiki/Lubom%C3%ADr_Jan%C4%8Da%C5%99%C3%ADk"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "104036"
@@ -6544,12 +6567,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Mo Zhang, née le 17 janvier 1989 à Shijiazhuang en Chine, est une pongiste canadienne d'origine chinoise. Elle représente le Canada sur la scène internationale, notamment aux Jeux olympiques, où elle parvient à se qualifier à cinq reprises entre 2008 et 2024.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1171"
+          "https://tabletennis-reference.com/player/detail/1171",
+          "https://fr.wikipedia.org/wiki/Mo_Zhang"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "110560"
@@ -6618,7 +6642,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pongiste indien devenu, aux côtés de Diya Chitale, la première paire indienne de l'histoire à se qualifier pour les WTT Finals.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -6776,12 +6800,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Manav Thakkar (nom complet: Manav Vikash Thakkar), né le 14 avril 2000 à Rajkot dans l'État de Gujarat en Inde, est un pongiste indien. Il a été numéro un mondial ITTF dans la catégorie moins de 21 ans (U-21) en janvier 2020 et a remporté plusieurs médailles internationales, notamment une médaille de bronze par équipes aux Jeux asiatiques de 2018.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis.guide/player/manav-thakkar"
+          "https://tabletennis.guide/player/manav-thakkar",
+          "https://fr.wikipedia.org/wiki/Manav_Thakkar"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "123682"
@@ -6926,7 +6951,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pongiste chinoise faisant partie des très rares joueuses du top mondial à utiliser un picot long en revers dans un jeu actif collé à la table.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -7010,13 +7035,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Maharu Yoshimura (吉村 真晴, Yoshimura Maharu, né le 3 août 1993) est un joueur de tennis de table japonais. Il a remporté deux médailles d'argent aux championnats du monde de tennis de table, une en double mixte en 2015 et la seconde en équipe en 2016.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/maharu-yoshimura",
-          "https://tabletennis-reference.com/player/detail/69"
+          "https://tabletennis-reference.com/player/detail/69",
+          "https://fr.wikipedia.org/wiki/Maharu_Yoshimura"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "117113"
@@ -7091,13 +7117,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Doo Hoi Kem est une pongiste hongkongaise née le 27 novembre 1996. En 2014, elle a remporté la médaille d'argent au profit de la Chinoise Liu Gaoyang lors des 2e Jeux olympiques de la jeunesse d'été de 2014.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/hoi-kem-doo",
-          "https://tabletennis-reference.com/player/detail/1087"
+          "https://tabletennis-reference.com/player/detail/1087",
+          "https://fr.wikipedia.org/wiki/Doo_Hoi_Kem"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "115543"
@@ -7246,7 +7273,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Internationale thaïlandaise ayant représenté son pays aux Jeux olympiques (Tokyo 2020, Paris 2024), pilier de l'équipe féminine de Thaïlande.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -7402,7 +7429,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Double championne d'Europe en simple (2022 et 2024), la gauchère autrichienne domine grâce à sa grande taille, son toucher en bloc et la puissance de ses topspins ouverts à la table.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -7486,13 +7513,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Kristian Karlsson (né le 6 août 1991) est un pongiste suédois, gaucher.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/kristian-karlsson",
-          "https://tabletennis-reference.com/player/detail/110"
+          "https://tabletennis-reference.com/player/detail/110",
+          "https://fr.wikipedia.org/wiki/Kristian_Karlsson"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "104379"
@@ -7569,13 +7597,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Jonathan Groth, né le 9 novembre 1992, est un pongiste danois.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/jonathan-groth",
-          "https://tabletennis-reference.com/player/detail/113"
+          "https://tabletennis-reference.com/player/detail/113",
+          "https://fr.wikipedia.org/wiki/Jonathan_Groth"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "112409"
@@ -7653,13 +7682,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Amy Wang, née le 2 décembre 2002 à Sewell, New Jersey, est une pongiste américaine.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
           "https://tabletennis.guide/player/amy-wang",
-          "https://tabletennis-reference.com/player/detail/2062"
+          "https://tabletennis-reference.com/player/detail/2062",
+          "https://fr.wikipedia.org/wiki/Amy_Wang"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "119022"
@@ -7819,13 +7849,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Cedric Nuytinck, né le 6 janvier 1993 à Gand, est un pongiste belge.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/cedric-nuytinck",
-          "https://tabletennis-reference.com/player/detail/171"
+          "https://tabletennis-reference.com/player/detail/171",
+          "https://fr.wikipedia.org/wiki/Cedric_Nuytinck"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "106814"
@@ -8042,7 +8073,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pongiste japonaise ayant établi un record lors de la saison 2018 de l'ITTF Challenge Series avec dix titres remportés, dont quatre en simple senior.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -8107,7 +8138,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pongiste brésilien vice-champion panaméricain en simple (2026) et multiple médaillé continental, membre clé de la sélection brésilienne.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -8188,13 +8219,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "María Xiao Yao, née le 19 mai 1994 à Calella, est une pongiste espagnole.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/maria-xiao",
-          "https://tabletennis-reference.com/player/detail/1154"
+          "https://tabletennis-reference.com/player/detail/1154",
+          "https://fr.wikipedia.org/wiki/Mar%C3%ADa_Xiao"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "111072"
@@ -8339,12 +8371,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Andreea Dragoman (née le 18 août 2000, à Mediaș, juridiction de Sibiu, Roumanie) est une joueuse de tennis de table roumaine.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1201"
+          "https://tabletennis-reference.com/player/detail/1201",
+          "https://fr.wikipedia.org/wiki/Andreea_Dragoman"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "122428"
@@ -8419,7 +8452,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Champion national d'Angleterre et international britannique ayant représenté l'Angleterre aux Jeux du Commonwealth et aux Championnats du monde WTT.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -8501,13 +8534,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Xiaona Shan est une pongiste allemande née le 18 janvier 1983 à Anshan. Elle a remporté avec Han Ying et Petrissa Solja la médaille d'argent de l'épreuve par équipes aux Jeux olympiques d'été de 2016 à Rio de Janeiro. Elle est médaillée d'or par équipes lors des Jeux européens de 2019 et médaillée d'argent par équipes aux Jeux européens de 2023.",
         "ttrStyleRaw": "Penholder",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/xiaona-shan",
-          "https://tabletennis-reference.com/player/detail/1086"
+          "https://tabletennis-reference.com/player/detail/1086",
+          "https://fr.wikipedia.org/wiki/Xiaona_Shan"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "111849"
@@ -8584,13 +8618,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Kirill Gerassimenko, né le 18 décembre 1996 à Astana, est un pongiste kazakhstanais. Il est quintuple champion en simple du Kazakshtan et compte trois participations aux JO.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
           "https://tabletennis.guide/player/kirill-gerassimenko",
-          "https://tabletennis-reference.com/player/detail/223"
+          "https://tabletennis-reference.com/player/detail/223",
+          "https://fr.wikipedia.org/wiki/Kirill_Gerassimenko"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "117890"
@@ -8652,12 +8687,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Adrien Rassenfosse, né le 27 avril 2003 à Pepinster en province de Liège, est un pongiste belge.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/827"
+          "https://tabletennis-reference.com/player/detail/827",
+          "https://fr.wikipedia.org/wiki/Adrien_Rassenfosse"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "123659"
@@ -8734,7 +8770,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pionnière du tennis de table indien, médaillée d'or aux Jeux du Commonwealth et huitième-de-finaliste aux JO de Paris 2024. Elle déroute ses adversaires en tournant sa raquette (« twiddling ») avec un picot long en revers.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -9039,7 +9075,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Double championne nationale d'Inde et n°1 indienne en simple, connue pour son style très perturbant combinant picot long en revers et attaques sèches.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -9120,13 +9156,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Fang Bo né en 1992 est un pongiste chinois droitier utilisant une prise de raquette orthodoxe.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/bo-fang",
-          "https://tabletennis-reference.com/player/detail/47"
+          "https://tabletennis-reference.com/player/detail/47",
+          "https://fr.wikipedia.org/wiki/Fang_Bo"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "111606"
@@ -9289,13 +9326,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Andrej Gaćina, né le 21 mai 1986 à Zadar, est un pongiste croate. Il est l'un des meilleurs joueurs de l'histoire de la Croatie avec Zoran Primorac.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/andrej-gacina",
-          "https://tabletennis-reference.com/player/detail/58"
+          "https://tabletennis-reference.com/player/detail/58",
+          "https://fr.wikipedia.org/wiki/Andrej_Ga%C4%87ina"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "102891"
@@ -9592,7 +9630,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pongiste slovène ayant représenté son pays aux Jeux olympiques de Tokyo 2020 et Paris 2024 ainsi qu'aux Jeux européens.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -9672,13 +9710,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Fu Yu, née le 29 novembre 1978 dans la province du Hebei, est une pongiste portugaise d'origine chinoise. Elle a remporté le tournoi simple dames des Jeux européens de 2019. Elle joue en prise porte-plume avec un revers inversé et ne frappe donc la balle qu'avec une seule face de la raquette.",
         "ttrStyleRaw": "Penholder",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/fu-yu",
-          "https://tabletennis-reference.com/player/detail/1099"
+          "https://tabletennis-reference.com/player/detail/1099",
+          "https://fr.wikipedia.org/wiki/Fu_Yu"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "102863"
@@ -10035,12 +10074,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Mehdi Bouloussa est un pongiste franco-algérien né le 15 mai 1995.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/257"
+          "https://tabletennis-reference.com/player/detail/257",
+          "https://fr.wikipedia.org/wiki/Mehdi_Bouloussa"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "113679"
@@ -10191,13 +10231,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Sathiyan Gnanasekaran, né le 8 janvier 1993 à Chennai, est un pongiste indien.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
           "https://tabletennis.guide/player/sathiyan-gnanasekaran",
-          "https://tabletennis-reference.com/player/detail/224"
+          "https://tabletennis-reference.com/player/detail/224",
+          "https://fr.wikipedia.org/wiki/Sathiyan_Gnanasekaran"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "103126"
@@ -10263,12 +10304,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Yang Ha-eun est une pongiste sud-coréenne née le 25 février 1994. Elle remporte aux Jeux olympiques de la jeunesse d'été de 2010 la médaille de bronze en simple dames et la médaille d'argent par équipe. Elle est aussi médaillée de bronze par équipes aux Championnats du monde en 2012.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
-          "https://tabletennis.guide/player/haeun-yang"
+          "https://tabletennis.guide/player/haeun-yang",
+          "https://fr.wikipedia.org/wiki/Yang_Ha-eun"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "112368"
@@ -10343,7 +10385,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Internationale italienne qualifiée en simple aux Jeux olympiques de Paris 2024, ayant atteint le Top 60 mondial ITTF.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -10500,13 +10542,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Miłosz Redzimski, né le 10 septembre 2006, est un pongiste polonais.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
           "https://tabletennis.guide/player/milosz-redzimski",
-          "https://tabletennis-reference.com/player/detail/6611"
+          "https://tabletennis-reference.com/player/detail/6611",
+          "https://fr.wikipedia.org/wiki/Mi%C5%82osz_Redzimski"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "135019"
@@ -10573,7 +10616,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Jeune pongiste indienne originaire du Karnataka, sacrée championne nationale senior d'Inde en mars 2026.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -10709,12 +10752,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Ľubomír Pištej est un joueur de tennis de table slovaque né le 6 mars 1984 à Prešov (Tchécoslovaquie).",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/87"
+          "https://tabletennis-reference.com/player/detail/87",
+          "https://fr.wikipedia.org/wiki/%C4%BDubom%C3%ADr_Pi%C5%A1tej"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "107445"
@@ -10792,13 +10836,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Marcos André Sousa da Silva Freitas (né le 8 avril 1988 à Funchal) est un pongiste portugais qui évolue en France dans le club de l'AS Pontoise-Cergy TT qui dispute le championnat de France de Pro A.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/marcos-freitas",
-          "https://tabletennis-reference.com/player/detail/53"
+          "https://tabletennis-reference.com/player/detail/53",
+          "https://fr.wikipedia.org/wiki/Marcos_Freitas"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "102841"
@@ -10866,7 +10911,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Jeune espoir japonaise (née fin 2007) ayant remporté la médaille d'argent par équipes avec le Japon aux Championnats du monde par équipes 2026.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -11102,13 +11147,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Yang Wang, né le 24 septembre 1994 dans la province de Anhui, est un pongiste slovaque d'origine chinoise. Il a été 32e joueur mondial en 2020. Il joue dans des clubs français depuis 2020.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
           "https://tabletennis.guide/player/yang-wang",
-          "https://tabletennis-reference.com/player/detail/120"
+          "https://tabletennis-reference.com/player/detail/120",
+          "https://fr.wikipedia.org/wiki/Yang_Wang"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "112735"
@@ -11249,12 +11295,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Audrey Zarif est une pongiste française née le 23 juillet 1998 à Saint-Denis.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1200"
+          "https://tabletennis-reference.com/player/detail/1200",
+          "https://fr.wikipedia.org/wiki/Audrey_Zarif"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "116874"
@@ -11331,7 +11378,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pongiste allemand évoluant en Bundesliga (ASV Grünwettersbach) et dans la ligue indienne Ultimate Table Tennis, connu pour son jeu spectaculaire.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -11413,7 +11460,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pongiste anglaise née à Londres, multiple championne nationale, double médaillée d'argent aux Jeux du Commonwealth et olympienne.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -11794,13 +11841,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Eduard Andrei Ionescu, né le 9 novembre 2004 à Buzău, est un pongiste roumain.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/eduard-ionescu",
-          "https://tabletennis-reference.com/player/detail/5865"
+          "https://tabletennis-reference.com/player/detail/5865",
+          "https://fr.wikipedia.org/wiki/Eduard_Ionescu"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "135023"
@@ -12164,13 +12212,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Lilian Bardet est un pongiste français, né le 3 janvier 2001 à Tours (Indre-et-Loire).",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/lilian-bardet",
-          "https://tabletennis-reference.com/player/detail/2016"
+          "https://tabletennis-reference.com/player/detail/2016",
+          "https://fr.wikipedia.org/wiki/Lilian_Bardet"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "122002"
@@ -12246,13 +12295,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Tiago Apolónia (né le 28 juillet 1986 à Lisbonne) est un pongiste portugais.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/tiago-apolonia",
-          "https://tabletennis-reference.com/player/detail/54"
+          "https://tabletennis-reference.com/player/detail/54",
+          "https://fr.wikipedia.org/wiki/Tiago_Apol%C3%B3nia"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "100621"
@@ -12326,13 +12376,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Li Jie peut désigner: Anni Baobei, née Li Jie (励婕, 1974), nouvelliste chinoise; Li Jie, astronome; Li Jie ou Lee Jye (李傑), né en 1940), ministre de la défense de République de Chine; Li Jie (李洁, née en 1984), pongiste néerlandaise; Li Jie (李杰, née en 1983), nageuse chinoise; Li Jie (李杰, née en 1979), footballeuse chinoise; Li Jie (李诫, 1065 – 1110), architecte chinois de la dynastie Song, auteur du Yingzao Fashi; Li Jie (1894 – 1977), géologue chinois ayant participé aux excavations de l'homme de Pékin sur le site de Zhoukoudian.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/jie-li",
-          "https://tabletennis-reference.com/player/detail/1091"
+          "https://tabletennis-reference.com/player/detail/1091",
+          "https://fr.wikipedia.org/wiki/Li_Jie"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "111772"
@@ -12409,7 +12460,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "International argentin ayant représenté l'Argentine aux Jeux olympiques de Tokyo 2020 et pilier du ping sud-américain.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -12571,13 +12622,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Xialian Ni (née le 4 juillet 1963 à Shanghai en Chine) est une pongiste luxembourgeoise d'origine chinoise. Elle joue en prise porte-plume et est connue pour sa longévité, ce qui lui vaut les surnoms de \"Madam Ni\", \"Mama Ping-Pong\" ou \"Grandma Ni\".",
         "ttrStyleRaw": "Penholder",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/xia-lian-ni",
-          "https://tabletennis-reference.com/player/detail/1128"
+          "https://tabletennis-reference.com/player/detail/1128",
+          "https://fr.wikipedia.org/wiki/Xialian_Ni"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "106706"
@@ -12883,13 +12935,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Mattias Karlsson (Mattias Falck de 2019 à 2026) né le 7 septembre 1991 à Karlskrona est un pongiste suédois. Il est vice-champion en simple du monde en 2019, et champion du monde en double en 2021.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/mattias-falck",
-          "https://tabletennis-reference.com/player/detail/118"
+          "https://tabletennis-reference.com/player/detail/118",
+          "https://fr.wikipedia.org/wiki/Mattias_Karlsson_(tennis_de_table)"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "112074"
@@ -12964,13 +13017,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Linda Bergström, née le 12 janvier 1995 à Hässelby, est une pongiste suédoise.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/linda-bergstrom",
-          "https://tabletennis-reference.com/player/detail/1214"
+          "https://tabletennis-reference.com/player/detail/1214",
+          "https://fr.wikipedia.org/wiki/Linda_Bergstr%C3%B6m"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "114905"
@@ -13044,7 +13098,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pionnier absolu du tennis de table africain : premier Africain à atteindre les quarts de finale olympiques (Rio 2016) et le Top 10 mondial. Il est légendaire pour son topspin coup droit surpuissant et spectaculaire, capable de marquer de n'importe quelle zone.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -13575,7 +13629,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pongiste indien médaillé d'or par équipes aux Jeux du Commonwealth 2018 à Gold Coast aux côtés de Sharath Kamal.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -13882,7 +13936,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pongiste canadien d'origine chinoise (né Wang Zhen), multiple représentant du Canada aux Jeux olympiques depuis Londres 2012.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -14032,7 +14086,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pongiste canadien né à Montréal et représentant du Canada aux Jeux olympiques, en progression constante sur le circuit WTT.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -14259,7 +14313,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Internationale allemande (meilleur classement mondial #59), membre de l'équipe d'Allemagne sur le circuit européen et WTT.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -14496,12 +14550,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Kim Kum-yong, née le 17 août 2001, est une pongiste nord-coréenne.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
-          "https://tabletennis.guide/player/kum-yong-kim"
+          "https://tabletennis.guide/player/kum-yong-kim",
+          "https://fr.wikipedia.org/wiki/Kim_Kum-yong"
         ],
         "photoSource": "tabletennis.guide",
         "ittfId": "136607"
@@ -14655,7 +14710,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pongiste serbe issue d'une célèbre famille de tennis de table, qualifiée en simple aux Jeux olympiques de Paris 2024.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -14806,13 +14861,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Liam Pitchford, né le 12 juillet 1993 à Chesterfield, est un pongiste britannique, membre de l'équipe nationale d'Angleterre et du Royaume-Uni.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/liam-pitchford",
-          "https://tabletennis-reference.com/player/detail/124"
+          "https://tabletennis-reference.com/player/detail/124",
+          "https://fr.wikipedia.org/wiki/Liam_Pitchford"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "112442"
@@ -15105,13 +15161,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Noshad Alamian ou Alamiyan, né le 21 novembre 1991 à Babol, est un pongiste iranien. Il est le frère aîné de Nima Alamian.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
           "https://tabletennis.guide/player/noshad-alamiyan",
-          "https://tabletennis-reference.com/player/detail/181"
+          "https://tabletennis-reference.com/player/detail/181",
+          "https://fr.wikipedia.org/wiki/Noshad_Alamian"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "110673"
@@ -15187,13 +15244,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Panagiótis Giónis est un pongiste grec né le 7 janvier 1980 à Athènes. Il mesure 1,86 m pour 85 kg. Son meilleur classement mondial est no 18 au classement ITTF en novembre 2014.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/panagiotis-gionis",
-          "https://tabletennis-reference.com/player/detail/57"
+          "https://tabletennis-reference.com/player/detail/57",
+          "https://fr.wikipedia.org/wiki/Panayi%C3%B3tis_Ghi%C3%B3nis"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "103107"
@@ -15337,13 +15395,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Martin Allegro, né le 29 avril 1996 à Boussu dans le Hainaut, est un pongiste belge.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
           "https://tabletennis.guide/player/martin-allegro",
-          "https://tabletennis-reference.com/player/detail/276"
+          "https://tabletennis-reference.com/player/detail/276",
+          "https://fr.wikipedia.org/wiki/Martin_Allegro"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "114848"
@@ -15501,13 +15560,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "João Monteiro est un pongiste portugais né le 29 août 1983.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/joao-monteiro",
-          "https://tabletennis-reference.com/player/detail/55"
+          "https://tabletennis-reference.com/player/detail/55",
+          "https://fr.wikipedia.org/wiki/Jo%C3%A3o_Monteiro"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "106296"
@@ -15575,12 +15635,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Adina Mihaela Diaconu née le 14 octobre 1999 à Slatina est une pongiste roumaine. Elle est médaillée d'or par équipes lors des Jeux européens de 2023. En 2015 et 2016, elle faisait partie de l'équipe junior roumaine qui a remporté des médailles d'or aux championnats d'Europe jeune de tennis de table.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1177"
+          "https://tabletennis-reference.com/player/detail/1177",
+          "https://fr.wikipedia.org/wiki/Adina_Diaconu"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "117463"
@@ -15812,7 +15873,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Frère cadet de Maharu Yoshimura, il s'est illustré sur le World Tour en remportant notamment l'Open de Hong Kong 2018 en simple.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -15894,13 +15955,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Ovidiu Ionescu (né le 28 juin 1989 à Buzău en Roumanie) est un pongiste roumain, ayant joué pour le club Post SV Mühlhausen.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/ovidiu-ionescu",
-          "https://tabletennis-reference.com/player/detail/138"
+          "https://tabletennis-reference.com/player/detail/138",
+          "https://fr.wikipedia.org/wiki/Ovidiu_Ionescu"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "103903"
@@ -16110,7 +16172,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pongiste italien d'origine roumaine, multiple champion d'Italie et olympien (Pékin 2008, Londres 2012).",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -16340,13 +16402,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Britt Eerland, née le 22 février 1994 à Schiedam, est une pongiste néerlandaise. En 2016, elle a participé aux Jeux olympiques d'été de 2016 au sein de l'équipe néerlandaise dans l'épreuve équipes femmes. En 2020, elle a participé aux Jeux olympiques d'été de 2020 dans la catégorie simple dames et atteint le quatrième tour avant d'être battue par Doo Hoi Kem.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/britt-eerland",
-          "https://tabletennis-reference.com/player/detail/1156"
+          "https://tabletennis-reference.com/player/detail/1156",
+          "https://fr.wikipedia.org/wiki/Britt_Eerland"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "113701"
@@ -16423,13 +16486,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Daniel Habesohn (né le 22 juillet 1986 à Vienne est un pongiste autrichien international, membre de l'équipe d'Autriche. Il est champion d'Europe en double en 2012, associé à son compatriote Robert Gardos. Il remporte l'Open de Hongrie ITTF en simple en 2014.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/daniel-habesohn",
-          "https://tabletennis-reference.com/player/detail/150"
+          "https://tabletennis-reference.com/player/detail/150",
+          "https://fr.wikipedia.org/wiki/Daniel_Habesohn"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "103345"
@@ -16785,13 +16849,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Robert Gardos, né le 16 janvier 1979 à Budapest (Hongrie), est un pongiste autrichien. Son meilleur classement au classement mondial ITTF est la 18e place, qu'il atteint en mars 2015.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/robert-gardos",
-          "https://tabletennis-reference.com/player/detail/85"
+          "https://tabletennis-reference.com/player/detail/85",
+          "https://fr.wikipedia.org/wiki/Robert_Gardos"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "102968"
@@ -16869,13 +16934,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Suthasini Sawettabut née le 9 décembre 1994 à Ranong est une pongiste thaïlandaise. Elle a participé aux Jeux olympiques de la jeunesse d'été de 2010 et obtenu la quatrième place en simple dames. Elle a participé aux Jeux olympiques de 2020.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
           "https://tabletennis.guide/player/suthasini-sawettabut",
-          "https://tabletennis-reference.com/player/detail/1120"
+          "https://tabletennis-reference.com/player/detail/1120",
+          "https://fr.wikipedia.org/wiki/Suthasini_Sawettabut"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "111833"
@@ -17008,12 +17074,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Jakub Dyjas (né le 9 octobre 1995) est un joueur de tennis de table polonais.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/122"
+          "https://tabletennis-reference.com/player/detail/122",
+          "https://fr.wikipedia.org/wiki/Jakub_Dyjas"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "113931"
@@ -17176,13 +17243,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Kao Cheng-jui, né le 25 décembre 2004, est un pongiste taïwanais.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/cheng-jui-kao",
-          "https://tabletennis-reference.com/player/detail/6600"
+          "https://tabletennis-reference.com/player/detail/6600",
+          "https://fr.wikipedia.org/wiki/Kao_Cheng-jui"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "132824"
@@ -17827,12 +17895,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Laurens Devos, né le 15 août 2000, est un joueur de tennis de table belge. Aux Jeux paralympiques d'été de 2016 à Rio de Janeiro, il remporte la médaille d'or dans la Classe 9 (pour les joueurs avec une hémiparésie) de la compétition de tennis de table, alors qu'il n'a que 16 ans.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/643"
+          "https://tabletennis-reference.com/player/detail/643",
+          "https://fr.wikipedia.org/wiki/Laurens_Devos"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -18137,13 +18206,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Bojan Tokič (né le 13 janvier 1981 à Jajce en République socialiste de Bosnie-Herzégovine) est un pongiste slovène d'origine bosnienne. Il a remporté la coupe ETTU avec le club de Montpellier. En 2003 il rejoint le club allemand du TTC Frickenhausen.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/bojan-tokic",
-          "https://tabletennis-reference.com/player/detail/79"
+          "https://tabletennis-reference.com/player/detail/79",
+          "https://fr.wikipedia.org/wiki/Bojan_Toki%C4%8D"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "109459"
@@ -18504,13 +18574,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Cho Dae-seong, né le 10 octobre 2002, est un pongiste coréen.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/daeseong-cho",
-          "https://tabletennis-reference.com/player/detail/653"
+          "https://tabletennis-reference.com/player/detail/653",
+          "https://fr.wikipedia.org/wiki/Cho_Dae-seong"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "123971"
@@ -19920,12 +19991,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Nima Alamian, né le 24 décembre 1992 à Babol, est un pongiste iranien. Il est le frère cadet de Noshad Alamian.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/176"
+          "https://tabletennis-reference.com/player/detail/176",
+          "https://fr.wikipedia.org/wiki/Nima_Alamian"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "112035"
@@ -20542,7 +20614,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Double championne olympique en simple (Tokyo 2020 et Paris 2024), exploit rarissime dans l'histoire du tennis de table féminin. Son jeu repose sur une puissance remarquable des deux côtés et un sang-froid exceptionnel dans les grands rendez-vous.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -20615,7 +20687,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Légende chinoise ayant réalisé le Grand Chelem (JO de Rio 2016, 3 titres mondiaux en simple, 3 Coupes du monde). Gauchère reconnaissable à son fameux service accroupi (« squat serve ») et à sa défense combative.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -20694,7 +20766,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": "Fan Zhendong's game is built on explosive two-sided attacking with classical Chinese forehand technique. His Hurricane 3 forehand produces some of the heaviest spin on the men's tour — particularly visible on opening loops against backspin and counter-attacks against opponents' loops. His Tenergy 05 backhand provides the speed and accessibility needed for active backhand attacking that complements his forehand power. The combination is the canonical Chinese national team configuration, optimised for elite-level brushing technique and full kinetic-chain engagement.",
+        "tacticalSummary": "Champion olympique en simple à Paris 2024, complétant ainsi le Grand Chelem (JO, Championnats du monde, Coupe du monde). Doté d'un revers ultra-puissant et d'une explosivité hors du commun, il a dominé le classement mondial pendant plusieurs années.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -20765,7 +20837,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Championne du monde en simple 2019 et quintuple vainqueure de la Coupe du monde (record absolu). Surnommée « Xiao Zao », elle était renommée pour sa vitesse de déplacement fulgurante et son jeu ultra-rapide près de la table.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -20844,7 +20916,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": "Ma Long runs a fully Chinese setup — DHS W968 blade with personal DHS Hurricane 3 sheets on both sides: harder Blue Sponge (around 42°) on the forehand, softer Orange Sponge (around 38.5°) on the backhand. He boosts the forehand for additional speed and rebound. He switched to an all-Chinese rubber configuration in 2018-2019, choosing the softer Orange variant on his backhand for control without giving up the spin character Chinese rubbers provide. His exact sheets are personal tunings, not the retail product — the Blue Sponge and Orange Sponge variants in the catalogue are the closest commercial approximations.",
+        "tacticalSummary": "Surnommé « The Dragon » et considéré par beaucoup comme le GOAT du tennis de table. Unique joueur masculin de l'histoire à avoir réalisé un Double Grand Chelem (2 titres olympiques en simple, 3 titres mondiaux, 2 Coupes du monde), avec 6 médailles d'or olympiques au total.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -20925,7 +20997,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": "Boll announced retirement in June 2024 and played his final career matches in 2025. His final rubber configuration was Dignics 05 on both sides — a move off the long-running Tenergy 05 pairing he played for most of his career, and off the brief Dignics 09C-on-both-sides period that preceded the D05 switch. His signature Timo Boll ALC blade stayed the same throughout — the classical European carbon platform he helped define. The matched D05 setup mirrors his late-career preference for symmetric character over asymmetric optimisation.",
+        "tacticalSummary": "Icône absolue du ping européen, huit fois champion d'Europe en simple et plus jeune n°1 mondial européen de l'histoire à 21 ans (2003). Gaucher au topspin chargé d'effet et au fair-play légendaire, il est resté au sommet pendant plus de vingt ans.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -21006,7 +21078,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": "Xu Xin's penhold setup pairs DHS Hurricane 3 National forehand with Butterfly Tenergy 64 backhand — the Tenergy 64 flat trajectory suiting penhold backhand mechanics better than the higher-arc T05 would. His distinctive style combines heavy forehand attacking from close to the table with the wrist-mobility advantages that penhold provides. The setup represents a niche elite configuration — most modern players use shakehand grip, but Xu Xin demonstrates that penhold remains competitive at the highest level with appropriate equipment.",
+        "tacticalSummary": "Surnommé « The Cloudwalker » pour son jeu de jambes aérien et ses sauvetages impossibles loin de la table. Champion olympique par équipes et gaucher en prise porte-plume, il possédait l'un des coups droits les plus spectaculaires et chargés d'effet de l'histoire.",
         "ttrStyleRaw": "Penholder",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -21079,12 +21151,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Li Xiaoxia, née le 16 janvier 1988 à Anshan en république populaire de Chine, est une pongiste chinoise. Elle est droitière, utilise une prise classique et a un jeu fondé sur l'attaque. Elle est numéro quatre mondial en 2009 d'après le classement mondial ITTF de la Fédération internationale de tennis de table (ITTF), et numéro 2 mondiale début 2012.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/37"
+          "https://tabletennis-reference.com/player/detail/37",
+          "https://fr.wikipedia.org/wiki/Li_Xiaoxia"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -21151,12 +21224,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Lin Gaoyuan est un pongiste chinois, né le 19 mars 1995 à Shenzen dans la province de Guangdong en Chine. Il est classé 4e mondial en septembre 2019 selon le classement mondial ITTF. Il est champion d'Asie en 2017 en doubles messieurs avec son compatriote Fan Zhendong.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
-          "https://tabletennis.guide/player/gaoyuan-lin"
+          "https://tabletennis.guide/player/gaoyuan-lin",
+          "https://fr.wikipedia.org/wiki/Lin_Gaoyuan"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "115910"
@@ -21223,12 +21297,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Feng Tianwei (née le 31 août 1986) est une pongiste singapourienne, médaillée d'argent par équipe lors des jeux olympiques de 2008 et médaillée de bronze lors des épreuves individuelles des jeux olympiques de 2012.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/34"
+          "https://tabletennis-reference.com/player/detail/34",
+          "https://fr.wikipedia.org/wiki/Feng_Tianwei"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "102712"
@@ -21295,12 +21370,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Kasumi Ishikawa (石川佳純, Ishikawa Kasumi) (née le 23 février 1993 à Yamaguchi) est une pongiste japonaise. Elle a remporté l'Open du Maroc ITTF en 2010 en simple, ainsi que l'Open d'Allemagne ITTF en double associée à sa compatriote Ai Fukuhara.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/7"
+          "https://tabletennis-reference.com/player/detail/7",
+          "https://fr.wikipedia.org/wiki/Kasumi_Ishikawa"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "110752"
@@ -21362,7 +21438,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Le joueur le plus rapide de l'histoire à avoir réalisé le Grand Chelem (en seulement 445 jours entre 2011 et 2012 : Mondiaux, Coupe du monde et JO de Londres). Il a révolutionné le jeu moderne en popularisant le flip banane revers sur tout le côté de la table.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -21428,12 +21504,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Ai Fukuhara (福原 愛, Fukuhara Ai) est une joueuse japonaise de tennis de table et médaillée Olympique aux Jeux de Londres en 2012, née le 1er novembre 1988 dans la ville de Sendai (préfecture de Miyagi). Elle mesure 1,55 m pour 48 kg.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/9"
+          "https://tabletennis-reference.com/player/detail/9",
+          "https://fr.wikipedia.org/wiki/Ai_Fukuhara"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -21499,7 +21576,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Premier champion olympique de l'histoire du tennis de table japonais (double mixte à Tokyo 2020) et médaillé de bronze en simple à Rio 2016. Gaucher à la défense mi-distance incroyable, il a remporté 10 titres de champion du Japon.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -21571,12 +21648,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Qian Tianyi, née le 23 janvier 2000 à Jingjiang est une pongiste chinoise. Elle a remporté des médailles d'or aux Jeux mondiaux universitaires d'été de 2021 en simple, double mixte et par équipes. En 2018, elle été championne du monde junior de tennis de table en simple.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
-          "https://tabletennis.guide/player/tianyi-qian"
+          "https://tabletennis.guide/player/tianyi-qian",
+          "https://fr.wikipedia.org/wiki/Qian_Tianyi"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "119797"
@@ -21643,12 +21721,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Wang Hao peut désigner: Wang Hao, un athlète spécialiste du 20 km marche (1989); Wang Hao, un logicien sino-américain; Wang Hao, un joueur d'échecs chinois; Wang Hao, un joueur de tennis de table chinois; Wang Hao, un taekwondoïste; Wang Hao, une plongeuse chinoise (1992); Wang Hao, un tireur sportif chinois; Wang Hao, un athlète spécialiste du saut en longueur.",
         "ttrStyleRaw": "Penholder",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/4"
+          "https://tabletennis-reference.com/player/detail/4",
+          "https://fr.wikipedia.org/wiki/Wang_Hao"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -21778,12 +21857,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Chuang Chih-yuan est un joueur de tennis de table de Taïwan né le 2 avril 1981. Il atteint son meilleur classement en décembre 2003 en se hissant à la 3e place mondiale. En mai 2013, il devient champion du monde en double messieurs avec Chen Chien-an lors des Championnats du monde de tennis de table 2013 à Paris en battant en finale la paire chinoise Hao Shuai / Ma Lin.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/13"
+          "https://tabletennis-reference.com/player/detail/13",
+          "https://fr.wikipedia.org/wiki/Chuang_Chih-yuan"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "101820"
@@ -21860,13 +21940,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Lee Sang-su, est un pongiste coréen né le 13 août 1990.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/sangsu-lee",
-          "https://tabletennis-reference.com/player/detail/105"
+          "https://tabletennis-reference.com/player/detail/105",
+          "https://fr.wikipedia.org/wiki/Lee_Sang-su"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "105197"
@@ -21931,12 +22012,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Jung Young-sik ou Jeoung Youngsik, né le 20 janvier 1992 est un pongiste sud-coréen. En mars 2017, il est le pongiste coréen le mieux classé par le classement mondial ITTF. En juin, il est dépassé par Lee Sangsu.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/103"
+          "https://tabletennis-reference.com/player/detail/103",
+          "https://fr.wikipedia.org/wiki/Jung_Young-sik"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "104257"
@@ -22004,12 +22086,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Yan An est un pongiste chinois né le 1er décembre 1993 à Pékin. Son meilleur classement est 7e mondial.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1866"
+          "https://tabletennis-reference.com/player/detail/1866",
+          "https://fr.wikipedia.org/wiki/Yan_An"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -22073,12 +22156,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Vladimir Samsonov est un pongiste biélorusse. Il est né le 17 avril 1976 à Minsk.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/41"
+          "https://tabletennis-reference.com/player/detail/41",
+          "https://fr.wikipedia.org/wiki/Vladimir_Samsonov"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -22151,7 +22235,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Défenseuse sud-coréenne au style classique très esthétique, ancienne Top 10 mondiale. Armée d'un picot long en revers, elle excelle dans les coupes profondes et les remises très basses.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -22233,13 +22317,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Liu Jia est une joueuse de tennis de table née chinoise mais qui représente désormais l'Autriche tout comme Weixing Chen. Elle a participé aux Jeux olympiques d'été de 2008, pour atteindre le troisième tour de la compétition en simple. Elle a également participé à la compétition par équipes.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/jia-liu",
-          "https://tabletennis-reference.com/player/detail/1092"
+          "https://tabletennis-reference.com/player/detail/1092",
+          "https://fr.wikipedia.org/wiki/Liu_Jia"
         ],
         "photoSource": "tabletennis.guide",
         "ittfId": "105469"
@@ -22304,12 +22389,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Kenta Matsudaira (松平 健太, Matsudaira Kenta), né le 11 avril 1991 est un pongiste japonais.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/10"
+          "https://tabletennis-reference.com/player/detail/10",
+          "https://fr.wikipedia.org/wiki/Kenta_Matsudaira"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -22454,12 +22540,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Melek Hu (née Hou Meiling le 27 janvier 1989 en Chine) est une pongiste turque. Elle joue pour le club de Fenerbahçe TT depuis 2007. Elle représente la Turquie lors des Jeux olympiques d'été de 2008, de 2012 et de 2016.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1089"
+          "https://tabletennis-reference.com/player/detail/1089",
+          "https://fr.wikipedia.org/wiki/Melek_Hu"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -22534,13 +22621,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Jeon Ji-hee, née le 28 octobre 1992 à Langfang, est une pongiste sud-coréenne.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/jihee-jeon",
-          "https://tabletennis-reference.com/player/detail/1082"
+          "https://tabletennis-reference.com/player/detail/1082",
+          "https://fr.wikipedia.org/wiki/Jeon_Ji-hee"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "118994"
@@ -22601,12 +22689,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Yu Mengyu, née le 18 août 1989 dans la province du Liaoning, est une pongiste singapourienne. À moins de 20 ans, elle a remporté l'Open d'Inde ITTF 2009 (Pro-tour) en simple féminin à Indore, en Inde. N°27 mondiale en juin 2012, elle signe à la surprise générale dans le club picard du TT Saint-Quentin, récent 3e de la saison 2011-2012.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1085"
+          "https://tabletennis-reference.com/player/detail/1085",
+          "https://fr.wikipedia.org/wiki/Yu_Mengyu"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "111628"
@@ -22746,12 +22835,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Guo Yue, née le 17 juillet 1988, est une joueuse de tennis de table chinoise gauchère, championne du monde en 2007.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/33"
+          "https://tabletennis-reference.com/player/detail/33",
+          "https://fr.wikipedia.org/wiki/Guo_Yue"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -22817,12 +22907,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Li Jiao (née le 15 janvier 1973 à Qingdao) est une joueuse de tennis de table née chinoise mais qui représente désormais les Pays-Bas. Elle réside à Heerhugowaard. Elle est licenciée dans le club de Li-Ning/Infinity Heerlen Elle a remporté deux Top 12 européen en 2007 et 2008 et a terminé deux fois 3e en 2005 et 2006.",
         "ttrStyleRaw": "Penholder",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/73"
+          "https://tabletennis-reference.com/player/detail/73",
+          "https://fr.wikipedia.org/wiki/Li_Jiao"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -22879,12 +22970,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Tang Peng (唐鹏, en chinois) est un joueur de tennis de table chinois, né à Pékin le 4 février 1981. Il représente Hong-Kong.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/104"
+          "https://tabletennis-reference.com/player/detail/104",
+          "https://fr.wikipedia.org/wiki/Tang_Peng"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -22944,12 +23036,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Tie Yana ou Tie Ya Na ( 帖雅娜 née le 13 mai 1979) est une pongiste de Hong Kong.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/31"
+          "https://tabletennis-reference.com/player/detail/31",
+          "https://fr.wikipedia.org/wiki/Tie_Yana"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -23008,7 +23101,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Légende sud-coréenne qui a modernisé le jeu de défense dans les années 2000, atteignant la finale des Championnats du monde 2003 à Paris et le Top 5 mondial. Il combinait coupes ultra-taillées en picot long et contre-topspins coup droit dévastateurs.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
@@ -23086,13 +23179,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Lee Ho Ching est une pongiste hongkongaise née le 24 novembre 1992 à Hong Kong. Elle remporte avec Doo Hoi Kem et Minnie Soo Wai Yam la médaille de bronze de l'épreuve par équipes aux Jeux olympiques d'été de 2020 à Tokyo.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/ho-ching-lee",
-          "https://tabletennis-reference.com/player/detail/1090"
+          "https://tabletennis-reference.com/player/detail/1090",
+          "https://fr.wikipedia.org/wiki/Lee_Ho_Ching"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "105159"
@@ -23153,12 +23247,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Li Fen (née le 25 août 1976) est une pongiste suédoise. Son classement mondial est n°88, et n°33 en Europe. Avant d'être naturalisée suédoise, elle a été finaliste du Pro Tour en Chine en 1998.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1108"
+          "https://tabletennis-reference.com/player/detail/1108",
+          "https://fr.wikipedia.org/wiki/Li_Fen"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -23222,12 +23317,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Sayaka Hirano (平野 早矢香, Hirano Sayako) est une joueuse de tennis de table japonaise née le 24 mars 1985 à Kanuma. Elle remporte la médaille d'argent olympique par équipes en 2012 à Londres. Elle remporte aux championnats du monde la médaille de bronze par équipes en 2004, 2006, 2008 et 2010.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/25"
+          "https://tabletennis-reference.com/player/detail/25",
+          "https://fr.wikipedia.org/wiki/Sayaka_Hirano"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -23290,12 +23386,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Petrissa Solja est une pongiste allemande née le 11 mars 1994 à Kandel. Elle a remporté avec Han Ying et Shan Xiaona la médaille d'argent de l'épreuve par équipes aux Jeux olympiques d'été de 2016 à Rio de Janeiro, ainsi que la médaille d'argent en double lors des championnats d'Europe de tennis de table 2016.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/92"
+          "https://tabletennis-reference.com/player/detail/92",
+          "https://fr.wikipedia.org/wiki/Petrissa_Solja"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "111065"
@@ -23357,12 +23454,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Patrick Baum est un pongiste allemand, né le 23 juin 1987 à Worms.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/127"
+          "https://tabletennis-reference.com/player/detail/127",
+          "https://fr.wikipedia.org/wiki/Patrick_Baum"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -23428,12 +23526,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Georgina Póta, née le 13 janvier 1985 à Budapest, est une pongiste hongroise. Son meilleur classement mondial est n°14 en janvier 2015. Elle a participé aux Jeux olympiques d'été de 2008 et à ceux de 2012.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
-          "https://tabletennis.guide/player/georgina-pota"
+          "https://tabletennis.guide/player/georgina-pota",
+          "https://fr.wikipedia.org/wiki/Georgina_P%C3%B3ta"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "107525"
@@ -23497,12 +23596,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Kim Song-i est une pongiste nord-coréenne née le 10 août 1994. Avec un style défensif caractéristique, elle a remporté la médaille de bronze du tournoi féminin de tennis de table aux Jeux olympiques d'été de 2016 à Rio de Janeiro.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1114"
+          "https://tabletennis-reference.com/player/detail/1114",
+          "https://fr.wikipedia.org/wiki/Kim_Song-i"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -24084,7 +24184,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Spécialiste allemand de la défense moderne, l'un des rares coupeurs de haut niveau sur le circuit masculin. Armé d'un picot long en revers et d'un coup droit puissant, il alterne balles rasantes coupées et contre-attaques soudaines.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
@@ -24153,12 +24253,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Bastian Steger (né le 19 mars 1981 à Oberviechtach) est un pongiste allemand. Il est champion d'Europe par équipes avec l'équipe d'Allemagne en 2007, 2008 et 2009, et vice-champion du Monde en 2010. Il a remporté l'Open de Corée du Sud ITTF en 2010 associé à son compatriote Patrick Baum.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/108"
+          "https://tabletennis-reference.com/player/detail/108",
+          "https://fr.wikipedia.org/wiki/Bastian_Steger"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -24223,12 +24324,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Stefan Fegerl (né le 12 septembre 1988) est un pongiste autrichien international, membre de l'équipe d'Autriche. Il évolue dans le club du SVS Niederösterreich. Son meilleur classement mondial est no 38 mondial en juillet 2015.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/107"
+          "https://tabletennis-reference.com/player/detail/107",
+          "https://fr.wikipedia.org/wiki/Stefan_Fegerl"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -24351,12 +24453,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Kou Lei (né le 20 novembre 1987 à Pékin) est un pongiste ukrainien d'origine chinoise. Il remporte la médaille de bronze lors des Jeux européens en 2015 à Bakou. Il représente l'Ukraine lors des Jeux olympiques depuis 2008.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/119"
+          "https://tabletennis-reference.com/player/detail/119",
+          "https://fr.wikipedia.org/wiki/Kou_Lei"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "113165"
@@ -24422,12 +24525,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Emmanuel Lebesson est un pongiste né le 24 avril 1988 à Niort. Il a été sacré champion de France seniors en 2009 et 2017, et champion d'Europe séniors en 2016. Il est gaucher et est classé 20e joueur mondial en septembre 2017.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/78"
+          "https://tabletennis-reference.com/player/detail/78",
+          "https://fr.wikipedia.org/wiki/Emmanuel_Lebesson"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "105136"
@@ -24782,12 +24886,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Alexander Shibaev (né le 9 septembre 1990) est un pongiste russe.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/106"
+          "https://tabletennis-reference.com/player/detail/106",
+          "https://fr.wikipedia.org/wiki/Alexander_Shibaev"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "108581"
@@ -24853,12 +24958,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Adrian Crișan est un pongiste roumain né le 7 mai 1980 à Bistrița et professionnel depuis 2001. Classé n°28 mondial en 2014, il a obtenu son meilleur classement en 2006 en se hissant à la 12e place mondiale. Il commence le tennis de table à dix ans.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/148"
+          "https://tabletennis-reference.com/player/detail/148",
+          "https://fr.wikipedia.org/wiki/Adrian_Cri%C8%99an"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -24922,12 +25028,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Seiya Kishikawa (岸川 聖也, Kishikawa Seiya) (né le 21 mai 1987 à Kitakyūshū) est un pongiste japonais. En 2009, il remporte une étape du Pro-tour en double lors de l'Open de Chine ITTF en étant associé à Jun Mizutani. La semaine plus tard, il remporte l'Open du Japon ITTF toujours avec le même partenaire.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/27"
+          "https://tabletennis-reference.com/player/detail/27",
+          "https://fr.wikipedia.org/wiki/Seiya_Kishikawa"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -25066,13 +25173,14 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Jin Ueda (上田 仁, Ueda Jin) est un pongiste japonais, né le 10 décembre 1991 à Maizuru. Son meilleur classement mondial ITTF en simples est 28e, en septembre 2017. En novembre 2017, il est 34e mondial.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
           "https://tabletennis.guide/player/jin-ueda",
-          "https://tabletennis-reference.com/player/detail/2577"
+          "https://tabletennis-reference.com/player/detail/2577",
+          "https://fr.wikipedia.org/wiki/Ueda_Jin"
         ],
         "photoSource": "tabletennis.guide",
         "ittfId": "110730"
@@ -25416,12 +25524,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Pär Gerell, né le 23 juin 1982 à Växjö (Småland), est un pongiste suédois. La meilleure place de Pär Gerell au classement mondial ITTF est la 34e qu'il atteint en septembre 2010. En avril 2014, Gerell remonte jusqu’à la 35e place, après être retombé centième entre-temps.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/112"
+          "https://tabletennis-reference.com/player/detail/112",
+          "https://fr.wikipedia.org/wiki/P%C3%A4r_Gerell"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -25759,12 +25868,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Sharath Kamal Achanta appelée aussi Sharath Kamal (né le 12 juillet 1982) est un pongiste indien. Il a remporté la médaille d'or lors des Jeux du Commonwealth en 2006. Il représente son pays lors des Jeux olympiques de 2008, 2016, 2020 et 2024.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/91"
+          "https://tabletennis-reference.com/player/detail/91",
+          "https://fr.wikipedia.org/wiki/Sharath_Kamal_Achanta"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "104314"
@@ -26328,12 +26438,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Tetiana Bilenko, née Sorotchynska (Сорочинська)) le 23 novembre 1983 à Kharkiv, est une pongiste ukrainienne.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1109"
+          "https://tabletennis-reference.com/player/detail/1109",
+          "https://fr.wikipedia.org/wiki/Tetiana_Bilenko"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "108875"
@@ -26527,12 +26638,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Kim Kyung-ah est une pongiste sud-coréenne née le 25 mai 1977 à Daejeon.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/4814"
+          "https://tabletennis-reference.com/player/detail/4814",
+          "https://fr.wikipedia.org/wiki/Kim_Kyung-ah"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -26802,12 +26914,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Wang Zengyi est un joueur de tennis de table polonais d'origine chinoise. Champion de Pologne, il est actuellement classé 41e joueur mondial (Selon l'ITTF). Il est arrivé en Pologne à l'âge de 18 ans, parce qu'il était né illégalement en Chine - ce qui lui fermait les portes de l'équipe officielle.",
         "ttrStyleRaw": "Penholder",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/89"
+          "https://tabletennis-reference.com/player/detail/89",
+          "https://fr.wikipedia.org/wiki/Wang_Zengyi"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -27009,12 +27122,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Chen Weixing, né le 27 avril 1972 en Mongolie-Intérieure (Chine), est un joueur de tennis de table chinois naturalisé autrichien. Il est sans doute avec Kōji Matsushita et Joo Se Hyuk un des meilleurs défenseurs du monde, son meilleur classement étant n° 9 mondial en 2006.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/123"
+          "https://tabletennis-reference.com/player/detail/123",
+          "https://fr.wikipedia.org/wiki/Chen_Weixing"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -27075,12 +27189,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Ruiwu Tan (né le 30 juin 1983 à Shenyang en République populaire de Chine) est un pongiste croate. Son meilleur classement mondial est no 32 en février 2013. Il a été vice-champion d'Europe lors des Championnats d'Europe de tennis de table 2012, ne s'inclinant en finale que contre l'allemand Timo Boll.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/154"
+          "https://tabletennis-reference.com/player/detail/154",
+          "https://fr.wikipedia.org/wiki/Ruiwu_Tan"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -27794,12 +27909,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Benedek Márton Oláh, né le 29 mars 1991 à Kalajoki, est un pongiste finlandais. Il est le premier Finlandais à participer à une compétition olympique de tennis de table et le premier Finlandais à remporter un titre international du circuit mondial.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis.guide/player/benedek-olah"
+          "https://tabletennis.guide/player/benedek-olah",
+          "https://fr.wikipedia.org/wiki/Benedek_Ol%C3%A1h"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "110726"
@@ -27936,12 +28052,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Vitor Ishiy, né le 22 septembre 1995 à São Paulo est un pongiste brésilien. Il a participé aux Jeux olympiques de 2020 et de 2024 avec l'équipe du Brésil. Il évolue dans le championnat de France professionnel dans le club de Chartres tennis de table.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis.guide/player/vitor-ishiy"
+          "https://tabletennis.guide/player/vitor-ishiy",
+          "https://fr.wikipedia.org/wiki/Vitor_Ishiy"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "117312"
@@ -28140,12 +28257,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Hanna Haponova, née le 28 octobre 1985 à Kharkiv, est une pongiste ukrainienne.",
         "ttrStyleRaw": "Cut type",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1153"
+          "https://tabletennis-reference.com/player/detail/1153",
+          "https://fr.wikipedia.org/wiki/Hanna_Haponova"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "102949"
@@ -28211,12 +28329,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Hanna Haponova, née le 28 octobre 1985 à Kharkiv, est une pongiste ukrainienne.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
-          "https://tabletennis.guide/player/ganna-gaponova"
+          "https://tabletennis.guide/player/ganna-gaponova",
+          "https://fr.wikipedia.org/wiki/Hanna_Haponova"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "102949"
@@ -28282,12 +28401,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Dóra Csilla Madarász née le 3 mars 1993 à Kecskemét est une pongiste hongroise. Elle a participé aux Jeux olympiques d'été de 2020.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1167"
+          "https://tabletennis-reference.com/player/detail/1167",
+          "https://fr.wikipedia.org/wiki/D%C3%B3ra_Madar%C3%A1sz"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -29047,12 +29167,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "He Zhiwen ou Zhiwen He dans l'ordre des noms occidentaux, né le 31 janvier 1962 dans la province chinoise du Zhejiang. est un pongiste sino-espagnol. En 2006, il atteint le classement de 41e au classement mondial ITTF. En raison de la difficulté de prononcer son nom en espagnol, on lui donne le surnom de Juanito.",
         "ttrStyleRaw": "Penholder",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/139"
+          "https://tabletennis-reference.com/player/detail/139",
+          "https://fr.wikipedia.org/wiki/He_Zhiwen"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -29388,12 +29509,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Stéphanie Loeuillette est une pongiste française née le 27 juillet 1992 à Wattrelos.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
-          "https://tabletennis.guide/player/stephanie-loeuillette"
+          "https://tabletennis.guide/player/stephanie-loeuillette",
+          "https://fr.wikipedia.org/wiki/St%C3%A9phanie_Loeuillette"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "112356"
@@ -29879,12 +30001,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Yang Ha-eun est une pongiste sud-coréenne née le 25 février 1994. Elle remporte aux Jeux olympiques de la jeunesse d'été de 2010 la médaille de bronze en simple dames et la médaille d'argent par équipe. Elle est aussi médaillée de bronze par équipes aux Championnats du monde en 2012.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/59"
+          "https://tabletennis-reference.com/player/detail/59",
+          "https://fr.wikipedia.org/wiki/Yang_Ha-eun"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "112368"
@@ -31466,12 +31589,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Melissa Tapper (née le 1er mars 1990 à Hamilton (Victoria)) est une pongiste handisport australienne. Elle est la première représentante de l'Australie à participer à la fois aux Jeux paralympiques et aux Jeux olympiques.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/1399"
+          "https://tabletennis-reference.com/player/detail/1399",
+          "https://fr.wikipedia.org/wiki/Melissa_Tapper"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "109272"
@@ -32001,12 +32125,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Petr Korbel (né le 6 juin 1971) est un pongiste tchèque qui a participé à cinq reprises aux Jeux olympiques entre 1992 et 2008. Sa meilleure performance est une place de 4e lors de jeux olympiques de 1996 où il perd contre Jörg Roßkopf pour la médaille de bronze.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/70"
+          "https://tabletennis-reference.com/player/detail/70",
+          "https://fr.wikipedia.org/wiki/Petr_Korbel"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -34846,12 +34971,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Chiang Peng-lung est un joueur de tennis de table de Taïwan, né le 24 juillet 1976 à Penghu. Vainqueur des internationaux de France 2000 en simple comme en double, ce joueur est une valeur sûre du tennis de table mondial. Capable d'utiliser une technique complète, il peut rivaliser avec les meilleurs.",
         "ttrStyleRaw": "Penholder",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
         "sourceUrls": [
-          "https://tabletennis-reference.com/player/detail/97"
+          "https://tabletennis-reference.com/player/detail/97",
+          "https://fr.wikipedia.org/wiki/Chiang_Peng-lung"
         ],
         "photoSource": "tabletennis-reference.com"
       }
@@ -35051,12 +35177,13 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Kirill Skachkov (né le 6 août 1987 à Novokouznetsk) est un pongiste russe. Il est vice-champion d'Europe en double en 2011, et finaliste du Top 12 européen de tennis de table en 2012. Il a participé aux Jeux olympiques de 2012 dans l'équipe de Russie.",
         "ttrStyleRaw": null,
         "hasOlympicMedals": true,
         "hasWorldMedals": true,
         "sourceUrls": [
-          "https://tabletennis.guide/player/kirill-skachkov"
+          "https://tabletennis.guide/player/kirill-skachkov",
+          "https://fr.wikipedia.org/wiki/Kirill_Skachkov"
         ],
         "photoSource": "worldtabletennis.com",
         "ittfId": "108742"
@@ -35399,7 +35526,7 @@
       },
       "metadata": {
         "styleHeadline": null,
-        "tacticalSummary": null,
+        "tacticalSummary": "Surnommé le « Mozart du tennis de table », le Suédois est le premier joueur de l'histoire à avoir remporté le Grand Chelem (JO 1992, Mondiaux, Coupe du monde). Son toucher génial, ses services masqués et son sens du placement ont inspiré des générations entières.",
         "ttrStyleRaw": "Shake attack",
         "hasOlympicMedals": false,
         "hasWorldMedals": false,
