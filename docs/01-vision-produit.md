@@ -28,6 +28,7 @@ Chaque compte possède un **identifiant**, un **mot de passe** et un ensemble de
 | :--- | :---: | :---: | :---: | :---: |
 | Recherche libre gratuite & fiches Tinder | Oui | Oui | Oui | Oui |
 | Voir la liste catalogue/admin des bois & revêtements (lecture seule) | Oui | Oui | Oui | Oui |
+| Consulter les statistiques filtrables & graphiques (catalogue) | Oui | Oui | Oui | Oui |
 | Enregistrer des matchs dans son historique (+ requête associée) & les supprimer | Non | **Oui** | Oui | Oui |
 | Ajouter un bois / revêtement, éditer fiche & métadonnées | Non | Non | **Oui (exclusif)** | Non *(sauf si aussi `REVIEWER`)* |
 | Ajouter / modifier l'avis constructeur (`MANUFACTURER`) | Non | Non | **Oui (exclusif)** | Non *(sauf si aussi `REVIEWER`)* |
@@ -54,6 +55,14 @@ Chaque compte possède un **identifiant**, un **mot de passe** et un ensemble de
 ### Phase 3 — Recherche Sémantique Locale & Expérience Tinder *(0 € coût variable)*
 - Indexation vectorielle **100 % locale** (embeddings ONNX sur CPU + **`pgvector`** dans PostgreSQL) sur les fiches techniques et les avis.
 - **Barre de recherche libre façon Google** avec exemples guidés → pile de **fiches Tinder standardisées (`EquipmentCardMatch`)** avec `% match`, matériel complet et liste des avis.
+
+### Phase 4 — Statistiques & Exploration Visuelle Mobile-First *(inspiré de `kijoukoi`)*
+- Onglet dédié **Statistiques (`📊 Stats`)** public en lecture seule (voir [06-statistiques.md](./06-statistiques.md)) :
+  - Sélecteur exclusif `Bois` / `Revêtements` + **vues rapides (presets)** en 1 tap (*Marques*, *Constructions*, *Catégories*, *Poids / Dureté*, *Plis externes*, *Tendances 12 mois*).
+  - Filtres combinables dans un **tiroir mobile (bottom-sheet)** avec chips tactiles pour ne jamais masquer le graphique.
+  - Graphiques adaptés au téléphone (**barres horizontales tactiles** + **donut SVG** avec légende en dessous) et **drill-down au clic** vers les fiches matériels + mise en Match rapide.
+  - Exploite les métadonnées `estimatedSales` (part de ventes mondiales estimées) et `recentPopularity` (tendance 12 mois /10).
+  - *(Phase 4b)* Toggle *« Mes Matchs »* pour les utilisateurs connectés afin d'analyser leur propre profil matériel.
 
 ---
 

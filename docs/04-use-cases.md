@@ -33,6 +33,13 @@
 - **`SearchRubbersUseCase`** : pagination configurable + **filtres sobres** (`queryText`, `brand`, `type` `BACKSIDE`/`SHORT_PIPS`/`MEDIUM_PIPS`/`LONG_PIPS`/`ANTI_SPIN`, `category` `DEF`→`OFF+`). Accessible à tous en lecture seule.
 - **`GetRubberDetailUseCase`** : fiche complète d'un revêtement par `id` ou par **`slug`** (`GET /api/equipment/rubber/{slug}` pour le partage direct `/rubber/:slug`) + toutes ses métadonnées + tous ses avis.
 
+### `EquipmentStatsUseCase` *(Queries — `READ_ONLY` — Public — voir [06-statistiques.md](./06-statistiques.md))*
+- **Catalogue (`BLADE` / `RUBBER`)** : `getFacets`, `computeStats(StatsQuery)` et `drillDown(DrillDownQuery)` — agrégation dynamique par `BRAND`, `CATEGORY`, `CONSTRUCTION`, `GRIP_CATEGORY`, `PLY_COUNT`, `OUTER_PLY`, `WEIGHT_BUCKET`, `RUBBER_TYPE`, `HARDNESS_BUCKET`, `TACKY`, `POPULARITY_TIER`, `HAS_EXPERT_REVIEW` avec métriques `COUNT`, `ESTIMATED_SALES`, `AVG_RECENT_POPULARITY`.
+- **Joueurs Pros (`PRO` — symétrie filtres d'entrée ↔ sortie sélectionnable)** :
+  - `getProFacets()` (`GET /api/stats/pro/facets`) : tags `playStyleTags`, pays, marques et modèles exacts (`bladeModels`, `fhRubberModels`, `bhRubberModels`).
+  - `computeProStats(ProStatsQuery)` (`GET /api/stats/pro/summary`) : croise librement tous les **filtres d'entrée** (`tags`, `tagQuery`, `bladeModels`, `fhRubberModels`, `bhRubberModels`, `brands`, `bladeBrands`, `fhBrands`, `bhBrands`, `gender`, `countries`, `playingStyle`, `grip`, `dominantHand`, `maxWorldRanking`) avec n'importe quel **filtre de sortie sélectionnable** (`ALL_BRANDS`, `BLADE_BRAND`, `BLADE_MODEL`, `FH_RUBBER_BRAND`, `FH_RUBBER_MODEL`, `BH_RUBBER_BRAND`, `BH_RUBBER_MODEL`, `PLAY_STYLE_TAG`, `COUNTRY`, `PLAYING_STYLE`, `GRIP`, `GENDER`). Exemples : tag *« rotation coup droit »* → répartition des marques jouées ; ou inversement bois *« Butterfly Viscaria »* → proportion des `playStyleTags`.
+  - `drillDownPro(ProDrillDownQuery)` (`GET /api/stats/pro/drilldown`) : liste paginée des joueurs pros d'une barre/part cliquée avec raquette complète (liens directs catalogue).
+
 ---
 
 ## 2. Historique des Matchs Utilisateur *(Connecté — Rôle `USER` minimum)*

@@ -11,6 +11,7 @@ Ce dossier regroupe les fichiers de conception qui servent de **contrat de réf�
 3. [03-domaine-modele.md](./03-domaine-modele.md) — Modèle métier (`Equipment`, `Blade`, `Rubber`, `UserAccount`, `ExpertReview`, `EquipmentCardMatch`, `SavedMatch`), invariants et glossaire.
 4. [04-use-cases.md](./04-use-cases.md) — Catalogue des Commands & Queries (Tinder public, historique de matchs utilisateur, édition `REVIEWER`, gestion rôles `ADMIN`).
 5. [05-administration-donnees.md](./05-administration-donnees.md) — Spécification de l'administration paginée mobile-first (Bois/Revêtements, lecture seule vs `REVIEWER`, métadonnées, avis, enregistrement unique, confirmation de fermeture & gestion des rôles `ADMIN`).
+6. [06-statistiques.md](./06-statistiques.md) — Spécification de la fonctionnalité **Statistiques mobile-first** (inspirée de `kijoukoi`, repensée pour smartphone : presets en 1 tap, bottom-sheet de filtres, barres horizontales & donut SVG, drill-down vers les fiches & contrat API `/api/stats/*`).
 
 ## Comment utiliser ces fichiers
 

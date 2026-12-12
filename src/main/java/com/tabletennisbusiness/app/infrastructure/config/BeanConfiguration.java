@@ -7,10 +7,12 @@ import com.tabletennisbusiness.app.application.service.EquipmentEmbeddingIndexer
 import com.tabletennisbusiness.app.application.service.MatchHistoryApplicationService;
 import com.tabletennisbusiness.app.application.service.ProPlayerApplicationService;
 import com.tabletennisbusiness.app.application.service.RubberApplicationService;
+import com.tabletennisbusiness.app.application.service.StatsApplicationService;
 import com.tabletennisbusiness.app.application.service.UserAdminApplicationService;
 import com.tabletennisbusiness.app.domain.port.in.AuthUseCase;
 import com.tabletennisbusiness.app.domain.port.in.BladeAdminUseCase;
 import com.tabletennisbusiness.app.domain.port.in.DiscoverEquipmentCardsUseCase;
+import com.tabletennisbusiness.app.domain.port.in.EquipmentStatsUseCase;
 import com.tabletennisbusiness.app.domain.port.in.MatchHistoryUseCase;
 import com.tabletennisbusiness.app.domain.port.in.ProPlayerQueryUseCase;
 import com.tabletennisbusiness.app.domain.port.in.RubberAdminUseCase;
@@ -111,5 +113,18 @@ public class BeanConfiguration {
             RubberRepository rubberRepository
     ) {
         return new ProPlayerApplicationService(proPlayerRepository, bladeRepository, rubberRepository);
+    }
+
+    @Bean
+    public EquipmentStatsUseCase equipmentStatsUseCase(
+            BladeRepository bladeRepository,
+            RubberRepository rubberRepository,
+            ExpertReviewRepository expertReviewRepository,
+            PlyMaterialRepository plyMaterialRepository,
+            ProPlayerRepository proPlayerRepository
+    ) {
+        return new StatsApplicationService(
+                bladeRepository, rubberRepository, expertReviewRepository, plyMaterialRepository, proPlayerRepository
+        );
     }
 }
