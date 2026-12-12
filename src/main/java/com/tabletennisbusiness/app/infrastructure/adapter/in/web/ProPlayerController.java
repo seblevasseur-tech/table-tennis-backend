@@ -34,6 +34,7 @@ public class ProPlayerController {
     @GetMapping
     public PageResult<ProPlayerSummaryResponse> search(
             @RequestParam(name = "q", required = false) String queryText,
+            @RequestParam(name = "gender", required = false) String gender,
             @RequestParam(name = "style", required = false) ProPlayingStyle playingStyle,
             @RequestParam(name = "grip", required = false) ProGrip grip,
             @RequestParam(name = "country", required = false) String country,
@@ -41,7 +42,7 @@ public class ProPlayerController {
             @RequestParam(name = "size", defaultValue = "20") int size
     ) {
         PageResult<ProPlayer> result = proPlayerQueryUseCase.search(
-                new SearchProPlayersQuery(queryText, playingStyle, grip, country, page, size)
+                new SearchProPlayersQuery(queryText, gender, playingStyle, grip, country, page, size)
         );
         return new PageResult<>(
                 result.items().stream().map(ProPlayerSummaryResponse::from).toList(),
@@ -66,6 +67,7 @@ public class ProPlayerController {
             UUID id,
             String slug,
             String name,
+            String gender,
             String country,
             ProPlayingStyle playingStyle,
             ProGrip grip,
@@ -83,6 +85,7 @@ public class ProPlayerController {
                     p.id().value(),
                     p.slug(),
                     p.name(),
+                    p.gender(),
                     p.country(),
                     p.playingStyle(),
                     p.grip(),

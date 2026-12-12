@@ -56,7 +56,8 @@ class ProPlayerDataSeederTest {
             @Override public List<ProPlayer> saveAll(List<ProPlayer> players) { stored.addAll(players); return players; }
             @Override public Optional<ProPlayer> findById(ProPlayerId id) { return stored.stream().filter(p -> p.id().equals(id)).findFirst(); }
             @Override public Optional<ProPlayer> findBySlug(String slug) { return stored.stream().filter(p -> p.slug().equals(slug)).findFirst(); }
-            @Override public PageResult<ProPlayer> search(String q, ProPlayingStyle s, ProGrip g, String c, int p, int sz) { return new PageResult<>(stored, 0, sz, stored.size(), 1); }
+            @Override public List<ProPlayer> findAll() { return stored; }
+            @Override public PageResult<ProPlayer> search(String q, String gender, ProPlayingStyle s, ProGrip g, String c, int p, int sz) { return new PageResult<>(stored, 0, sz, stored.size(), 1); }
             @Override public List<String> findDistinctCountries() { return List.of(); }
             @Override public List<ProPlayer> findByLinkedBladeId(BladeId id) { return List.of(); }
             @Override public List<ProPlayer> findByLinkedRubberId(RubberId id) { return List.of(); }

@@ -15,6 +15,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "pro_players", indexes = {
+        @Index(name = "idx_pro_players_gender", columnList = "gender"),
         @Index(name = "idx_pro_players_world_ranking", columnList = "world_ranking"),
         @Index(name = "idx_pro_players_style", columnList = "playing_style"),
         @Index(name = "idx_pro_players_grip", columnList = "grip"),

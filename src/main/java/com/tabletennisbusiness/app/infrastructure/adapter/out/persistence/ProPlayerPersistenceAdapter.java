@@ -50,8 +50,14 @@ public class ProPlayerPersistenceAdapter implements ProPlayerRepository {
     }
 
     @Override
+    public List<ProPlayer> findAll() {
+        return jpaRepo.findAll().stream().map(this::toDomain).toList();
+    }
+
+    @Override
     public PageResult<ProPlayer> search(
             String queryText,
+            String gender,
             ProPlayingStyle playingStyle,
             ProGrip grip,
             String country,
@@ -71,6 +77,9 @@ public class ProPlayerPersistenceAdapter implements ProPlayerRepository {
                         cb.like(cb.lower(cb.coalesce(root.get("playStyleTagsJson"), "")), pattern)
                 ));
             }
+            if (gender != null && !gender.isBlank()) {
+                predicates.add(cb.equal(cb.upper(root.get("gender")), gender.trim().toUpperCase(Locale.ROOT)));
+            }
             if (playingStyle != null) {
                 predicates.add(cb.equal(root.get("playingStyle"), playingStyle));
             }
@@ -85,7 +94,7 @@ public class ProPlayerPersistenceAdapter implements ProPlayerRepository {
 
         Sort sort = Sort.by(
                 Sort.Order.asc("worldRanking").nullsLast(),
-                Sort.Order.desc("sourceCount"),
+                Sort.Order.asc("bestWorldRanking").nullsLast(),
                 Sort.Order.asc("name")
         );
         Page<ProPlayerJpaEntity> result = jpaRepo.findAll(spec, PageRequest.of(page, size, sort));

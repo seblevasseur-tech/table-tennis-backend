@@ -19,6 +19,7 @@ public interface ProPlayerQueryUseCase {
 
     record SearchProPlayersQuery(
             String queryText,
+            String gender,
             ProPlayingStyle playingStyle,
             ProGrip grip,
             String country,

@@ -19,8 +19,11 @@ public interface ProPlayerRepository {
 
     Optional<ProPlayer> findBySlug(String slug);
 
+    List<ProPlayer> findAll();
+
     PageResult<ProPlayer> search(
             String queryText,
+            String gender,
             ProPlayingStyle playingStyle,
             ProGrip grip,
             String country,

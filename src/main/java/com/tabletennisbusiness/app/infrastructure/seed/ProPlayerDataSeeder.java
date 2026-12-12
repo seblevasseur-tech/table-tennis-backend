@@ -56,11 +56,6 @@ public class ProPlayerDataSeeder implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
-        if (proPlayerRepository.count() > 0) {
-            log.info("Pro player seed skipped (database already populated: {} pro players).", proPlayerRepository.count());
-            return;
-        }
-
         ClassPathResource resource = new ClassPathResource("data/pro-players.json");
         if (!resource.exists()) {
             log.warn("data/pro-players.json not found on classpath; skipping pro player seed.");
@@ -68,15 +63,6 @@ public class ProPlayerDataSeeder implements ApplicationRunner {
         }
 
         try {
-            Map<String, Blade> bladesBySlug = new HashMap<>();
-            for (Blade b : bladeRepository.findAll()) {
-                bladesBySlug.put(b.slug(), b);
-            }
-            Map<String, Rubber> rubbersBySlug = new HashMap<>();
-            for (Rubber r : rubberRepository.findAll()) {
-                rubbersBySlug.put(r.slug(), r);
-            }
-
             JsonNode root;
             try (InputStream is = resource.getInputStream()) {
                 root = objectMapper.readTree(is);
@@ -84,6 +70,22 @@ public class ProPlayerDataSeeder implements ApplicationRunner {
             JsonNode playersNode = root.get("players");
             if (playersNode == null || !playersNode.isArray()) {
                 return;
+            }
+
+            if (proPlayerRepository.count() > 0) {
+                int synced = syncExistingPlayersFromJson(playersNode);
+                log.info("Pro player seed synced WTT rankings/genders/portraits on {} existing players (total: {}).",
+                        synced, proPlayerRepository.count());
+                return;
+            }
+
+            Map<String, Blade> bladesBySlug = new HashMap<>();
+            for (Blade b : bladeRepository.findAll()) {
+                bladesBySlug.put(b.slug(), b);
+            }
+            Map<String, Rubber> rubbersBySlug = new HashMap<>();
+            for (Rubber r : rubberRepository.findAll()) {
+                rubbersBySlug.put(r.slug(), r);
             }
 
             List<ProPlayer> toSave = new ArrayList<>();
@@ -139,6 +141,60 @@ public class ProPlayerDataSeeder implements ApplicationRunner {
         } catch (Exception e) {
             log.error("Failed to seed pro players dataset", e);
         }
+    }
+
+    private int syncExistingPlayersFromJson(JsonNode playersNode) {
+        Map<String, JsonNode> jsonBySlug = new HashMap<>();
+        for (JsonNode node : playersNode) {
+            String slug = textOrNull(node, "slug");
+            if (slug != null) jsonBySlug.put(slug, node);
+        }
+
+        List<ProPlayer> updated = new ArrayList<>();
+        for (ProPlayer existing : proPlayerRepository.findAll()) {
+            JsonNode node = jsonBySlug.get(existing.slug());
+            if (node == null) continue;
+
+            String newGender = textOrNull(node, "gender");
+            Integer newRank = intOrNull(node, "worldRanking");
+            Integer newBest = intOrNull(node, "bestWorldRanking");
+            String imageFile = textOrNull(node, "imageFile");
+            String newImagePath = imageFile != null ? "/api/images/players/" + imageFile : existing.imagePath();
+
+            boolean changed = !java.util.Objects.equals(existing.gender(), newGender)
+                    || !java.util.Objects.equals(existing.worldRanking(), newRank)
+                    || !java.util.Objects.equals(existing.bestWorldRanking(), newBest)
+                    || !java.util.Objects.equals(existing.imagePath(), newImagePath);
+            if (!changed) continue;
+
+            updated.add(new ProPlayer(
+                    existing.id(),
+                    existing.slug(),
+                    existing.name(),
+                    newGender,
+                    existing.country(),
+                    existing.birthYear(),
+                    existing.dominantHand(),
+                    existing.grip(),
+                    existing.playingStyle(),
+                    existing.playStyleTags(),
+                    newRank,
+                    newBest,
+                    newImagePath,
+                    existing.blade(),
+                    existing.forehandRubber(),
+                    existing.backhandRubber(),
+                    existing.verificationConfidence(),
+                    existing.sourceCount(),
+                    existing.sources(),
+                    existing.tacticalSummary()
+            ));
+        }
+
+        if (!updated.isEmpty()) {
+            proPlayerRepository.saveAll(updated);
+        }
+        return updated.size();
     }
 
     private ProEquipmentLink buildBladeLink(JsonNode node, Map<String, Blade> bladesBySlug) {

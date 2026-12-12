@@ -39,6 +39,7 @@ public class ProPlayerApplicationService implements ProPlayerQueryUseCase {
         int size = Math.max(1, Math.min(100, query.size()));
         return proPlayerRepository.search(
                 query.queryText(),
+                query.gender(),
                 query.playingStyle(),
                 query.grip(),
                 query.country(),
